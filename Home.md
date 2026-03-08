@@ -52,4 +52,6 @@ Read [this FIRST](https://github.com/elanthia-online/dr-scripts/wiki/Getting-Hel
 
 ***
 
-If you have some feedback or suggestions, please contact us in-game or [open an issue](https://github.com/elanthia-online/dr-scripts/issues). We look forward to hearing from you!
+If you have some feedback or suggestions, please contact us on discord or [open an issue](https://github.com/elanthia-online/dr-scripts/issues). We look forward to hearing from you!
+
+https://discord.com/invite/f8ne99pVva
