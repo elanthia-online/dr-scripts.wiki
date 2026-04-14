@@ -9,8 +9,8 @@ Let the combat trainer handle training your defenses, but set the YAML to priori
 Buffing for Clerics is pretty straight forward, and they have the strongest buffing in the game.
 #### Maintain the following buffs always:
 * **_Centering:_** Balance heal, useful always.  
-* _**Minor Physical Protection:**_ Percentage damage reduction.  
-* _**Major Physical Protection:**_ +Defending +Evasion, the two most important stats for climbing the ladder. This ability is incredible.  
+* _**Visage:**_ Percentage damage reduction. Formerly Minor Physical Protection
+* _**Starry Waters:**_ +Defending +Evasion, the two most important stats for climbing the ladder. This ability is incredible.  Formerly Major Physical Protection
 * _**Persistence of Mana:**_ Attunement buff for the skill, and increase Attunement regeneration. This makes Clerics have very little mana issues.  
 * _**Shield of Light:**_ +Shield Usage, also conjures a shield if needed, though not really used anymore. Very strong.   
 * _**Benediction:**_ Bonus Agility, Reflex, and Strength, varied, but incredible.  
