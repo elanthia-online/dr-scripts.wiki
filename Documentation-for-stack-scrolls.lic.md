@@ -1,4 +1,4 @@
-# Stack-Scrolls (v3.1.2)
+# Stack-Scrolls (v3.1.3)
 
 **stack-scrolls** is a dr-scripts management suite for spell scroll stackers (folios, tomes, codices, booklets) in DragonRealms. It reads the contents of one or more stackers into a cached map, files loose scrolls into the correct sections, retrieves single copies on demand, reports your inventory in several views, and runs simulate-then-confirm maintenance plans (prune, consolidate, clean).
 
