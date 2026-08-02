@@ -8,3 +8,4 @@
     * [Script Plugin System](https://github.com/elanthia-online/dr-scripts/wiki/Script-Plugin-System)
     * [Combat-Trainer Plugins](https://github.com/elanthia-online/dr-scripts/wiki/Combat-Trainer-Plugins)
     * [Hunting-Buddy Plugins](https://github.com/elanthia-online/dr-scripts/wiki/Hunting-Buddy-Plugins)
+    * [Implementing a Plugin System](https://github.com/elanthia-online/dr-scripts/wiki/Implementing-a-Plugin-System)
