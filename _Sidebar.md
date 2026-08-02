@@ -4,3 +4,7 @@
   * [Tutorials](https://github.com/elanthia-online/dr-scripts/wiki/DR-Scripts-Tutorials)
   * [Crafting](https://github.com/elanthia-online/dr-scripts/wiki/Crafting-Setup)
   * [Recommendations](https://github.com/elanthia-online/dr-scripts/wiki/Recommendations)
+  * Plugin development
+    * [Script Plugin System](https://github.com/elanthia-online/dr-scripts/wiki/Script-Plugin-System)
+    * [Combat-Trainer Plugins](https://github.com/elanthia-online/dr-scripts/wiki/Combat-Trainer-Plugins)
+    * [Hunting-Buddy Plugins](https://github.com/elanthia-online/dr-scripts/wiki/Hunting-Buddy-Plugins)
