@@ -39,7 +39,7 @@ waggle_sets:
       cambrinth:
       - 50
       cast: touch orb
-    Major Physical Protection:
+    Starry Waters:
       mana: 50
       cambrinth:
       - 50
