@@ -26,6 +26,8 @@ DR-Scripts uses YAML files for customizing the scripts to your character. Start 
 
 [[Magic and Ability Training In Depth]] - in depth on magic and training spells
 
+[[Optimizing Intelligence, Wisdom & Discipline for Learning|https://github.com/elanthia-online/dr-scripts/wiki/Optimizing-Intelligence-Wisdom-and-Discipline-for-Learning]] - the formulas and math behind training your mental stats for faster learning
+
 [[Waggle Sets]] - in depth on using Waggle Sets for the `buff` script
 
 ## Getting Help With Lich
