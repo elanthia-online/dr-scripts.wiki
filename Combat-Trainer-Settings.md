@@ -2,6 +2,7 @@
 
 ### Process List
 ###### Every loop, Safety runs first, then the rest top to bottom. Any process can end the loop early.
+
 | Process    | Purpose                                                                                              |
 |------------|------------------------------------------------------------------------------------------------------|
 | Safety     | Stops the hunt when you're bleeding, stunned, low on health, or low on concentration.               |
@@ -17,6 +18,7 @@
 Settings are sorted by **process** for organizational purposes. Defaults come from `base.yaml`; a blank default means the setting is off until you set it.
 ***
 # Arguments
+
 | Argument   | Purpose                                                                                       |
 |------------|-----------------------------------------------------------------------------------------------|
 | d#         | Dance threshold: `d2` keeps two enemies alive. Overrides `dance_threshold`.                  |
@@ -28,6 +30,7 @@ Settings are sorted by **process** for organizational purposes. Defaults come fr
 | _anything else_ | Loads `<Character>-<word>.yaml` on top of your setup file, e.g. `;combat-trainer back` loads `<Character>-back.yaml`. |
 
 # Startup
+
 | Setting                  | Default      | Purpose                                                                                          |
 |--------------------------|--------------|--------------------------------------------------------------------------------------------------|
 | default_stance           | `100 0 80`   | Stance to set when starting, before combat logic takes over.                                    |
@@ -37,6 +40,7 @@ Settings are sorted by **process** for organizational purposes. Defaults come fr
 
 # Processes
 ## Safety
+
 | Setting                        | Default | Purpose |
 |--------------------------------|---------|---------|
 | health_threshold               | `0`     | Below this vitality, combat-trainer logs you out (EXIT). 0 turns it off. |
@@ -50,6 +54,7 @@ Settings are sorted by **process** for organizational purposes. Defaults come fr
 ## Setup
 `stance_override: 100 80 0` - Stops the system from automatically dancing between stances based on mindstates and current weapons. This is not recommended for most users. It's very good if you have trained badly in the past and are trying to fix that. When set, `priority_defense` and `stances` are ignored.  
 `priority_defense: Parry Ability/Evasion/Shield Usage` - Automatically gives this skill 100%, if the current weapon allows. Use this based on your guild's primary form of damage mitigation.  
+
 | Skill         | Suggested Guilds                              |
 |---------------|-----------------------------------------------|
 | Parry Ability | Barbarian, Warrior Mage, Cleric, Bards        |
@@ -92,6 +97,7 @@ cycle_armors_regalia:
 `default_armor_type: Brigandine` - Works with `cycle_armors`, regalia and hysteresis: the armor skill to use once all the others on your list are trained.  
 
 ### Weapon selection
+
 | Setting                                | Default         | Purpose |
 |----------------------------------------|-----------------|---------|
 | weapon_training                        |                 | Weapon skill → weapon to train it with. Weapons must be in your `gear`. |
@@ -115,6 +121,7 @@ cycle_armors_regalia:
 ## Spell
 Spell lists use the options described on [[buff_spells]] and [[offensive_spells]], and on [Waggle Sets](https://github.com/elanthia-online/dr-scripts/wiki/Waggle-Sets).
 ### Buffs and offensive spells
+
 | Setting                        | Default | Purpose |
 |--------------------------------|---------|---------|
 | buff_spells                    |         | Spells to keep you buffed with in combat. |
@@ -134,6 +141,7 @@ Spell lists use the options described on [[buff_spells]] and [[offensive_spells]
 | custom_spell_prep              |         | Default `custom_prep` for spells that don't set their own. |
 
 ### Mana and cambrinth
+
 | Setting                        | Default   | Purpose |
 |--------------------------------|-----------|---------|
 | buff_spell_mana_threshold      | `40`      | Don't cast buffs below this much mana. |
@@ -148,6 +156,7 @@ Spell lists use the options described on [[buff_spells]] and [[offensive_spells]
 | use_harness_when_arcana_locked | `false`   | When Arcana is locked, harness extra mana instead of using cambrinth. |
 
 ### Cyclics
+
 | Setting                    | Default | Purpose |
 |----------------------------|---------|---------|
 | cyclic_no_release          |         | Cyclic spells never to release when cyclics are released. |
@@ -157,6 +166,7 @@ Spell lists use the options described on [[buff_spells]] and [[offensive_spells]
 | segue_prep_on_stop         |         | Prep amount for that segue. |
 
 ### Healing
+
 | Setting                    | Default | Purpose |
 |----------------------------|---------|---------|
 | empath_healing             |         | Empath: spells to heal yourself with in combat. Each key is a spell abbreviation; the values are the prep amount, then optional cambrinth amounts. |
@@ -166,6 +176,7 @@ Spell lists use the options described on [[buff_spells]] and [[offensive_spells]
 | barb_famine_healing        |         | Barbarian: Famine healing, a hash with `health_threshold` (use it below this health) and `inner_fire_threshold` (only with at least this much inner fire). |
 
 ### Guild-specific
+
 | Setting              | Default    | Purpose |
 |----------------------|------------|---------|
 | aura_frequency       |            | Trader: seconds between starlight aura checks. See [Trader Tutorials](https://github.com/elanthia-online/dr-scripts/wiki/Trader-Tutorials). |
@@ -192,6 +203,7 @@ bonebug:
 ```
 
 ## Ability
+
 | Setting                         | Default | Purpose |
 |---------------------------------|---------|---------|
 | buff_nonspells                  |         | Non-spell buffs: khri, barbarian buffs, Warrior Mage pathways, etc. See the Dartellum, Chuno or Evissam sample setups. |
@@ -214,6 +226,7 @@ bonebug:
 `warhorn_cooldown: 1200` - Seconds between uses. Some horns are 15 minutes (900).  
 
 ## Loot
+
 | Setting            | Default | Purpose |
 |--------------------|---------|---------|
 | loot_bodies        | `true`  | Loot bodies after killing them. |
@@ -227,6 +240,7 @@ bonebug:
 | worn_trashcan / worn_trashcan_verb | | A worn trash container, and the verb that empties it. |
 
 ### Gems
+
 | Setting                       | Default | Purpose |
 |-------------------------------|---------|---------|
 | gem_pouch_adjective / gem_pouch_noun | / `pouch` | Your gem pouch. |
@@ -262,6 +276,7 @@ thanatology:
   harvest_count: 0    # how many to keep
   butcher_count:      # butchers per corpse; blank butchers until the corpse is used up
 ```
+
 | Setting               | Default | Purpose |
 |-----------------------|---------|---------|
 | dissect_and_butcher   | `false` | Dissect after butchering. |
@@ -272,6 +287,7 @@ thanatology:
 
 ## Manipulate
 Empath only. The process only runs when `manipulate_threshold` is set.
+
 | Setting                  | Default | Purpose |
 |--------------------------|---------|---------|
 | manipulate_threshold     |         | Start manipulating once this many enemies are in combat with you. |
@@ -327,6 +343,7 @@ training_abilities:
 Other settings used by these abilities: `favor_goal`, `have_telescope`, `telescope_name`, `telescope_storage`, `water_holder`, `flint_lighter`, `dirt_stacker`.
 
 ## Attack
+
 | Setting                  | Default | Purpose |
 |--------------------------|---------|---------|
 | attack_overrides         |         | Custom attacks to use for main-hand attacks. |
@@ -337,6 +354,7 @@ Other settings used by these abilities: `favor_goal`, `have_telescope`, `telesco
 | balance_regen_threshold  | `8`     | Minimum balance for certain actions (currently only whirlwind). |
 
 ### Ranged
+
 | Setting                             | Default | Purpose |
 |-------------------------------------|---------|---------|
 | aim_fillers                         | bob     | Actions to take while aiming, per weapon skill. |
@@ -350,6 +368,7 @@ Other settings used by these abilities: `favor_goal`, `have_telescope`, `telesco
 | offhand_thrown                      | `false` | Allow throwing offhand weapons. |
 
 ### Stealth
+
 | Setting                     | Default | Purpose |
 |-----------------------------|---------|---------|
 | use_stealth_attacks         | `false` | Train Stealth by hiding and attacking from hiding. |
@@ -362,6 +381,7 @@ Other settings used by these abilities: `favor_goal`, `have_telescope`, `telesco
 | ambush_stun_weapons         |         | Weapon skills that can be used for Ambush Stun. |
 
 ### Maneuvers and engaging
+
 | Setting                          | Default | Purpose |
 |----------------------------------|---------|---------|
 | charged_maneuvers                | palmstrike, powershot, cleave, crash, twirl, impale, doublestrike, rush | Maneuver per weapon skill. Used when `Charged Maneuver` is in `training_abilities`. |
@@ -380,6 +400,7 @@ Other settings used by these abilities: `favor_goal`, `have_telescope`, `telesco
 | stomp_to_engage                  | `false` | Barbarian: War Stomp instead of engaging. |
 
 ### Empath attack restrictions
+
 | Setting                | Default | Purpose |
 |------------------------|---------|---------|
 | permashocked           | `false` | Attack every hunt as if `construct` were passed. |
