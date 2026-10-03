@@ -10,6 +10,7 @@
 #### [Buffother](https://github.com/rpherbig/dr-scripts/wiki/Buffother-Settings) - Buffs another player using the Buff script!
 #### [Charge Holy Weapon](https://github.com/rpherbig/dr-scripts/wiki/Charge-Holy-Weapon-Settings) - Charges a paladin's holy weapon.
 #### [Combat Trainer](https://github.com/rpherbig/dr-scripts/wiki/Combat-Trainer-Settings) - Primary combat trainer for dr-scripts.
+#### [Craft](https://github.com/elanthia-online/dr-scripts/wiki/Craft-Settings) - Trains a crafting skill by making and discarding one rank-appropriate item.
 #### [Enchant](https://github.com/elanthia-online/dr-scripts/wiki/Enchant-Settings) - Enchants an artificing item from its recipe; used by workorders and craft.
 #### [Locksmithing](https://github.com/elanthia-online/dr-scripts/wiki/Locksmithing-Settings) - Trains Locksmithing on real boxes, then on daily and consumable trainers.
 #### [Pick](https://github.com/elanthia-online/dr-scripts/wiki/Pick-Settings) - Disarms, picks and loots boxes, then refills your lockpick ring.
