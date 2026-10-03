@@ -11,6 +11,7 @@
 #### [Charge Holy Weapon](https://github.com/rpherbig/dr-scripts/wiki/Charge-Holy-Weapon-Settings) - Charges a paladin's holy weapon.
 #### [Combat Trainer](https://github.com/rpherbig/dr-scripts/wiki/Combat-Trainer-Settings) - Primary combat trainer for dr-scripts.
 #### [Sell Loot](https://github.com/elanthia-online/dr-scripts/wiki/Sell-Loot-Settings) - Sells your loot and banks your coins, including sales to Trader kiosks.
+#### [Sell Pouches](https://github.com/elanthia-online/dr-scripts/wiki/Sell-Pouches-Settings) - Sells gem pouches at your hometown gem shop, up to a Trading mindstate limit.
 #### [Task Forage](https://github.com/elanthia-online/dr-scripts/wiki/Task-Forage-Settings) - Runs Trading forage tasks for the task giver in the Crossing or Shard.
 ***
 ### Adding Script Settings Pages
