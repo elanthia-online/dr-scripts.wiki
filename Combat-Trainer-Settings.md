@@ -285,7 +285,7 @@ training_abilities:
   App Quick: 60
   Tactics: 30
 ```
-`combat_training_abilities_target: 32` - Skip an ability once the skill it trains is above this mindstate.
+`combat_training_abilities_target: 32` - Skip an ability once the skill it trains is above this mindstate. The first ability in your list that's due and still under the target is used, so list order matters; abilities marked _not checked_ ignore mindstate. Full details: [[training_abilities]].
 
 | Ability | What it does | Trains |
 |---------|--------------|--------|
@@ -300,8 +300,8 @@ training_abilities:
 | Analyze | ANALYZE, retried `combat_analyze_retry_count` (default 3) times | Tactics |
 | Charged Maneuver | Use the maneuver from `charged_maneuvers` for your weapon (see Attack) | Expertise |
 | Stealth | Hide, then stalk (unless `dont_stalk`; `force_unhide` unhides after) | Stealth |
-| Ret Stealth | Retreat, then hide | Stealth |
-| Confidence | Thief: hide | Stealth |
+| Ret Stealth | Retreat, then hide | Stealth (not checked) |
+| Confidence | Thief: hide | Stealth (not checked) |
 | Ambush Stun | Ambush stun with `stun_weapon` / `stun_weapon_skill` | `stun_skill` (default Debilitation) |
 | Ambush Choke | Ambush choke | Debilitation |
 | Khri Prowess | Thief: KHRI PROWESS | Debilitation |
@@ -315,13 +315,13 @@ training_abilities:
 | Pray | PRAY `favor_god` | Theurgy |
 | PrayerMat | Pray on your `prayer_mat` (from `prayer_mat_container`, else `theurgy_supply_container`) | Theurgy |
 | Meraud | Cleric: the Meraud commune | Theurgy |
-| Favor Orb | Rub your favor orb, every `favor_orb_rub_frequency` (default 300) seconds | Any |
+| Favor Orb | Rub your favor orb every `favor_orb_rub_frequency` (default 300) seconds. Added automatically when `favor_goal` is set and your orb isn't full | Any |
 | Smite | Paladin: SMITE | Conviction |
-| Summon _Element_ Domain | Warrior Mage: SUMMON _element_ DOMAIN | Summoning |
+| Summon _Element_ Domain | Warrior Mage: SUMMON _element_ DOMAIN. Needs 200 Summoning ranks | Summoning (not checked) |
 | Barb Research Augmentation / Warding / Utility | Barbarian: meditate research | Augmentation / Warding / Utility |
 | Berserk Landslide / Berserk Avalanche | Barbarian berserks | Warding / Utility |
 | Locksmithing | Run `;locksmithing once` | Locksmithing |
-| Herbs | Run `;heal-remedy quick`. In combat it only uses no-hands herbs unless `combat_trainer_herbs_allowhands` is true; `combat_trainer_use_remedies` uses remedies instead of raw herbs | (heals you) |
+| Herbs | Run `;heal-remedy quick`. In combat it only uses no-hands herbs unless `combat_trainer_herbs_allowhands` is true; `combat_trainer_use_remedies` uses remedies instead of raw herbs | Nothing; it heals you (not checked) |
 | Tessera | Invest in your tessera while Trading is at or below `tessera_mindstates` (default 3) | Trading |
 
 Other settings used by these abilities: `favor_goal`, `have_telescope`, `telescope_name`, `telescope_storage`, `water_holder`, `flint_lighter`, `dirt_stacker`.
