@@ -15,6 +15,7 @@
 #### [Enchant](https://github.com/elanthia-online/dr-scripts/wiki/Enchant-Settings) - Enchants an artificing item from its recipe; used by workorders and craft.
 #### [Locksmithing](https://github.com/elanthia-online/dr-scripts/wiki/Locksmithing-Settings) - Trains Locksmithing on real boxes, then on daily and consumable trainers.
 #### [Pick](https://github.com/elanthia-online/dr-scripts/wiki/Pick-Settings) - Disarms, picks and loots boxes, then refills your lockpick ring.
+#### [Remedy](https://github.com/elanthia-online/dr-scripts/wiki/Remedy-Settings) - Makes one alchemy remedy from your herbs, water, alcohol and catalyst.
 #### [Sell Loot](https://github.com/elanthia-online/dr-scripts/wiki/Sell-Loot-Settings) - Sells your loot and banks your coins, including sales to Trader kiosks.
 #### [Sell Pouches](https://github.com/elanthia-online/dr-scripts/wiki/Sell-Pouches-Settings) - Sells gem pouches at your hometown gem shop, up to a Trading mindstate limit.
 #### [Sew](https://github.com/elanthia-online/dr-scripts/wiki/Sew-Settings) - Knits, sews or leatherworks one tailoring item, or enhances tailored armor.
