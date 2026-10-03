@@ -13,6 +13,7 @@
 #### [Sell Loot](https://github.com/elanthia-online/dr-scripts/wiki/Sell-Loot-Settings) - Sells your loot and banks your coins, including sales to Trader kiosks.
 #### [Sell Pouches](https://github.com/elanthia-online/dr-scripts/wiki/Sell-Pouches-Settings) - Sells gem pouches at your hometown gem shop, up to a Trading mindstate limit.
 #### [Task Forage](https://github.com/elanthia-online/dr-scripts/wiki/Task-Forage-Settings) - Runs Trading forage tasks for the task giver in the Crossing or Shard.
+#### [Workorders](https://github.com/elanthia-online/dr-scripts/wiki/Workorders-Settings) - Trains crafting skills with work orders, from taking the order to turning it in and repairing tools.
 ***
 ### Adding Script Settings Pages
 1. Keep it alphabetical!
