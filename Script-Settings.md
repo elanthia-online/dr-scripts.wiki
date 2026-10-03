@@ -21,6 +21,7 @@
 #### [Sell Loot](https://github.com/elanthia-online/dr-scripts/wiki/Sell-Loot-Settings) - Sells your loot and banks your coins, including sales to Trader kiosks.
 #### [Sell Pouches](https://github.com/elanthia-online/dr-scripts/wiki/Sell-Pouches-Settings) - Sells gem pouches at your hometown gem shop, up to a Trading mindstate limit.
 #### [Sew](https://github.com/elanthia-online/dr-scripts/wiki/Sew-Settings) - Knits, sews or leatherworks one tailoring item, or enhances tailored armor.
+#### [Smith](https://github.com/elanthia-online/dr-scripts/wiki/Smith-Settings) - Forges one blacksmithing, weaponsmithing or armorsmithing item, with optional enhancements.
 #### [Sort Scrolls](https://github.com/elanthia-online/dr-scripts/wiki/Sort-Scrolls-Settings) - Files spell scrolls into guild-labeled scroll cases, and finds or unleashes them.
 #### [Task Forage](https://github.com/elanthia-online/dr-scripts/wiki/Task-Forage-Settings) - Runs Trading forage tasks for the task giver in the Crossing or Shard.
 #### [Workorders](https://github.com/elanthia-online/dr-scripts/wiki/Workorders-Settings) - Trains crafting skills with work orders, from taking the order to turning it in and repairing tools.
