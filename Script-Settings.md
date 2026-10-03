@@ -17,6 +17,7 @@
 #### [Healer](https://github.com/elanthia-online/dr-scripts/wiki/Healer-Settings) - Empath: heals your friends on request while keeping yourself safe.
 #### [Inventory Manager](https://github.com/elanthia-online/dr-scripts/wiki/Inventory-Manager-Settings) - Saves, searches and browses what all your characters own.
 #### [Locksmithing](https://github.com/elanthia-online/dr-scripts/wiki/Locksmithing-Settings) - Trains Locksmithing on real boxes, then on daily and consumable trainers.
+#### [Moonwatch](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-moonwatch.lic) - Tracks the moons, sun and calendar for you and other scripts.
 #### [Pick](https://github.com/elanthia-online/dr-scripts/wiki/Pick-Settings) - Disarms, picks and loots boxes, then refills your lockpick ring.
 #### [Remedy](https://github.com/elanthia-online/dr-scripts/wiki/Remedy-Settings) - Makes one alchemy remedy from your herbs, water, alcohol and catalyst.
 #### [Sell Loot](https://github.com/elanthia-online/dr-scripts/wiki/Sell-Loot-Settings) - Sells your loot and banks your coins, including sales to Trader kiosks.
