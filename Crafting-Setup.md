@@ -13,7 +13,7 @@ hunting_info:
     - craft engineering
 ```
 
-To train with workorders, you need to specify each discipline.  Below are the recommended (i.e. easiest and best supported) options.
+To train with workorders, you need to specify each discipline.  Below are the recommended (i.e. easiest and best supported) options.  Every workorders setting and argument is described on [Workorders Settings](https://github.com/elanthia-online/dr-scripts/wiki/Workorders-Settings).
 
 ```yaml
 crossing_training:
@@ -230,7 +230,7 @@ outfitting_tools:
   - detailed yardstick
 ```
 
-**Engineering:**  Engineering is both practical and well supported.  Shaping is the preferred discipline due to tinkering requiring a long list tools or materials and carving requires heavy stones.  If you really must use tinkering or carving, visit [base.yaml](https://github.com/elanthia-online/dr-scripts/blob/134f3e6f4ee5bc6837f9e5c427aa7d9110bb5615/profiles/base.yaml) and search for tinkering_tools or carving_tools for the list additional items required.
+**Engineering:**  Engineering is both practical and well supported.  Shaping is the preferred discipline due to tinkering requiring a long list tools or materials and carving requires heavy stones.  If you really must use tinkering or carving, visit [base.yaml](https://github.com/elanthia-online/dr-scripts/blob/main/profiles/base.yaml) and search for tinkering_tools or carving_tools for the list additional items required.  Carving workorders are stone by default; set `carving_workorder_material_type: bone` for bone orders.
 ```yaml
 shaping_tools:
   - carving knife
@@ -249,7 +249,7 @@ forging_tools:
   - shovel
 ```
 
-**Remedies:**  Remedies are the blacksheep of the lich crafting family.  They are supported but minimally so.  Only recipes with ingredients that can be bought will be made.  _(There are plans to update but it is a complicated project.)_
+**Remedies:**  Remedies are the blacksheep of the lich crafting family.  They are supported but minimally so.  Workorders uses herbs you already have, buys what's missing, and forages (and prepares) any herb the shop doesn't sell.  Set `workorders_override_store: true` to forage every herb instead of buying.
 ```yaml
 alchemy_tools:
   - mortar
@@ -367,7 +367,7 @@ enchanting_tools:
     - imbuement rod
 ```
 
-**Tool Repair:**  If you are using workorders, tools will be repaired at the end of every order.  If you are using craft, you are responsible for your own repairs.  The easiest way to accomplish this is to add them to your gear: list with the rest of your armor and weapons to be repaired by the appropriate leather or metal repairman.  If using toolbelts, be sure to list the `:tie_to:` belt.
+**Tool Repair:**  If you are using workorders, tools will be repaired at the end of every order (`workorders_repair: true`).  Set `workorders_no_repair_tools` to a list of tools it should skip, or `workorders_repair: false` if your tools are repaired with your gear instead.  `workorders_repair_own_tools: true` repairs them yourself, which is only worth it with the Proper Forging Tool Care technique.  If you are using craft, you are responsible for your own repairs.  The easiest way to accomplish this is to add them to your gear: list with the rest of your armor and weapons to be repaired by the appropriate leather or metal repairman.  If using toolbelts, be sure to list the `:tie_to:` belt.
 ```yaml
 - :name: needles
   :adjective: knitting
@@ -432,7 +432,7 @@ crafting_training_spells:
     symbiosis: false
 ```
 
-**Advanced options:**  None of these are required for basic training.
+**Advanced options:**  None of these are required for basic training.  [Workorders Settings](https://github.com/elanthia-online/dr-scripts/wiki/Workorders-Settings) also covers the stock materials (`workorders_materials`) and tool repair options.
 ```yaml
 # Workorder settings
 
@@ -460,10 +460,11 @@ workorder_min_items: 2
 workorder_max_items: 3
 
 # Can control exact cash withdrawn - not necessary
+#   (defaults: 5,000 copper; 10,000 for shaping; 20,000 for artificing)
 workorder_cash_on_hand:
 
 # Whether to retain unused crafting materials or dispose of them.
-#   Only implemented for remedies
+#   Used by carving, shaping, tailoring and remedies workorders
 retain_crafting_materials: false
 
 # mark items with a makers mark
