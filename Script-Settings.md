@@ -13,6 +13,7 @@
 #### [Combat Trainer](https://github.com/rpherbig/dr-scripts/wiki/Combat-Trainer-Settings) - Primary combat trainer for dr-scripts.
 #### [Craft](https://github.com/elanthia-online/dr-scripts/wiki/Craft-Settings) - Trains a crafting skill by making and discarding one rank-appropriate item.
 #### [Enchant](https://github.com/elanthia-online/dr-scripts/wiki/Enchant-Settings) - Enchants an artificing item from its recipe; used by workorders and craft.
+#### [Forge](https://github.com/elanthia-online/dr-scripts/wiki/Forge-Settings) - Does the smithing for one item, or tempers, hones, balances, lightens or reinforces one.
 #### [Healer](https://github.com/elanthia-online/dr-scripts/wiki/Healer-Settings) - Empath: heals your friends on request while keeping yourself safe.
 #### [Inventory Manager](https://github.com/elanthia-online/dr-scripts/wiki/Inventory-Manager-Settings) - Saves, searches and browses what all your characters own.
 #### [Locksmithing](https://github.com/elanthia-online/dr-scripts/wiki/Locksmithing-Settings) - Trains Locksmithing on real boxes, then on daily and consumable trainers.
