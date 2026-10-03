@@ -1,4 +1,4 @@
-# Moonwatch (v4.5.0)
+# Moonwatch (v4.5.4)
 
 **moonwatch** tracks the three DragonRealms moons (Katamba, Xibar, Yavash), the
 sun, and the full Elanthian calendar in real time. It tells you what is up right
@@ -40,12 +40,15 @@ Firebase design).
 ```
 
 That is all that is required. The script begins predicting immediately and keeps
-itself accurate by watching for moon and sun events in the game. Add it to your
-autostart so it is always running:
+itself accurate by watching for moon and sun events in the game. To have it start
+every time you log in, add it to the `autostarts:` list in your setup YAML:
 
+```yaml
+autostarts:
+  - moonwatch
 ```
-;e autostart('moonwatch')
-```
+
+or add it with Lich's autostart command: `;autostart add moonwatch`.
 
 To see status at a glance, add the `moon` alias once:
 
@@ -222,7 +225,9 @@ Predictions are accurate the moment the script starts, with no warm-up.
   from the first sunrise or sunset you witness.
 - **Lunar phase** is computed from the DR client's own orbital constants. It is
   model-only (there is no passive phase broadcast to correct against) but has been
-  validated against the in-game `observe <moon>` verb.
+  validated against the in-game `observe <moon>` verb. Every observe wording is now
+  mapped to its phase: all eight on a Moon Mage, and seven for other guilds,
+  because only a Moon Mage can observe a new (dark) moon.
 
 If predictions ever look clearly wrong, run `;moonwatch reset` and start the
 script again. It will recalibrate from your next observed events.
@@ -246,7 +251,8 @@ If you want to contribute calibration data or re-derive the constants, enable
 logging with `;moonwatch log`. It writes CSV files to your Lich data directory
 (moon events, sun events, and moon-phase observations) recording the raw observed
 intervals and phase wordings. While logging is on, moonwatch also auto-observes
-each moon as it rises to capture its phase readout. Disable with
+each moon as it rises to capture its phase readout, and records the game's
+wording against the computed phase. Disable with
 `;moonwatch nolog`. Logging is per character and off by default. See the
 [Technical Reference](Moonwatch-Technical-Reference) for the file formats and the
 re-derivation procedure.
@@ -277,6 +283,18 @@ already running.
 ---
 
 ## Changelog
+
+### v4.5.1 - v4.5.4
+
+- **Phase wordings mapped.** The `observe <moon>` wordings for waning gibbous,
+  third quarter and first quarter are now recognized (first quarter was being
+  observed all along but dropped by the pattern).
+- **New moon on Moon Mages.** A new moon broadcasts no rise and shows no phase,
+  but a Moon Mage's `observe` still senses it: "turns up fruitless" while it's
+  below the horizon, and "is hidden from you, but its energy is quite strong" once
+  it has risen. Both now map to new, so a Moon Mage has all eight phases
+  validated; other guilds see a dark moon as "nowhere to be seen" and stay at
+  seven.
 
 ### v4.5.0
 
