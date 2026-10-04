@@ -30,7 +30,6 @@ magic_training:
 * **With no spells set up, it says "Done training magics" and exits straight away.**
 * With `use_auto_mana: true`, it works out the mana and cambrinth charges from DISCERN. The result is remembered and checked again every `check_discern_timer_in_hours` (24 hours by default).
 * Moon Mage spells that need a moon are skipped while no moon is up, and tried again next round.
-* Invocation of the Spheres, which picks a planet to cast at, doesn't work properly with this script. The script doesn't pass your telescope settings to the planet lookup, so it can't find a planet.
 
 #### Where and how much
 ```yaml
