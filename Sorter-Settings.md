@@ -17,7 +17,7 @@ sorter:
   sort_look_items_command: true
   ignore_categories: lootables|trash
 ```
-**If you add a `sorter:` block to your yaml, include every key. Your block replaces the default one completely, and any key you leave out counts as off. For example, a block with only `width:` stops the original lines being hidden and stops inventory and look sorting.** Don't leave `sorter:` empty either, or the script errors as it starts.
+**If you add a `sorter:` block to your yaml, include every key. Your block replaces the default one completely, and any key you leave out counts as off. For example, a block with only `width:` stops the original lines being hidden and stops inventory and look sorting.** An empty `sorter:` is the same as leaving every key out.
 
 | Setting                 | Default          | Purpose |
 |-------------------------|------------------|---------|
