@@ -31,6 +31,7 @@
 #### [Sort Scrolls](https://github.com/elanthia-online/dr-scripts/wiki/Sort-Scrolls-Settings) - Files spell scrolls into guild-labeled scroll cases, and finds or unleashes them.
 #### [Task Forage](https://github.com/elanthia-online/dr-scripts/wiki/Task-Forage-Settings) - Runs Trading forage tasks for the task giver in the Crossing or Shard.
 #### [Tinker](https://github.com/elanthia-online/dr-scripts/wiki/Tinker-Settings) - Makes tinkering items such as crossbows, enhances them, or presses mechanisms.
+#### [Tome](https://github.com/elanthia-online/dr-scripts/wiki/Tome-Settings) - Studies a scholarship tome, in the background or until a Scholarship goal.
 #### [Workorders](https://github.com/elanthia-online/dr-scripts/wiki/Workorders-Settings) - Trains crafting skills with work orders, from taking the order to turning it in and repairing tools.
 ***
 ### Adding Script Settings Pages
