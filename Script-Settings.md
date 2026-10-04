@@ -7,6 +7,7 @@
 #### [Almanac](https://github.com/elanthia-online/dr-scripts/wiki/Almanac-Settings) - Studies your almanac in the background every time its cooldown is up.
 #### [Appraisal](https://github.com/rpherbig/dr-scripts/wiki/Appraisal-Settings) - Trains the appraisal skill.
 #### [Arrows](https://github.com/elanthia-online/dr-scripts/wiki/Arrows-Settings) - Buys the materials and makes one batch of arrows from your creature parts.
+#### [Astrology](https://github.com/elanthia-online/dr-scripts/wiki/Astrology-Settings) - Moon Mage: observes, predicts and runs Read the Ripples until Astrology is trained.
 #### [Athletics](https://github.com/rpherbig/dr-scripts/wiki/Athletics-Settings) - Trains the athletics skill.
 #### [Attunement](https://github.com/elanthia-online/dr-scripts/wiki/Attunement-Settings) - Trains Attunement by walking rooms and perceiving; can also train Empathy (health) or Scholarship (sigils).
 #### [Buff](https://github.com/rpherbig/dr-scripts/wiki/Buff-Settings) - Buffs your character using waggle sets, many scripts utilize this!
