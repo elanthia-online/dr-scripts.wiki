@@ -10,6 +10,7 @@
 #### [Astrology](https://github.com/elanthia-online/dr-scripts/wiki/Astrology-Settings) - Moon Mage: observes, predicts and runs Read the Ripples until Astrology is trained.
 #### [Athletics](https://github.com/rpherbig/dr-scripts/wiki/Athletics-Settings) - Trains the athletics skill.
 #### [Attunement](https://github.com/elanthia-online/dr-scripts/wiki/Attunement-Settings) - Trains Attunement by walking rooms and perceiving; can also train Empathy (health) or Scholarship (sigils).
+#### [Avtalia](https://github.com/elanthia-online/dr-scripts/wiki/Avtalia-Settings) - Trader: tracks the mana in your avtalia cambrinth so combat-trainer can draw on it.
 #### [Buff](https://github.com/rpherbig/dr-scripts/wiki/Buff-Settings) - Buffs your character using waggle sets, many scripts utilize this!
 #### [Buff Watcher](https://github.com/elanthia-online/dr-scripts/wiki/Buff-Watcher-Settings) - Keeps a waggle set of spells, khri or barbarian abilities up in the background.
 #### [Buffother](https://github.com/rpherbig/dr-scripts/wiki/Buffother-Settings) - Buffs another player using the Buff script!
