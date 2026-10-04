@@ -16,7 +16,7 @@ restock:
     quantity: 5
     min_quantity: 2
 ```
-For the keys below, restock already knows the shop, the price and how many come with each purchase (from `data/base-consumables.yaml`), for your `hometown`. Only add what you want to change, usually `quantity`.
+For the keys below, restock already knows the shop, the price and how many come with each purchase (from `data/base-consumables.yaml`), for your `hometown` (or your `fang_cove_override_town`, if set). Only add what you want to change, usually `quantity`.
 
 **Put at least one setting under each item. An item with nothing under it (`arrow:` on its own line) stops the script with an error.**
 
@@ -121,12 +121,12 @@ Restock does your own town first, then each other town in turn. In each town it 
 
 #### Hometown and Fang Cove
 ```yaml
-hometown: Crossing
-fang_cove_override_town:
+hometown: Fang Cove
+fang_cove_override_town: Crossing
 ```
 Top level. Your `hometown` picks the built-in list, and it's where coins are withdrawn and banked for items without their own `hometown`.
 
-Fang Cove has no built-in list, so with `hometown: Fang Cove` the built-in keys are skipped. If you set `fang_cove_override_town`, the built-in keys use that town's list, **but restock still takes coins out of, and banks them in, Fang Cove, in dokoras. Unless you already carry the other town's coins, it can't pay its shops.** To be safe, give each item `hometown: <town>` and all six fields instead, as in Buying in another town.
+Fang Cove has no built-in list, so with `hometown: Fang Cove` and no override, the built-in keys are skipped. Set `fang_cove_override_town` to the mainland town you shop in. Restock then uses that town for everything: its built-in list, its shops, and its bank, in its currency. It doesn't take `sell_loot_money_on_hand` back out there, and the dokoras you carry are left alone.
 
 #### Money
 ```yaml
@@ -135,9 +135,9 @@ sell_loot_money_on_hand: 3 silver
 
 | Setting                 | Default  | Purpose |
 |-------------------------|----------|---------|
-| sell_loot_money_on_hand | 3 silver | Top level, and shared with sell-loot. After buying in your hometown, restock deposits all your coins and takes this much back out. Write it as an amount and a coin, like `3 silver` or `1 gold`. |
+| sell_loot_money_on_hand | 3 silver | Top level, and shared with sell-loot. After buying in your `hometown`, restock deposits all your coins and takes this much back out. In any other town, including your `fang_cove_override_town`, it deposits without taking any back out. Write it as an amount and a coin, like `3 silver` or `1 gold`. |
 
-If you use a bank bot (`bankbot_enabled`), withdrawals go through it. Deposits are always at the bank.
+If you use a bank bot (`bankbot_enabled`), withdrawals go through it when it's in its room, and through the bank otherwise. Deposits are always at the bank. **The bot always pays out in your `hometown`'s currency, even when restock is buying in another town. In a town with a different currency, such as your `fang_cove_override_town`, that money can't pay the shops.**
 
 #### Containers
 ```yaml
@@ -154,7 +154,7 @@ runestone_storage: backpack
 
 #### How counting works
 There are no settings for these; this is what to expect.
-* **Stackable items.** It counts each stack with `count my first <name>`, `count my second <name>` and so on, up to twenty stacks, and adds them up. It also understands items that show how many uses are left. If COUNT can't tell it anything, it treats the item as a single item instead.
+* **Stackable items.** It counts each stack with `count my first <name>`, `count my second <name>` and so on, up to twenty stacks, and adds them up. It also understands items that show how many uses are left. An empty one counts as 0 and is left where it is, with the message `<ordinal> <name> is empty; skipping it`, so throw empty ones away yourself. If COUNT can't tell it anything, it treats the item as a single item instead.
 * **Single items** (`stackable: false`). With a `container`, it rummages that container and counts the matches. Without one, it TAPs the item to find which container the first one is in, and counts only that container. If TAP doesn't find one inside a container (you have none, or it's in your hands or worn), it counts 0 and buys the full amount.
 
 **Set `container` for single items you keep in more than one place, or that you wear or keep "on" something rather than "in" it.**
@@ -162,20 +162,16 @@ There are no settings for these; this is what to expect.
 #### What each run does
 There are no settings for these; this is what to expect.
 1. Opens your `storage_containers`.
-2. Counts each item for your hometown.
+2. Counts each item for your hometown (or your `fang_cove_override_town`).
 3. For each item below `quantity` (and below `min_quantity`, if set), works out how many purchases it needs: what's missing divided by `size`, rounded up.
 4. If nothing's needed, it stops there, without going to the bank.
 5. Stows whatever's in your hands.
 6. Gets the coins: `price` times the purchases for each item, plus 2,502 coppers per item to cover Shard's night-time bribes. It only withdraws what you don't already have on you.
-7. For each purchase, walks to the shop and BUYs the item, OFFERing the price the shopkeeper asks (or ASKs the clerk). Then it puts it away: in its `container`, in `runestone_storage` for runestones, and otherwise with STOW.
-8. Walks to the bank and deposits all your coins in that town's currency, not just the change. In your hometown, it then takes `sell_loot_money_on_hand` back out.
+7. For each purchase, walks to the shop and BUYs the item, OFFERing the price the shopkeeper asks (or ASKs the clerk). If you're too encumbered to take it, the shop leaves it on the counter and restock picks it up from there. Then it puts it away: in its `container`, in `runestone_storage` for runestones, and otherwise with STOW.
+8. Walks to the bank and deposits all your coins in that town's currency, not just the change. In your `hometown`, it then takes `sell_loot_money_on_hand` back out.
 9. Repeats steps 2 to 8 for each other town named by an item's `hometown`.
 
 **It doesn't check that the withdrawal worked. If you don't have the money in the bank, it still walks to each shop and tries to buy.**
-
-**If you're too encumbered to take a purchase, the shop leaves it on the counter. Restock tries to pick it up, but the script stops with an error instead. Don't restock when you're near your carrying limit.**
-
-**If COUNT finds an empty item (one with no uses left), restock tries to throw it away, but the script stops with an error instead. Throw empty ones away before you run it.**
 
 #### Full example
 ```yaml
