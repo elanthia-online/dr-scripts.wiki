@@ -29,6 +29,7 @@
 #### [Locksmithing](https://github.com/elanthia-online/dr-scripts/wiki/Locksmithing-Settings) - Trains Locksmithing on real boxes, then on daily and consumable trainers.
 #### [Magic Training](https://github.com/elanthia-online/dr-scripts/wiki/Magic-Training-Settings) - Casts your training spells to train Augmentation, Warding, Utility and Sorcery.
 #### [Makesteel](https://github.com/elanthia-online/dr-scripts/wiki/Makesteel-Settings) - Buys iron and coal and smelts them into low, medium or high carbon steel.
+#### [Mooniefill](https://github.com/elanthia-online/dr-scripts/wiki/Mooniefill-Settings) - Moon Mage: observes constellations with your telescope until your five prediction pools are full.
 #### [Moonwatch](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-moonwatch.lic) - Tracks the moons, sun and calendar for you and other scripts.
 #### [Outdoorsmanship](https://github.com/elanthia-online/dr-scripts/wiki/Outdoorsmanship-Settings) - Trains Outdoorsmanship or Perception by foraging or collecting until a mindstate goal.
 #### [Pick](https://github.com/elanthia-online/dr-scripts/wiki/Pick-Settings) - Disarms, picks and loots boxes, then refills your lockpick ring.
