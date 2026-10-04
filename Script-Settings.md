@@ -25,6 +25,7 @@
 #### [Magic Training](https://github.com/elanthia-online/dr-scripts/wiki/Magic-Training-Settings) - Casts your training spells to train Augmentation, Warding, Utility and Sorcery.
 #### [Makesteel](https://github.com/elanthia-online/dr-scripts/wiki/Makesteel-Settings) - Buys iron and coal and smelts them into low, medium or high carbon steel.
 #### [Moonwatch](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-moonwatch.lic) - Tracks the moons, sun and calendar for you and other scripts.
+#### [Outdoorsmanship](https://github.com/elanthia-online/dr-scripts/wiki/Outdoorsmanship-Settings) - Trains Outdoorsmanship or Perception by foraging or collecting until a mindstate goal.
 #### [Pick](https://github.com/elanthia-online/dr-scripts/wiki/Pick-Settings) - Disarms, picks and loots boxes, then refills your lockpick ring.
 #### [Remedy](https://github.com/elanthia-online/dr-scripts/wiki/Remedy-Settings) - Makes one alchemy remedy from your herbs, water, alcohol and catalyst.
 #### [Researcher](https://github.com/elanthia-online/dr-scripts/wiki/Researcher-Settings) - Researches one magic topic or symbiosis to completion, keeping Gauge Flow up.
