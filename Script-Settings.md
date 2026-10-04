@@ -7,6 +7,7 @@
 #### [Almanac](https://github.com/elanthia-online/dr-scripts/wiki/Almanac-Settings) - Studies your almanac in the background every time its cooldown is up.
 #### [Appraisal](https://github.com/rpherbig/dr-scripts/wiki/Appraisal-Settings) - Trains the appraisal skill.
 #### [Athletics](https://github.com/rpherbig/dr-scripts/wiki/Athletics-Settings) - Trains the athletics skill.
+#### [Attunement](https://github.com/elanthia-online/dr-scripts/wiki/Attunement-Settings) - Trains Attunement by walking rooms and perceiving; can also train Empathy (health) or Scholarship (sigils).
 #### [Buff](https://github.com/rpherbig/dr-scripts/wiki/Buff-Settings) - Buffs your character using waggle sets, many scripts utilize this!
 #### [Buffother](https://github.com/rpherbig/dr-scripts/wiki/Buffother-Settings) - Buffs another player using the Buff script!
 #### [Burgle](https://github.com/elanthia-online/dr-scripts/wiki/Burgle-Settings) - Breaks into houses to train Athletics or Locksmithing, then searches for loot for Thievery and Stealth.
