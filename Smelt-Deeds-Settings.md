@@ -16,7 +16,7 @@ If you're already standing at an empty crucible with no one else around (group m
 These towns have crucibles it knows about: Crossing, Leth Deriel, Volcano, Muspar'i, Riverhaven, Langenfirth, Therenborough, Shard, Shadow's Reach, Ratha, Aesry, Hibarnhvidar, Fang Cove, Mer'Kresh and Boar Clan.
 
 * It only uses `hometown`; `force_crafting_town` isn't read.
-* **If your `hometown` isn't on that list and you aren't already at an empty crucible, the script errors.** Start it at a crucible instead.
+* **If your `hometown` isn't on that list and you aren't already at an empty crucible, it says it failed to find an empty room, then carries on where you are, with no crucible.** Start it at a crucible instead.
 * If every crucible is busy, it keeps searching until one is free.
 
 #### Tools
