@@ -9,7 +9,7 @@ Breaks into a house with BURGLE, searches it for loot, and leaves by the window.
 
 ## Settings
 ### YAML Settings
-All of these go under `burgle_settings:` unless noted. **There are no defaults for most of them. Read the required settings below before your first run.**
+All of these go under `burgle_settings:` unless noted. **Most of them have no default. You must set `room` and `entry_type`, and you should set `loot`, `loot_container` and `max_search_count`.**
 
 #### Where to burgle
 ```yaml
@@ -72,11 +72,9 @@ burgle_settings:
 ```
 | Setting          | Default | Purpose |
 |------------------|---------|---------|
-| max_search_count |         | **Required.** The total number of searches per burgle, retries included. `0` gets you in and straight back out without searching. |
+| max_search_count |         | The total number of searches per burgle, retries included. `0` gets you in and straight back out without searching. **Left unset, it's the same as `0`: no searching at all.** |
 | retry            | false   | If a search finds nothing, search the same thing again, as long as searches are left. |
-| room_blacklist   |         | **Must be a list, even an empty one (`room_blacklist: []`).** Rooms never to search. Names are case-sensitive and must match the table below. You still walk through these rooms, you just don't search them. |
-
-**Don't leave `room_blacklist:` blank. Left blank, the script errors as soon as you're inside the house and leaves you standing there (unless you use `prioritize_rooms`).**
+| room_blacklist   |         | Rooms never to search. Names are case-sensitive and must match the table below. You still walk through these rooms, you just don't search them. |
 
 Each room has one thing to search:
 
@@ -189,10 +187,8 @@ burgle_settings:
 ```
 | Setting | Default | Purpose |
 |---------|---------|---------|
-| before  |         | **Must be a list, even an empty one (`before: []`).** Scripts to run, with their arguments, once you reach your burgle room and before you get your rope or lockpick out. |
-| after   |         | **Must be a list, even an empty one (`after: []`).** Scripts to run once you're out of the house and your loot is put away, before it's pawned, binned or dropped. |
-
-**Don't leave these out or blank. If you do, the script errors: `before` once you reach your burgle room, before you go in, and `after` just after you come out, leaving your loot unprocessed.**
+| before  |         | Scripts to run, with their arguments, once you reach your burgle room and before you get your rope or lockpick out. |
+| after   |         | Scripts to run once you're out of the house and your loot is put away, before it's pawned, binned or dropped. |
 
 #### What a run does
 There are no settings for these; this is what to expect.
