@@ -29,6 +29,7 @@
 #### [Moonwatch](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-moonwatch.lic) - Tracks the moons, sun and calendar for you and other scripts.
 #### [Outdoorsmanship](https://github.com/elanthia-online/dr-scripts/wiki/Outdoorsmanship-Settings) - Trains Outdoorsmanship or Perception by foraging or collecting until a mindstate goal.
 #### [Pick](https://github.com/elanthia-online/dr-scripts/wiki/Pick-Settings) - Disarms, picks and loots boxes, then refills your lockpick ring.
+#### [Plantheal](https://github.com/elanthia-online/dr-scripts/wiki/Plantheal) - Empath: trains Empathy by hugging your Embrace of the Vela'Tohr plant and healing between hugs.
 #### [Remedy](https://github.com/elanthia-online/dr-scripts/wiki/Remedy-Settings) - Makes one alchemy remedy from your herbs, water, alcohol and catalyst.
 #### [Researcher](https://github.com/elanthia-online/dr-scripts/wiki/Researcher-Settings) - Researches one magic topic or symbiosis to completion, keeping Gauge Flow up.
 #### [Restock](https://github.com/elanthia-online/dr-scripts/wiki/Restock-Settings) - Buys arrows, bolts, rocks, throwing weapons and runestones when you run low, then banks the change.
