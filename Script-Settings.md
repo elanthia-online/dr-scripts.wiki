@@ -20,6 +20,7 @@
 #### [Healer](https://github.com/elanthia-online/dr-scripts/wiki/Healer-Settings) - Empath: heals your friends on request while keeping yourself safe.
 #### [Inventory Manager](https://github.com/elanthia-online/dr-scripts/wiki/Inventory-Manager-Settings) - Saves, searches and browses what all your characters own.
 #### [Locksmithing](https://github.com/elanthia-online/dr-scripts/wiki/Locksmithing-Settings) - Trains Locksmithing on real boxes, then on daily and consumable trainers.
+#### [Magic Training](https://github.com/elanthia-online/dr-scripts/wiki/Magic-Training-Settings) - Casts your training spells to train Augmentation, Warding, Utility and Sorcery.
 #### [Makesteel](https://github.com/elanthia-online/dr-scripts/wiki/Makesteel-Settings) - Buys iron and coal and smelts them into low, medium or high carbon steel.
 #### [Moonwatch](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-moonwatch.lic) - Tracks the moons, sun and calendar for you and other scripts.
 #### [Pick](https://github.com/elanthia-online/dr-scripts/wiki/Pick-Settings) - Disarms, picks and loots boxes, then refills your lockpick ring.
