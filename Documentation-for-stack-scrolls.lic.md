@@ -2,7 +2,7 @@
 
 **stack-scrolls** is a dr-scripts management suite for spell scroll stackers (folios, tomes, codices, booklets) in DragonRealms. It reads the contents of one or more stackers into a cached map, files loose scrolls into the correct sections, retrieves single copies on demand, reports your inventory in several views, and runs simulate-then-confirm maintenance plans (prune, consolidate, clean).
 
-Every operation that removes or moves scrolls previews a plan first and only acts when you add `confirm`. By default nothing is ever trashed: scrolls that do not fit are stowed safely.
+The maintenance commands (`prune`, `consolidate`, `clean`) preview a plan first and only act when you add `confirm`. With the default settings nothing is trashed while stacking: scrolls that do not fit are kept safely. Scrolls are trashed only when your keep/discard lists or copy limits reject them, when you `prune` or `clean`, or when `trash_excess_scrolls` is on.
 
 ---
 
@@ -93,8 +93,9 @@ stack_scrolls:
     - blue tome
     - carmine codex
 
-  # Optional: the single container your stackers are stored in. If omitted,
-  # the script uses your default stow location for scrolls it sets aside.
+  # Optional: the single container your stackers are stored in. prune, clean
+  # and consolidate also put the scrolls they pull out here (your default stow
+  # location if omitted).
   stacker_container: haversack
 
   # Optional whitelist. Empty (or absent) means keep every spell.
@@ -151,7 +152,7 @@ Example:
 ;stack-scrolls haversack
 ```
 
-For each scroll the script identifies the spell (by looking at it, or reading glyph scrolls), applies your [keep and discard](#keep-and-discard-filtering) rules and [limits](#copy-limits), and pushes it into a matching section (creating the section if needed). Scrolls filtered out are trashed; scrolls that pass filters but do not fit are handled per [Excess Scrolls](#excess-scrolls-stow-or-trash). A summary prints at the end:
+For each scroll the script identifies the spell (by looking at it, or reading glyph scrolls), applies your [keep and discard](#keep-and-discard-filtering) rules and [limits](#copy-limits), and pushes it into a matching section (creating the section if needed). Scrolls filtered out, or rejected by a limit, are trashed; scrolls that pass filters but do not fit are handled per [Excess Scrolls](#excess-scrolls-stow-or-trash). A scroll it cannot identify goes back into the container. This runs straight away; it does not simulate first. A summary prints at the end:
 
 ```
 ============================================================
@@ -234,7 +235,7 @@ Example (abbreviated):
 
 ### get
 
-Pull a single copy of a spell into your hand, by full name or abbreviation (exact, case-insensitive). If the spell is spread across several sections, the smallest stack is drawn from first.
+Pull a single copy of a spell into your hand, by full name or abbreviation (exact, case-insensitive). It draws from the first stacker in your `stackers` list that holds the spell, and from that stacker's smallest section if it has more than one.
 
 ```
 ;stack-scrolls get <spell name or abbreviation>
@@ -278,7 +279,7 @@ Clear the cached stacker map and read every stacker fresh. Use this if you have 
 
 ### prune
 
-Remove scrolls you do not want to keep: anything filtered out by your [keep and discard](#keep-and-discard-filtering) lists, plus any copies above `max_scrolls_per_spell`. Prune does not move or merge scrolls; it only removes.
+Remove scrolls you do not want to keep: anything filtered out by your [keep and discard](#keep-and-discard-filtering) lists, plus any copies above `max_scrolls_per_spell`. Prune does not move or merge scrolls; it only removes. Removed scrolls are always trashed (prune has no `keep` option).
 
 ```
 ;stack-scrolls prune          # simulate: print the plan, change nothing
@@ -328,7 +329,7 @@ Over-limit trimming removes copies from the smallest stacks first, so a full 125
 
 ### consolidate
 
-Pack your spells into as few stackers as possible so you can carry (or set aside) fewer stackers. Each spell is assigned to one target stacker, filling the stackers in the order you listed them, and scrolls are moved to match. Consolidate does not trash anything.
+Pack your spells into as few stackers as possible so you can carry (or set aside) fewer stackers. Each spell is assigned to one target stacker, filling the stackers in the order you listed them, and scrolls are moved to match. Consolidate does not trash anything unless `trash_excess_scrolls` is on (see [Understanding consolidate](#understanding-consolidate)).
 
 ```
 ;stack-scrolls consolidate          # simulate: print the plan, change nothing
@@ -386,7 +387,7 @@ Two jobs in one pass: merge duplicate sections of the same spell (copies of one 
 ;stack-scrolls clean keep confirm  # execute, stowing unwanted instead of trashing
 ```
 
-The `keep` option changes only how unwanted scrolls are disposed of: stowed rather than trashed. The plan preview names exactly which scrolls will be merged and which removed:
+The `keep` option changes only how unwanted scrolls are disposed of: stowed (in your `stacker_container`, or your default stow location) rather than trashed. When merging, each spell goes into its largest section; if `max_scrolls_per_spell` is set, copies that would take that section past it are left stowed loose (or trashed, with `trash_excess_scrolls: true`). The plan preview names exactly which scrolls will be merged and which removed:
 
 ```
 ================================================================================
@@ -415,7 +416,7 @@ The `keep` option changes only how unwanted scrolls are disposed of: stowed rath
 How `clean` differs from `consolidate`:
 
 - **clean** merges duplicate stacks of the *same spell* into one section and removes unwanted scrolls. It does not try to empty whole stackers.
-- **consolidate** repacks *all* spells into the fewest stackers so entire stackers become removable. It never trashes.
+- **consolidate** repacks *all* spells into the fewest stackers so entire stackers become removable. It only trashes scrolls that do not fit, and only with `trash_excess_scrolls: true`.
 
 ---
 
@@ -448,8 +449,10 @@ Blank list entries are ignored, so an accidental empty line cannot match every s
 
 Two optional caps control how many copies you keep. Both are off unless set.
 
-- **`max_scrolls_per_spell`**: a global cap on the total copies of any one spell across all stackers. During stacking, a copy that would push the total to or past the cap is rejected. During `prune`, existing copies above the cap are trimmed.
+- **`max_scrolls_per_spell`**: a global cap on the total copies of any one spell across all stackers. During stacking, once a spell's total has reached the cap, further copies are rejected (the copy that reaches the cap is still kept). During `prune`, existing copies above the cap are trimmed.
 - **`max_scrolls_per_slot`**: a cap on copies within a single section. A new copy is rejected only when every existing section for that spell is full AND there is no empty slot to start a fresh stack. In other words, a scroll is never turned away while a non-full or empty slot could still hold it.
+
+**A copy rejected by either limit is trashed, whatever `trash_excess_scrolls` says.**
 
 The game itself caps a section at 125 copies, so `max_scrolls_per_slot: 125` mirrors that hard ceiling.
 
@@ -461,8 +464,10 @@ Limits require the nested `stack_scrolls:` format; they are unavailable in the l
 
 When a scroll passes your filters but the stackers cannot hold it (all sections full, no empty slot), `trash_excess_scrolls` decides what happens:
 
-- `false` (default): the scroll is **stowed** in your `stacker_container` (or your default stow location). Nothing is destroyed.
+- `false` (default): the scroll is **put back in the container you are stacking from**. Nothing is destroyed.
 - `true`: the scroll is **trashed** using your `worn_trashcan` if configured.
+
+The same setting decides what happens to scrolls left over when `consolidate` or `clean` cannot fit them: stowed in your `stacker_container` (or default stow location) with `false`, trashed with `true`.
 
 The safe default means a full run never silently destroys a scroll you wanted to keep.
 
@@ -482,7 +487,7 @@ Stacker contents are cached in memory so repeated listings are fast. Maintenance
 
 `consolidate` computes a final distribution that always fits (unless you genuinely have more spell types than total slots, which it reports as an error), then moves scrolls into place in a capacity-aware order so a stacker is drained before it is asked to accept more.
 
-When the stackers are very tightly packed, a few moves may not be orderable perfectly, and a target section can fill up mid-run before the sections meant to leave it have moved out. When that happens the affected scrolls are set aside safely: they are stowed, labeled and intact, never destroyed. The run reports how many were set aside and where, for example:
+When the stackers are very tightly packed, a few moves may not be orderable perfectly, and a target section can fill up mid-run before the sections meant to leave it have moved out. When that happens the affected scrolls are set aside safely: they are stowed in your `stacker_container` (or default stow location), labeled and intact, never destroyed. (With `trash_excess_scrolls: true` they are trashed instead.) The run reports how many were set aside and where, for example:
 
 ```
 NOTE: Stackers are tightly packed, so a few moves may not fit on this
@@ -508,10 +513,10 @@ All settings live under `stack_scrolls:` unless noted as shared/top-level.
 | Setting | Type | Default | Description |
 |---|---|---|---|
 | `stackers` | list | (required) | Stacker items, in fill order. |
-| `stacker_container` | string | (default stow) | The single container your stackers live in, and where set-aside scrolls are stowed. |
+| `stacker_container` | string | (default stow) | The single container your stackers live in, and where `prune`, `clean` and `consolidate` put the scrolls they pull out. |
 | `keep_scrolls` | list | `[]` (keep all) | Whitelist; exact name or abbreviation. |
 | `discard_scrolls` | list | `[]` | Blacklist; exact name or abbreviation; wins over keep. |
-| `trash_excess_scrolls` | boolean | `false` (stow) | Trash (true) or stow (false) scrolls that will not fit. |
+| `trash_excess_scrolls` | boolean | `false` (keep) | Trash (true) or keep (false) scrolls that will not fit, while stacking and after `consolidate` or `clean` moves. |
 | `max_scrolls_per_spell` | integer | (off) | Global cap on copies of one spell. |
 | `max_scrolls_per_slot` | integer | (off) | Cap on copies per section (game max 125). |
 | `log_statistics` | boolean | `false` | Write a timestamped per-run stats log. |
@@ -569,5 +574,6 @@ Leave `worn_trashcan` and `worn_trashcan_verb` at the top level; they are shared
 - **A deprecation notice prints on startup.** You are on the legacy top-level format. It still works; see [Migrating from the Legacy Format](#migrating-from-the-legacy-format) to unlock limits and stats.
 - **Listings look out of date.** Run `;stack-scrolls reset` to re-read your stackers after adding or removing scrolls by hand.
 - **`get` says no scroll found.** Matching is exact on name or abbreviation. Check the spelling, quote multi-word names, or run `;stack-scrolls` to see exactly what is stacked.
+- **`get` says "Stackers not initialized".** The stacker map hasn't been read yet. Run `;stack-scrolls` once, then `get` again.
 - **consolidate left some scrolls stowed.** Your stackers were nearly full. The scrolls are safe in your container; re-stack them with `;stack-scrolls <container>` once space is free. See [Understanding consolidate](#understanding-consolidate).
-- **Scrolls are being trashed and you did not expect it.** Check `discard_scrolls`, a non-empty `keep_scrolls` (which removes everything not listed), `trash_excess_scrolls: true`, and `max_scrolls_per_spell`. Every removal command simulates first, so run it without `confirm` to preview.
+- **Scrolls are being trashed and you did not expect it.** Check `discard_scrolls`, a non-empty `keep_scrolls` (which removes everything not listed), `trash_excess_scrolls: true`, and the copy limits (copies they reject are always trashed). `prune`, `consolidate` and `clean` simulate first, so run them without `confirm` to preview; stacking from a container does not.
