@@ -6,6 +6,7 @@
 # Script List
 #### [Almanac](https://github.com/elanthia-online/dr-scripts/wiki/Almanac-Settings) - Studies your almanac in the background every time its cooldown is up.
 #### [Appraisal](https://github.com/rpherbig/dr-scripts/wiki/Appraisal-Settings) - Trains the appraisal skill.
+#### [Arrows](https://github.com/elanthia-online/dr-scripts/wiki/Arrows-Settings) - Buys the materials and makes one batch of arrows from your creature parts.
 #### [Athletics](https://github.com/rpherbig/dr-scripts/wiki/Athletics-Settings) - Trains the athletics skill.
 #### [Attunement](https://github.com/elanthia-online/dr-scripts/wiki/Attunement-Settings) - Trains Attunement by walking rooms and perceiving; can also train Empathy (health) or Scholarship (sigils).
 #### [Buff](https://github.com/rpherbig/dr-scripts/wiki/Buff-Settings) - Buffs your character using waggle sets, many scripts utilize this!
@@ -47,6 +48,7 @@
 #### [Tessera](https://github.com/elanthia-online/dr-scripts/wiki/Tessera-Settings) - Uses your tessera in the background to train Trading whenever it is low.
 #### [Tinker](https://github.com/elanthia-online/dr-scripts/wiki/Tinker-Settings) - Makes tinkering items such as crossbows, enhances them, or presses mechanisms.
 #### [Tome](https://github.com/elanthia-online/dr-scripts/wiki/Tome-Settings) - Studies a scholarship tome, in the background or until a Scholarship goal.
+#### [Trade](https://github.com/elanthia-online/dr-scripts/wiki/Trade-Settings) - Runs Trader caravan routes, delivering contracts and training other skills on the road.
 #### [Trigger Watcher](https://github.com/elanthia-online/dr-scripts/wiki/Trigger-Watcher-Settings) - Runs your Lich triggers, responding to game lines with commands, scripts, logging or code.
 #### [Wand Watcher](https://github.com/elanthia-online/dr-scripts/wiki/Wand-Watcher-Settings) - Uses your wands whenever their cooldowns are up, pausing your other scripts while it does.
 #### [Weararmor](https://github.com/elanthia-online/dr-scripts/wiki/Weararmor-Settings) - Puts on one of your gear sets, taking off and putting away anything that isn't in it.
