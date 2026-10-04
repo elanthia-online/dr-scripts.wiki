@@ -51,6 +51,7 @@
 #### [Tome](https://github.com/elanthia-online/dr-scripts/wiki/Tome-Settings) - Studies a scholarship tome, in the background or until a Scholarship goal.
 #### [Trade](https://github.com/elanthia-online/dr-scripts/wiki/Trade-Settings) - Runs Trader caravan routes, delivering contracts and training other skills on the road.
 #### [Trigger Watcher](https://github.com/elanthia-online/dr-scripts/wiki/Trigger-Watcher-Settings) - Runs your Lich triggers, responding to game lines with commands, scripts, logging or code.
+#### [Walkingastro](https://github.com/elanthia-online/dr-scripts/wiki/Walkingastro-Settings) - Moon Mage: observes with your telescope and predicts in the background while you do other things.
 #### [Wand Watcher](https://github.com/elanthia-online/dr-scripts/wiki/Wand-Watcher-Settings) - Uses your wands whenever their cooldowns are up, pausing your other scripts while it does.
 #### [Weararmor](https://github.com/elanthia-online/dr-scripts/wiki/Weararmor-Settings) - Puts on one of your gear sets, taking off and putting away anything that isn't in it.
 #### [Workorders](https://github.com/elanthia-online/dr-scripts/wiki/Workorders-Settings) - Trains crafting skills with work orders, from taking the order to turning it in and repairing tools.
