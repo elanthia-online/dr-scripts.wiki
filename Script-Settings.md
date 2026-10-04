@@ -24,6 +24,7 @@
 #### [Moonwatch](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-moonwatch.lic) - Tracks the moons, sun and calendar for you and other scripts.
 #### [Pick](https://github.com/elanthia-online/dr-scripts/wiki/Pick-Settings) - Disarms, picks and loots boxes, then refills your lockpick ring.
 #### [Remedy](https://github.com/elanthia-online/dr-scripts/wiki/Remedy-Settings) - Makes one alchemy remedy from your herbs, water, alcohol and catalyst.
+#### [Restock](https://github.com/elanthia-online/dr-scripts/wiki/Restock-Settings) - Buys arrows, bolts, rocks, throwing weapons and runestones when you run low, then banks the change.
 #### [Sell Loot](https://github.com/elanthia-online/dr-scripts/wiki/Sell-Loot-Settings) - Sells your loot and banks your coins, including sales to Trader kiosks.
 #### [Sell Pouches](https://github.com/elanthia-online/dr-scripts/wiki/Sell-Pouches-Settings) - Sells gem pouches at your hometown gem shop, up to a Trading mindstate limit.
 #### [Sew](https://github.com/elanthia-online/dr-scripts/wiki/Sew-Settings) - Knits, sews or leatherworks one tailoring item, or enhances tailored armor.
