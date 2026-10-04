@@ -11,6 +11,7 @@
 #### [Buffother](https://github.com/rpherbig/dr-scripts/wiki/Buffother-Settings) - Buffs another player using the Buff script!
 #### [Burgle](https://github.com/elanthia-online/dr-scripts/wiki/Burgle-Settings) - Breaks into houses to train Athletics or Locksmithing, then searches for loot for Thievery and Stealth.
 #### [Carve](https://github.com/elanthia-online/dr-scripts/wiki/Carve-Settings) - Carves one item from stone or bone.
+#### [Carve Lockpicks](https://github.com/elanthia-online/dr-scripts/wiki/Carve-Lockpicks-Settings) - Carves lockpicks from keyblank pockets, sorting grandmaster's and master's picks and ringing them in 25s.
 #### [Charge Holy Weapon](https://github.com/rpherbig/dr-scripts/wiki/Charge-Holy-Weapon-Settings) - Charges a paladin's holy weapon.
 #### [Clerk Tools](https://github.com/elanthia-online/dr-scripts/wiki/Clerk-Tools-Settings) - Gets your crafting tools from a society clerk, or stores them there.
 #### [Combat Trainer](https://github.com/rpherbig/dr-scripts/wiki/Combat-Trainer-Settings) - Primary combat trainer for dr-scripts.
