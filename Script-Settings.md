@@ -40,6 +40,7 @@
 #### [Smith](https://github.com/elanthia-online/dr-scripts/wiki/Smith-Settings) - Forges one blacksmithing, weaponsmithing or armorsmithing item, with optional enhancements.
 #### [Sort Scrolls](https://github.com/elanthia-online/dr-scripts/wiki/Sort-Scrolls-Settings) - Files spell scrolls into guild-labeled scroll cases, and finds or unleashes them.
 #### [Sorter](https://github.com/elanthia-online/dr-scripts/wiki/Sorter-Settings) - Shows container, inventory and look lists sorted into item categories, with counts.
+#### [Stack Scrolls](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-stack-scrolls.lic) - Files loose scrolls into your scroll stackers, pulls single copies, and prunes, cleans or consolidates them.
 #### [Task Forage](https://github.com/elanthia-online/dr-scripts/wiki/Task-Forage-Settings) - Runs Trading forage tasks for the task giver in the Crossing or Shard.
 #### [Tinker](https://github.com/elanthia-online/dr-scripts/wiki/Tinker-Settings) - Makes tinkering items such as crossbows, enhances them, or presses mechanisms.
 #### [Tome](https://github.com/elanthia-online/dr-scripts/wiki/Tome-Settings) - Studies a scholarship tome, in the background or until a Scholarship goal.
