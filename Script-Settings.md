@@ -44,6 +44,7 @@
 #### [Task Forage](https://github.com/elanthia-online/dr-scripts/wiki/Task-Forage-Settings) - Runs Trading forage tasks for the task giver in the Crossing or Shard.
 #### [Tinker](https://github.com/elanthia-online/dr-scripts/wiki/Tinker-Settings) - Makes tinkering items such as crossbows, enhances them, or presses mechanisms.
 #### [Tome](https://github.com/elanthia-online/dr-scripts/wiki/Tome-Settings) - Studies a scholarship tome, in the background or until a Scholarship goal.
+#### [Trigger Watcher](https://github.com/elanthia-online/dr-scripts/wiki/Trigger-Watcher-Settings) - Runs your Lich triggers, responding to game lines with commands, scripts, logging or code.
 #### [Wand Watcher](https://github.com/elanthia-online/dr-scripts/wiki/Wand-Watcher-Settings) - Uses your wands whenever their cooldowns are up, pausing your other scripts while it does.
 #### [Workorders](https://github.com/elanthia-online/dr-scripts/wiki/Workorders-Settings) - Trains crafting skills with work orders, from taking the order to turning it in and repairing tools.
 ***
