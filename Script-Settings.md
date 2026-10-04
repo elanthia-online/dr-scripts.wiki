@@ -21,6 +21,7 @@
 #### [Enchant](https://github.com/elanthia-online/dr-scripts/wiki/Enchant-Settings) - Enchants an artificing item from its recipe; used by workorders and craft.
 #### [Forge](https://github.com/elanthia-online/dr-scripts/wiki/Forge-Settings) - Does the smithing for one item, or tempers, hones, balances, lightens or reinforces one.
 #### [Healer](https://github.com/elanthia-online/dr-scripts/wiki/Healer-Settings) - Empath: heals your friends on request while keeping yourself safe.
+#### [Hunting Buddy](https://github.com/elanthia-online/dr-scripts/wiki/Hunting-Buddy-Settings) - Runs your hunts: finds an empty room in each zone, runs combat-trainer until a stop condition, then moves on.
 #### [Inventory Manager](https://github.com/elanthia-online/dr-scripts/wiki/Inventory-Manager-Settings) - Saves, searches and browses what all your characters own.
 #### [Locksmithing](https://github.com/elanthia-online/dr-scripts/wiki/Locksmithing-Settings) - Trains Locksmithing on real boxes, then on daily and consumable trainers.
 #### [Magic Training](https://github.com/elanthia-online/dr-scripts/wiki/Magic-Training-Settings) - Casts your training spells to train Augmentation, Warding, Utility and Sorcery.
