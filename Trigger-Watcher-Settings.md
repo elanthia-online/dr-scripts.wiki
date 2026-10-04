@@ -48,12 +48,11 @@ lich_triggers:
 | `=uvar`  | `=uvar {set MyVar 22}`<br/>`=uvar {delete MyVar}` | Sets or deletes a UserVar. Put Ruby in an inner pair of braces to set the result, for example `=uvar {set Count {UserVars.Count.to_i + 1}}`. |
 | `=logf`  | `=logf {mylog Saw $1}` | Appends a timestamped line to `mylog.txt`. Ruby in inner braces is run first. |
 | `=logw`  | `=logw {mywindow Saw $1}` | Writes a bold line to a window with that name, creating the window if needed. Ruby in inner braces is run first. |
-| `=pause` | `=pause {5}` | Waits before the next response. **See the warning below.** |
+| `=pause` | `=pause {10}` | Waits that many seconds before the next response. Decimals such as `2.5` work. |
 | `=if` / `=elsif` / `=else` | `=if {3 > 2} {DRC.message("yes")} =else {DRC.message("no")}` | Checks the Ruby condition in the first braces and runs the Ruby in the braces after it. You can have several `=elsif`s, and several actions for each. They can't be nested. |
 | `=reload` | `=reload` | Re-reads your `lich_triggers` without restarting the script, and lists what changed. |
 
-**`=pause` only uses the first digit of the number.** `=pause {10}` waits 1 second and `=pause {30}` waits 3, although its message says 10 or 30. Use single-digit pauses, or several `=pause` lines in a row.
-
+* `=pause` needs a plain number of seconds. Anything else, such as `=pause {5 seconds}` or a UserVar that isn't set, is skipped with a message, and the next response runs straight away.
 * `=logf` and `=logw` stop trigger-watcher if the text contains `}}`. Only simple code, in a single pair of inner braces, is supported.
 * `=logf` writes the text inside brackets and quotes, for example `2026-10-04 01:23pm ["Saw a thing"]`. The file is created relative to the folder Lich runs from.
 * `=exec` and `=execw` split the arguments on spaces, so an argument can't contain a space.
