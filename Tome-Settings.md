@@ -79,7 +79,7 @@ tome_settings:
 | Setting         | Default | Purpose |
 |-----------------|---------|---------|
 | passive         | false   | `true`: run in the background and study only when it's safe to (see below). `false` or left out: active mode. The `active` argument always means active mode. |
-| passive_scripts |         | Scripts it's safe to study alongside. Only list scripts that leave you at least one hand free. **Required with `passive: true`. Without it, the script errors when it checks whether to study.** |
+| passive_scripts |         | Scripts it's safe to study alongside. Only list scripts that leave you at least one hand free. **Required with `passive: true`. Without it, passive mode never studies, and doesn't say why.** |
 
 In passive mode, it studies only when all of these are true:
 * Scholarship is below `scholarship_limit`.
