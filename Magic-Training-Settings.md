@@ -29,7 +29,8 @@ magic_training:
 
 * **With no spells set up, it says "Done training magics" and exits straight away.**
 * With `use_auto_mana: true`, it works out the mana and cambrinth charges from DISCERN. The result is remembered and checked again every `check_discern_timer_in_hours` (24 hours by default).
-* Moon Mage spells that need a moon are skipped while no moon is up, and tried again next round.
+* Moon Mage spells that need a moon are skipped while none is up. A moon only counts if it won't set for at least 4 more minutes, going by [moonwatch](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-moonwatch.lic), which is started if it isn't running. Cage of Light is cast at `ambient` instead of being skipped. A skipped spell is tried again next round, but only if another skill had a spell to cast this round. **If the moon spell's skill is the only one left to train, it says "Done training magics" and exits.**
+* **With Invocation of the Spheres, if it can't get your telescope or can't see a planet that matches one of the spell's stats, it says "DRCMM: Could not set planet data. Cannot cast IOTS." and the script stops with an error instead of skipping the spell.**
 
 #### Where and how much
 ```yaml
@@ -76,9 +77,9 @@ It says "You're injured! Stopping training", runs `;safe-room force`, and exits.
 There are no settings for these; this is what to expect.
 1. Runs your `magic_training_before_startup` scripts.
 2. Walks to `magic_training_room`.
-3. Picks the skills to train this round: the ones you asked for, that have a spell you can cast right now, at or below `magic_exp_training_max_threshold`. It sorts them by lowest mindstate, then fewest ranks.
+3. Picks the skills to train this round: the ones you asked for, at or below `magic_exp_training_max_threshold`, that have a spell you can cast right now. Only moon spells are checked here, for a moon that's up. Invocation of the Spheres is always picked, and its planet is chosen when it's cast, using the telescope from `telescope_name` and `telescope_storage`. It sorts them by lowest mindstate, then fewest ranks.
 4. Casts each one's spell once, in that order, checking your health after each cast.
-5. Goes back to step 2, until no skill needs training or the time is up. The time is checked between rounds, so the last round can run a little over.
+5. Goes back to step 2, until step 3 finds nothing to cast or the time is up. A skill whose moon spell has no moon up counts as nothing to cast, so the run can end with that skill still at or below the threshold. The time is checked between rounds, so the last round can run a little over.
 6. Releases your spell, mana and symbiosis, and shows what you gained.
 
 ###### While it's running, [sanowret-crystal](https://github.com/elanthia-online/dr-scripts/wiki/Sanowret-Crystal-Settings) doesn't use your crystal, because `magic-training` is in the default `sanowret_no_use_scripts`.
