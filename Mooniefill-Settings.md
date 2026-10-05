@@ -35,13 +35,12 @@ There are no settings for these; this is what to expect.
 4. Otherwise it OBSERVEs the heavens and picks the bodies that feed that pool, are within your circle and aren't below the horizon. At night it adds the telescope-only constellations within your circle; telescope-only planets are tried at any time. The bodies that add most to that pool come first. The list comes from `data/base-constellations.yaml`, the same data astrology uses.
 5. It gets your telescope the first time it's needed, then CENTERs on the first body and PEERs.
 6. After a successful observation, it recasts your buffs and checks PREDICT STATE. **It stops as soon as the pool is full.** Otherwise it waits for "You feel you have sufficiently pondered" (the game's 2-4 minute observation timer) and observes the same body again.
-7. When a body can't help, because it isn't in the sky, clouds hide it, or the game says you've learned all you can from it, it moves on to the next body.
+7. When a body can't help, it moves on to the next body. That covers a body that isn't in the sky ("turns up fruitless", "foiled by the daylight", "need a periscope"), one that clouds hide, and one the game says has nothing to add ("You believe you've learned all that you can", "Too many futures cloud your mind").
 8. It puts the telescope away once, when the run ends.
 
 * **It can take a while.** Every successful observation is followed by the game's 2-4 minute timer. It reports the pool's level after each one, for example "MoonieFill: Survival: modest understanding (4/10)."
 * If nothing in the sky within your circle feeds a pool, it says "Nothing in the sky within your circle feeds Offense right now" (or whichever pool) and moves on. That's usual for offense by day below circle 46, because until then every offense body is a constellation.
 * If it runs out of bodies before a pool fills, it says so and moves on. Run it again later, or at another time of day, for the rest.
-* If the game says "Too many futures cloud your mind", it stops filling that pool and moves on to the next.
 * As a safety net, it gives up on a pool after 20 successful observations that don't fill it.
 * **These stop the whole run** (the telescope is still put away):
   * you can't see the sky from where you are;
