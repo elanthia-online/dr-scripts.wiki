@@ -23,6 +23,7 @@
 #### [Clerk Tools](https://github.com/elanthia-online/dr-scripts/wiki/Clerk-Tools-Settings) - Gets your crafting tools from a society clerk, or stores them there.
 #### [Combat Trainer](https://github.com/rpherbig/dr-scripts/wiki/Combat-Trainer-Settings) - Primary combat trainer for dr-scripts.
 #### [Craft](https://github.com/elanthia-online/dr-scripts/wiki/Craft-Settings) - Trains a crafting skill by making and discarding one rank-appropriate item.
+#### [Empathylink](https://github.com/elanthia-online/dr-scripts/wiki/Empathylink-Settings) - Empath: heals your hunting buddies during combat-trainer, by transfer or Hodierna link.
 #### [Enchant](https://github.com/elanthia-online/dr-scripts/wiki/Enchant-Settings) - Enchants an artificing item from its recipe; used by workorders and craft.
 #### [Forge](https://github.com/elanthia-online/dr-scripts/wiki/Forge-Settings) - Does the smithing for one item, or tempers, hones, balances, lightens or reinforces one.
 #### [Healer](https://github.com/elanthia-online/dr-scripts/wiki/Healer-Settings) - Empath: heals your friends on request while keeping yourself safe.
