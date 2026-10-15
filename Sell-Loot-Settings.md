@@ -27,7 +27,7 @@ gem_pouch_adjective:
 gem_pouch_noun: pouch
 sell_loot_skip_pouch_close: false
 ```
-| Setting                    | Default | Purpose                                                       |
+| Setting                    | Default | Purpose                                                                                        |
 |----------------------------|---------|---------------------------------------------------------------|
 | sell_loot_pouch            | true    | Sell the loose gems in your worn gem pouch at the gemshop.    |
 | gem_pouch_adjective        | none    | Your gem pouch's adjective, e.g. `red`.                       |
@@ -56,14 +56,22 @@ sell_loot_minimum_markup: 0
 full_pouch_container:
 tie_gem_pouches: true
 ```
-| Setting                  | Default         | Purpose                                                                          |
-|--------------------------|-----------------|----------------------------------------------------------------------------------|
-| sell_loot_trader         | false           | Turns kiosk selling on.                                                          |
-| sell_loot_trader_room    | none            | Room id where the kiosks are. Required when kiosk selling is on.                 |
-| sell_loot_trader_nouns   | kiosk, plinth   | What to look for in the room. Add a noun if a Trader has altered theirs.         |
-| sell_loot_minimum_markup | 0               | Lowest markup % to accept. Owners set -10 to 80. Use `-10` to sell to any kiosk. |
-| full_pouch_container     | none            | Where your tied, full gem pouches are stored.                                    |
-| tie_gem_pouches          | true            | Stored pouches are only offered when this is on.                                 |
+| Setting                  | Default         | Purpose                                                                                        |
+|--------------------------|-----------------|------------------------------------------------------------------------------------------------|
+| sell_loot_trader         | false           | Turns kiosk selling on.                                                                        |
+| sell_loot_trader_room    | none            | Room id where the kiosks are, or a list of room ids to try in order. Required when this is on. |
+| sell_loot_trader_nouns   | kiosk, plinth   | What to look for in the room. Add a noun if a Trader has altered theirs.                       |
+| sell_loot_minimum_markup | 0               | Lowest markup % to accept. Owners set -10 to 80. Use `-10` to sell to any kiosk.               |
+| full_pouch_container     | none            | Where your tied, full gem pouches are stored.                                                  |
+| tie_gem_pouches          | true            | Stored pouches are only offered when this is on.                                               |
+
+To use kiosks in more than one room, list the rooms in the order to try them:
+```yaml
+sell_loot_trader_room:   # room ids holding the kiosks
+  - 4652
+  - 8266
+```
+A single id (`sell_loot_trader_room: 4652`) or a comma-separated line (`sell_loot_trader_room: 4652, 8266`) works too. If any entry isn't a room id, sell-loot stops before selling anything and says so.
 
 It sells:
 - **tied gem pouches** stored in `full_pouch_container` (needs `gem_pouch_adjective` and `gem_pouch_noun`)
@@ -71,11 +79,14 @@ It sells:
 - **your skin bundle**, if `sell_loot_bundle` is on. sell-loot ties it first.
 
 How a run goes:
-1. sell-loot walks to `sell_loot_trader_room` and studies every kiosk to read its markup.
-2. Kiosks below `sell_loot_minimum_markup` are skipped, and so is any kiosk that won't show its markup. The rest are tried richest first.
+1. sell-loot walks to the first room in `sell_loot_trader_room` and studies every kiosk there to read its markup.
+2. Kiosks below `sell_loot_minimum_markup` are skipped, and so is any kiosk that won't show its markup. The rest are tried richest first. If no kiosk in the room is worth selling to, or the room can't be reached, sell-loot moves on to the next room.
 3. Each pouch or bundle is offered and the sale confirmed. The kiosk pays you and hands the item back.
 4. When a kiosk runs out of funds partway through a pouch, the pouch moves on to the next kiosk, and the empty kiosk is skipped for the rest of the run.
-5. At the end you get a summary: pouches sold, empties cleared, and anything left behind and why.
+5. When every kiosk in the room is out of funds and you still have something to sell, sell-loot tries the next room. After the last room, it carries on to the gemshop and tannery as usual.
+6. At the end you get a summary: pouches sold, empties cleared, and anything left behind and why.
+
+sell-loot only moves on to another room when a room has no kiosk worth selling to, or every kiosk in it has run out of funds. While kiosks there still have funds, whatever they refused (such as a pouch worth under 1 gold) isn't taken to another room.
 
 What happens to each pouch:
 
@@ -84,7 +95,7 @@ What happens to each pouch:
 | Sold and emptied       | Goes to `spare_gem_pouch_container` until you have `spare_gem_pouch_target` spares. Extras are thrown away (see [Discarding empty pouches](#discarding-empty-pouches)). |
 | Worn pouch emptied     | Put back on, ready for the next hunt.                                                                                                                         |
 | Bundle emptied         | Worn again so the next hunt fills it.                                                                                                                         |
-| Partly sold            | Kept. It still holds gems, so it's offered to the next kiosk, then returned to `full_pouch_container` if they're all out of funds.                            |
+| Partly sold            | Kept. It still holds gems, so it's offered to the next kiosk and then your next trader room, and goes back in `full_pouch_container` if they're all out of funds. |
 | Refused as too cheap   | Kept in `full_pouch_container`, and the run moves on to your next pouch. Kiosks won't buy anything worth under 1 gold.                                        |
 | Untied                 | Left as it is. sell-loot never ties a pouch you stored: only Traders can untie, so a tie can't be undone.                                                     |
 | Couldn't be read       | Left as it is, and listed in the summary.                                                                                                                     |
