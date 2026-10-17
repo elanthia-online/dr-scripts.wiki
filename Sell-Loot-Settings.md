@@ -4,6 +4,7 @@ Sells the loot you've gathered and banks your coins. Each part only runs when yo
 - sell loose gems from your gem pouch at the gemshop
 - sell your skin bundle at the tannery
 - sell metals and stones (nuggets, bars) at the gemshop
+- sell spare runestones at the pawnshop (opt-in, see [Runestones](#runestones))
 - sell harvested trap components at the locksmith (Thieves only)
 - restock spare gem pouches at the gemshop
 - exchange foreign coins, then deposit at the bank or tip a bankbot
@@ -129,6 +130,33 @@ autoloot_metals:
 | sell_loot_ignored_metals_and_stones   | rare metals and stones    | Metals and stones NOT to sell. The full list of names is in `data/base-items.yaml`.         |
 | autoloot_container                    | none                      | Your autoloot container.                                                                    |
 | autoloot_metals                       | none                      | Set to `true` to also sell metals and stones from `autoloot_container`.                     |
+
+Names in `sell_loot_ignored_metals_and_stones` match whole words, so `tin` doesn't protect `platinum`.
+
+#### Runestones
+Opt-in. Sells spare runestones from your loot container at the pawnshop, keeping any your spells use.
+```yaml
+sell_loot_runestones: false
+sell_loot_runestones_container:
+sell_loot_runestones_keep_count: 0
+sell_loot_ignored_runestones:
+runestone_storage: backpack
+```
+
+| Setting                         | Default  | Purpose                                                                               |
+|---------------------------------|----------|---------------------------------------------------------------------------------------|
+| sell_loot_runestones            | false    | Turns runestone selling on.                                                           |
+| sell_loot_runestones_container  | none     | The container to sell from. Can be one container or a list. Required when this is on. |
+| sell_loot_runestones_keep_count | 0        | How many of each mineral to keep in each container. `0` sells them all.               |
+| sell_loot_ignored_runestones    | none     | Minerals NOT to sell, e.g. `quartz`. `base.yaml` lists all 25 with their spells.      |
+| runestone_storage               | backpack | Where your casting runestones are kept. sell-loot never sells from it.                |
+
+What it sells and what it leaves:
+- Only plain runestones of the 25 recognised minerals, like `quartz runestone`. Anything else in the container is left alone.
+- Minerals your settings use are never sold: any named in `runestone_name`, `waggle_sets`, `buff_spells`, `offensive_spells` or `restock`.
+- If a marked runestone (`... marked with a symbol for ...`) shares the container, no runestone of that mineral is sold from it, since getting a plain one could pick up the marked stone.
+- A container that matches `runestone_storage`, even with a shortened adjective (`zill pouch` for `zillinen pouch`), is skipped with a warning. If every container matches, no runestones are sold.
+- Runestones go to the pawnshop in the town you're selling in. If that town has no pawnshop on the map (Fang Cove, for one), sell-loot says so and keeps them.
 
 #### Trap components
 Thieves only. Removes your component container, sells the harvested traps in it to the locksmith in one go, and wears the container again. If other players are in the shop, it waits up to about 25 seconds for them to leave.
