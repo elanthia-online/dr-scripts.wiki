@@ -46,7 +46,7 @@ hunting_info:
 | after                     | Scripts to run, one after another, after the hunt. |
 | full_waiting_room         | Room to wait in when every hunting room is taken. Defaults to your `safe_room`. |
 | prefer_buddies            | `true`: look for a room with one of your `hunting_buddies` in it first, and only then for an empty one. |
-| avoid_buddies             | `true`: don't share a room with your hunting buddies either (seen, found hiding, or heard while it listens); only take empty rooms. A buddy in your group is fine. |
+| avoid_buddies             | `true`: don't share a room with your hunting buddies either (seen, found hiding, or named in anything it hears while it listens); only take empty rooms. A buddy in your group is fine. |
 | disable_room_descriptions | Turn room descriptions off during this hunt (FLAG DESCRIPTION OFF). Overrides `hunting_disable_room_descriptions`. |
 
 When a hunt is skipped by `stop_on`, `stop_on_low`, `moons` or `stop_on_encumbrance`, its `before` scripts have already run, and its `after` scripts still run. A hunt skipped by `boxes` runs neither.
@@ -83,9 +83,9 @@ custom_hunting_zones:
 | hunting_nemesis             |         | People you never share a room with. |
 | empty_hunting_room_messages |         | Things to say when you walk into a room that looks empty; one is picked at random. Leave it blank to say nothing. Hearing your own line back doesn't count as someone talking. |
 | hunting_room_min_mana       | 0       | Prefer rooms with at least this much mana (by perceiving). If none of the empty rooms have it, it uses an empty room anyway. Not checked for Moon Mages or Traders. |
-| hunting_room_strict_mana    | false   | With `hunting_room_min_mana`, only take a room with enough mana. |
+| hunting_room_strict_mana    | false   | With `hunting_room_min_mana`, only take a room with enough mana (an escort zone fallback still applies; see below). |
 | hunting_room_max_searches   | 30      | How many times to go round the zone looking for a room before giving up on the hunt. Between rounds it waits 20 to 40 seconds in the waiting room. |
-| custom_hunting_zones        |         | Your own zones: a name and a list of room ids. A name that's also in `data/base-hunting.yaml` replaces that zone's rooms. |
+| custom_hunting_zones        |         | Your own zones: a name and a list of room ids (or a single room id). A name that's also in `data/base-hunting.yaml` replaces that zone. |
 
 It only looks for a room on the first hunt, and when a hunt's zones don't include the one you're already standing in (your `custom_hunting_zones` count). It walks the rooms of the hunt's zones in order, and takes the first suitable one:
 1. Too many people (`hunting_buddies_max`), or a nemesis: skip it.
@@ -100,9 +100,9 @@ If it's too injured to search, it stops all hunting.
 
 How the `:zone:` list is used:
 * If the **first** zone is an escort zone, it takes that escort, and the other zones aren't used.
-* Otherwise it searches the rooms of **all** the ordinary zones together, in list order. If that search gives up (after `hunting_room_max_searches` rounds), it takes the escort into the first escort zone in the list, if there is one.
+* Otherwise it searches the rooms of **all** the ordinary zones together, in list order. If that search gives up (after `hunting_room_max_searches` rounds), it takes the escort into the first escort zone in the list, if there is one -- unless hunting was stopped meanwhile. Escort zones aren't checked for mana, so this fallback applies even with `hunting_room_strict_mana`.
 
-So `[rats, goblins]` searches both; `[rats, ship, goblins]` searches rats and goblins, then falls back to the ship escort; `[ship, rats]` always takes the ship escort. A `custom_hunting_zones` entry with an escort zone's name is your custom zone, not the escort.
+So `[rats, goblins]` searches both; `[rats, ship, goblins]` searches rats and goblins, then falls back to the ship escort; `[ship, rats]` always takes the ship escort. A `custom_hunting_zones` entry with an escort zone's name is your custom zone, not the escort. `;validate` warns when a list has escort zones it can never use.
 
 If no room is found and there is no escort zone to fall back on, that hunt is skipped without its `after` scripts, and it moves on to the next. If none of the hunt's zones exist, it tells you and stops; an empty `:zone:` list just skips the hunt.
 
@@ -165,7 +165,7 @@ hunting_disable_room_descriptions: false
 
 | Setting                           | Default       | Purpose |
 |-----------------------------------|---------------|---------|
-| prehunt_buff_waggle               | prehunt_buffs | The waggle set to cast (with `;buff`) before each hunt, if you have one. `;validate` warns if you have it but no `prehunt_buffing_room`. |
+| prehunt_buff_waggle               | prehunt_buffs | The waggle set to cast (with `;buff`) before each hunt, if you have one. `;validate` warns if you have it but no `prehunt_buffing_room`, or if you named a set you don't have. |
 | prehunt_buffing_room              |               | Room to walk to for those buffs. Blank: cast them where you are. |
 | cyclic_no_release                 |               | Cyclic spells not to release after a hunt. Every other cyclic is released. |
 | combat_trainer_gear_set           | standard      | The gear set it puts on after the last hunt. |
