@@ -46,7 +46,7 @@ hunting_info:
 | after                     | Scripts to run, one after another, after the hunt. |
 | full_waiting_room         | Room to wait in when every hunting room is taken. Defaults to your `safe_room`. |
 | prefer_buddies            | `true`: look for a room with one of your `hunting_buddies` in it first, and only then for an empty one. |
-| avoid_buddies             | `true`: don't share a room with your hunting buddies either; only take empty rooms. |
+| avoid_buddies             | `true`: don't share a room with your hunting buddies either (seen, found hiding, or heard while it listens); only take empty rooms. A buddy in your group is fine. |
 | disable_room_descriptions | Turn room descriptions off during this hunt (FLAG DESCRIPTION OFF). Overrides `hunting_disable_room_descriptions`. |
 
 When a hunt is skipped by `stop_on`, `stop_on_low`, `moons` or `stop_on_encumbrance`, its `before` scripts have already run, and its `after` scripts still run. A hunt skipped by `boxes` runs neither.
@@ -91,19 +91,20 @@ It only looks for a room on the first hunt, and when a hunt's zones don't includ
 1. Too many people (`hunting_buddies_max`), or a nemesis: skip it.
 2. A hunting buddy is there (unless `avoid_buddies`): take it.
 3. Anyone else who isn't in your group: skip it.
-4. Otherwise it SEARCHes for hidden people. If it finds signs of someone, it only takes the room if that's a buddy.
-5. It says one of your `empty_hunting_room_messages`, then listens for about 10 seconds. If someone else talks or attacks, it skips the room; if a buddy speaks, or nobody does, it takes it.
+4. Otherwise it SEARCHes for hidden people. If it finds signs of someone, it only takes the room if that's a buddy who speaks up (never with `avoid_buddies`).
+5. It says one of your `empty_hunting_room_messages`, then listens for about 10 seconds. If someone else talks or attacks, it skips the room; if a buddy speaks (unless `avoid_buddies`), or nobody does, it takes it.
 
 If it's too injured to search, it stops all hunting.
 
 **Escort zones** (in `escort_zones` in `data/base-hunting.yaml`) are entered with `;bescort` and left the same way after the hunt; they aren't checked for people, so entering one always succeeds.
 
-The `:zone:` list is tried in order. Ordinary zones next to each other are searched together, their rooms in list order. When it reaches an escort zone, it enters it only if the zones listed before it had no suitable room. So:
-* `[rats, goblins]`: search the rooms of both.
-* `[rats, ship]`: search rats; if no room is found there, take the escort into ship.
-* `[ship, rats]`: always take the escort into ship; rats is never used.
+How the `:zone:` list is used:
+* If the **first** zone is an escort zone, it takes that escort, and the other zones aren't used.
+* Otherwise it searches the rooms of **all** the ordinary zones together, in list order. If that search gives up (after `hunting_room_max_searches` rounds), it takes the escort into the first escort zone in the list, if there is one.
 
-If no room is found after `hunting_room_max_searches` rounds (and there is no escort zone later in the list), that hunt is skipped without its `after` scripts, and it moves on to the next. If none of the hunt's zones exist, it tells you and stops.
+So `[rats, goblins]` searches both; `[rats, ship, goblins]` searches rats and goblins, then falls back to the ship escort; `[ship, rats]` always takes the ship escort. A `custom_hunting_zones` entry with an escort zone's name is your custom zone, not the escort.
+
+If no room is found and there is no escort zone to fall back on, that hunt is skipped without its `after` scripts, and it moves on to the next. If none of the hunt's zones exist, it tells you and stops; an empty `:zone:` list just skips the hunt.
 
 #### When to stop
 ```yaml
@@ -164,7 +165,7 @@ hunting_disable_room_descriptions: false
 
 | Setting                           | Default       | Purpose |
 |-----------------------------------|---------------|---------|
-| prehunt_buff_waggle               | prehunt_buffs | The waggle set to cast (with `;buff`) before each hunt, if you have one. |
+| prehunt_buff_waggle               | prehunt_buffs | The waggle set to cast (with `;buff`) before each hunt, if you have one. `;validate` warns if you have it but no `prehunt_buffing_room`. |
 | prehunt_buffing_room              |               | Room to walk to for those buffs. Blank: cast them where you are. |
 | cyclic_no_release                 |               | Cyclic spells not to release after a hunt. Every other cyclic is released. |
 | combat_trainer_gear_set           | standard      | The gear set it puts on after the last hunt. |

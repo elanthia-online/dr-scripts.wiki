@@ -37,12 +37,12 @@ Implement only the hooks you need, and tolerate new ones appearing over time.
 | `buddy.settings` | Character settings (read-only) |
 | `buddy.hunting_info` | The hunts being run, from every hunting file |
 | `buddy.hunting_data`, `buddy.hunting_zones` | `data/base-hunting.yaml`, and its hunting zones |
-| `buddy.hunt_stop_reason` | Why the last hunt ended: `:bleeding`, `:boxes_full`, `:no_moons`, `:high_skills`, `:low_skills`, `:manual_stop`, `:duration`, `:burgle_time`, `:familiar_drag` or `:encumbrance`. Reset at the start of each hunt; `nil` when your `hunt_tick` returned `:break`. Read it in `after_hunt`. |
+| `buddy.hunt_stop_reason` | Why the last hunt ended: `:bleeding`, `:boxes_full`, `:no_moons`, `:high_skills`, `:low_skills`, `:manual_stop`, `:too_injured` (the room search found you too injured to search), `:duration`, `:burgle_time`, `:familiar_drag` or `:encumbrance`. Reset at the start of each hunt; `nil` when your `hunt_tick` returned `:break`. Read it in `after_hunt`. |
 | `buddy.stopped_for_bleeding` | Set when hunting stopped because you were bleeding |
 | `buddy.my_room_claim`, `buddy.need_relocation` | Free for plugins to use; hunting-buddy itself never reads them |
 | `buddy.stop_hunting`, `buddy.next_hunt` | End the current hunt and skip the rest / move on to the next |
 
-A plugin file that raises (or has a syntax error) when loaded is reported and skipped; the other plugins still load.
+A plugin file that raises (or has a syntax error) when loaded is reported and skipped; the other plugins still load. Likewise a hook that raises -- including `NotImplementedError` -- is skipped (logged with `$debug_mode_hunting`) and the other plugins still get the hook.
 
 ## Example: log the hunt lifecycle
 
