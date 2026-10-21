@@ -45,8 +45,8 @@ hunting_info:
 | during                    | Scripts to start in the background when the hunt starts. They're stopped when it ends, and also if you stop hunting-buddy mid-hunt. |
 | after                     | Scripts to run, one after another, after the hunt. |
 | full_waiting_room         | Room to wait in when every hunting room is taken. Defaults to your `safe_room`. |
-| prefer_buddies            | `true`: look for a room with one of your `hunting_buddies` in it first, and only then for an empty one. |
-| avoid_buddies             | `true`: don't share a room with your hunting buddies either (seen, found hiding, or named in anything it hears while it listens); only take empty rooms. A buddy in your group is fine. |
+| prefer_buddies            | `true`: look for a room with one of your `hunting_buddies` in it first, and only then for an empty one. The buddy's room still has to pass `hunting_buddies_max`, your nemesis list and `avoid_buddies` (with lich-5 that includes elanthia-online/lich-5#1815). |
+| avoid_buddies             | `true`: don't share a room with your hunting buddies either (seen, found hiding, or named in anything it hears in the room while it listens -- not ESP, logons and the like); only take empty rooms. A buddy in your group is fine, even hidden or talking. |
 | disable_room_descriptions | Turn room descriptions off during this hunt (FLAG DESCRIPTION OFF). Overrides `hunting_disable_room_descriptions`. |
 
 When a hunt is skipped by `stop_on`, `stop_on_low`, `moons` or `stop_on_encumbrance`, its `before` scripts have already run, and its `after` scripts still run. A hunt skipped by `boxes` runs neither.
@@ -85,7 +85,7 @@ custom_hunting_zones:
 | hunting_room_min_mana       | 0       | Prefer rooms with at least this much mana (by perceiving). If none of the empty rooms have it, it uses an empty room anyway. Not checked for Moon Mages or Traders. |
 | hunting_room_strict_mana    | false   | With `hunting_room_min_mana`, only take a room with enough mana (an escort zone fallback still applies; see below). |
 | hunting_room_max_searches   | 30      | How many times to go round the zone looking for a room before giving up on the hunt. Between rounds it waits 20 to 40 seconds in the waiting room. |
-| custom_hunting_zones        |         | Your own zones: a name and a list of room ids (or a single room id). A name that's also in `data/base-hunting.yaml` replaces that zone. |
+| custom_hunting_zones        |         | Your own zones: a name and a list of room ids (or a single room id). A name that's also in `data/base-hunting.yaml` replaces that zone; an entry with no rooms (blank or `[]`) doesn't. |
 
 It only looks for a room on the first hunt, and when a hunt's zones don't include the one you're already standing in (your `custom_hunting_zones` count). It walks the rooms of the hunt's zones in order, and takes the first suitable one:
 1. Too many people (`hunting_buddies_max`), or a nemesis: skip it.
