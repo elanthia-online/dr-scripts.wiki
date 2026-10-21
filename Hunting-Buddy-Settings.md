@@ -45,7 +45,7 @@ hunting_info:
 | during                    | Scripts to start in the background when the hunt starts. They're stopped when it ends, and also if you stop hunting-buddy mid-hunt. |
 | after                     | Scripts to run, one after another, after the hunt. |
 | full_waiting_room         | Room to wait in when every hunting room is taken. Defaults to your `safe_room`. |
-| prefer_buddies            | `true`: look for a room with one of your `hunting_buddies` in it first, and only then for an empty one. The buddy's room still has to pass `hunting_buddies_max`, your nemesis list and `avoid_buddies` (with lich-5 that includes elanthia-online/lich-5#1815). |
+| prefer_buddies            | `true`: look for a room with one of your `hunting_buddies` in it first, and only then for an empty one. A buddy's room with a nemesis is skipped; once elanthia-online/lich-5#1815 is in your Lich, it also has to pass `hunting_buddies_max` and `avoid_buddies`. |
 | avoid_buddies             | `true`: don't share a room with your hunting buddies either (seen, found hiding, or named in anything it hears in the room while it listens -- not ESP, logons and the like); only take empty rooms. A buddy in your group is fine, even hidden or talking. |
 | disable_room_descriptions | Turn room descriptions off during this hunt (FLAG DESCRIPTION OFF). Overrides `hunting_disable_room_descriptions`. |
 
