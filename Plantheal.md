@@ -23,8 +23,8 @@ Each cycle:
    - **Empathy mindstate < threshold** -- stops if threshold reached.
    - **Wound score is 0** -- if wounds detected, heals to full first.
    - **EV** is active -- casts it if not.
-   - At least one of **Heal** or **Regenerate** is active -- rebuffs via `buff plantheal`
-     if needed (Heal + Adaptive Curing strategy only).
+   - At least one of **Heal** or **Regenerate** is active -- if neither is, casts the Heal and
+     Regenerate entries of your `plantheal` waggle_set (Heal + Adaptive Curing strategy only).
    - **Plant noun** is re-resolved from `DRRoom.room_objs` -- ensures the correct noun
      is used even if the plant morphology changed (e.g. another empath's briar merged
      into a thicket). If the plant disappears entirely, stops.
@@ -46,7 +46,7 @@ The script picks how to heal you at startup, from the spells you know:
 
 | You know | Strategy | How it heals |
 |---|---|---|
-| **Heal** and **Adaptive Curing** | Passive (waggle) | Keeps Heal or Regenerate active by running `buff plantheal`, then waits where you are for your wounds to clear, checking every 5 seconds. If you are still wounded after 2 minutes, it walks to `healing_room` and runs `healme` as a fallback. Your `plantheal` waggle_set must contain a **Heal** or **Regenerate** entry. |
+| **Heal** and **Adaptive Curing** | Passive (waggle) | Keeps Heal or Regenerate active by casting those entries of your `plantheal` waggle_set, then waits where you are for your wounds to clear, checking every 5 seconds. If you are still wounded after 2 minutes, it walks to `healing_room` and runs `healme` as a fallback. Your `plantheal` waggle_set must contain a **Heal** or **Regenerate** entry. |
 | Anything else | `healme` | Walks to `healing_room` and runs the `healme` script. Warns at startup if you don't know Heal Wounds or Heal Scars, since `healme` relies on them. |
 
 The startup message says which one it chose.
@@ -117,9 +117,10 @@ this waggle_set. If `prep_room` is set, the script casts EV manually (the `buff`
 script has no concept of prepping in one room and casting in another).
 
 If you know **Heal** and **Adaptive Curing**, this waggle_set must also contain a
-**Heal** or **Regenerate** entry: the script runs `buff plantheal` to keep one of them
-active and heals you passively instead of running `healme` (see
-[Healing Strategy](#healing-strategy)). Blood Staunching can go here too.
+**Heal** or **Regenerate** entry: the script casts just those entries (never the whole set, so EV
+isn't recast by accident) to keep one of them active and heals you passively instead of running `healme` (see
+[Healing Strategy](#healing-strategy)). Blood Staunching can go here too, but it's only cast when
+`buff plantheal` casts the whole set to recast EV, which needs no `prep_room` (see [EV Casting](#ev-casting-buff-vs-manual)).
 
 ```yaml
 waggle_sets:
@@ -411,7 +412,7 @@ stow_hands
 |       |             on "no empathic bond" or "appreciates the sentiment")
 |       v
 |     heal (always runs after hugging):
-|       passive -> buff plantheal if no Heal/Regenerate, wait up to 120s,
+|       passive -> cast Heal/Regenerate if neither is up, wait up to 120s,
 |                  then walk_to(healingroom) -> healme if still wounded
 |       healme  -> walk_to(healingroom) -> healme
 |       |
@@ -432,7 +433,7 @@ pre_hug_check (runs before hug, returns noun or false):
   3. empathy >= threshold? -> if yes (and heal_past_ml=false), stop
   4. heal_between_hugs if wound score > 0
   5. ensure_ev (cast EV if not active)
-  6. ensure_healing_spells (passive strategy: buff plantheal if neither Heal nor Regenerate active)
+  6. ensure_healing_spells (passive strategy: cast the Heal/Regenerate entries if neither is active)
   7. resolve plant noun from DRRoom.room_objs -> if no plant, stop
 
 Script exits when FIRST of:
