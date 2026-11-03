@@ -20,7 +20,7 @@ workorder_recipes:
 | workorder_diff      | challenging | Difficulty to ask for. Can be a hash with one difficulty per discipline (see below). |
 | workorder_min_items | 2           | Fewest items to accept in an order. |
 | workorder_max_items | 3           | Most items to accept in an order. |
-| workorder_recipes   |             | Per discipline, the recipe names to accept. If a discipline isn't listed, any recipe marked for work orders in `base-recipes.yaml` is accepted. |
+| workorder_recipes   |             | Per discipline, the recipe names to accept. If a discipline isn't listed, any recipe marked for work orders in `base-recipes.yaml` is accepted. Recipes made from loose instructions, rather than a book, are never used. |
 
 ```yaml
 workorder_diff:
@@ -111,13 +111,14 @@ Each discipline uses its own tool list and belt:
 |--------------------------------|---------------------------------------------|-------------------|--------------------|
 | blacksmithing, weaponsmithing  | `forging_tools`                             | `forging_belt`    |                    |
 | tailoring                      | `outfitting_tools`                          | `outfitting_belt` | `outfitting_room`  |
-| shaping                        | `shaping_tools`, else `engineering_tools`   | `engineering_belt`| `engineering_room` |
-| carving                        | `carving_tools`, else `engineering_tools`   | `engineering_belt`| `engineering_room` |
+| shaping                        | `shaping_tools`                             | `engineering_belt`| `engineering_room` |
+| carving                        | `carving_tools`                             | `engineering_belt`| `engineering_room` |
 | tinkering                      | `engineering_tools`                         | `engineering_belt`| `engineering_room` |
 | remedies                       | `alchemy_tools`                             | `alchemy_belt`    | `alchemy_room`     |
 | artificing                     | `enchanting_tools`                          | `enchanting_belt` | `enchanting_room`  |
 
 ###### Weaponsmithing uses the blacksmithing society, and tinkering uses the Engineering society's master and logbook.
+###### For remedies, if `;remedy` finishes without the remedy in your hands, it stops with "WorkOrders: remedy did not leave _name_ (_noun_) in hand. Stopping."
 
 ### Argument Settings
 | Argument   | Purpose |
