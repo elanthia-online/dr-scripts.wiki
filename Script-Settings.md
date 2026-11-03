@@ -5,23 +5,23 @@
 
 # Script List
 #### [Almanac](https://github.com/elanthia-online/dr-scripts/wiki/Almanac-Settings) - Studies your almanac in the background every time its cooldown is up.
-#### [Appraisal](https://github.com/rpherbig/dr-scripts/wiki/Appraisal-Settings) - Trains the appraisal skill.
+#### [Appraisal](https://github.com/elanthia-online/dr-scripts/wiki/Appraisal-Settings) - Trains Appraisal on your zills, gem pouches, gear, bundle or the Crossing art gallery, sorting gem pouches as it goes.
 #### [Arrows](https://github.com/elanthia-online/dr-scripts/wiki/Arrows-Settings) - Buys the materials and makes one batch of arrows from your creature parts.
 #### [Astrology](https://github.com/elanthia-online/dr-scripts/wiki/Astrology-Settings) - Moon Mage: observes, predicts and runs Read the Ripples until Astrology is trained.
-#### [Athletics](https://github.com/rpherbig/dr-scripts/wiki/Athletics-Settings) - Trains the athletics skill.
+#### [Athletics](https://github.com/elanthia-online/dr-scripts/wiki/Athletics-Settings) - Trains Athletics by climbing, swimming or practicing on a climbing rope, with a routine for your town and ranks.
 #### [Attunement](https://github.com/elanthia-online/dr-scripts/wiki/Attunement-Settings) - Trains Attunement by walking rooms and perceiving; can also train Empathy (health) or Scholarship (sigils).
 #### [Avtalia](https://github.com/elanthia-online/dr-scripts/wiki/Avtalia-Settings) - Trader: tracks the mana in your avtalia cambrinth so combat-trainer can draw on it.
 #### [Bescort](https://github.com/elanthia-online/dr-scripts/wiki/Bescort-Settings) - Handles ferries, airships, mazes, rivers and other special travel; ;go2 uses it automatically.
 #### [Bolts](https://github.com/elanthia-online/dr-scripts/wiki/Bolts-Settings) - Buys the materials and makes one batch of crossbow bolts from your creature parts.
-#### [Buff](https://github.com/rpherbig/dr-scripts/wiki/Buff-Settings) - Buffs your character using waggle sets, many scripts utilize this!
+#### [Buff](https://github.com/elanthia-online/dr-scripts/wiki/Buff-Settings) - Casts one of your waggle sets of spells, khri or barbarian abilities; many scripts use it.
 #### [Buff Watcher](https://github.com/elanthia-online/dr-scripts/wiki/Buff-Watcher-Settings) - Keeps a waggle set of spells, khri or barbarian abilities up in the background.
-#### [Buffother](https://github.com/rpherbig/dr-scripts/wiki/Buffother-Settings) - Buffs another player using the Buff script!
+#### [Buffother](https://github.com/elanthia-online/dr-scripts/wiki/Buffother-Settings) - Casts the spells in one of your waggle sets on another player.
 #### [Burgle](https://github.com/elanthia-online/dr-scripts/wiki/Burgle-Settings) - Breaks into houses to train Athletics or Locksmithing, then searches for loot for Thievery and Stealth.
 #### [Carve](https://github.com/elanthia-online/dr-scripts/wiki/Carve-Settings) - Carves one item from stone or bone.
 #### [Carve Lockpicks](https://github.com/elanthia-online/dr-scripts/wiki/Carve-Lockpicks-Settings) - Carves lockpicks from keyblank pockets, sorting grandmaster's and master's picks and ringing them in 25s.
-#### [Charge Holy Weapon](https://github.com/rpherbig/dr-scripts/wiki/Charge-Holy-Weapon-Settings) - Charges a paladin's holy weapon.
+#### [Charge Holy Weapon](https://github.com/elanthia-online/dr-scripts/wiki/Charge-Holy-Weapon-Settings) - Paladin: recharges your holy weapon at a Chadatru altar or with a holy icon when it runs low.
 #### [Clerk Tools](https://github.com/elanthia-online/dr-scripts/wiki/Clerk-Tools-Settings) - Gets your crafting tools from a society clerk, or stores them there.
-#### [Combat Trainer](https://github.com/rpherbig/dr-scripts/wiki/Combat-Trainer-Settings) - Primary combat trainer for dr-scripts.
+#### [Combat Trainer](https://github.com/elanthia-online/dr-scripts/wiki/Combat-Trainer-Settings) - Primary combat trainer for dr-scripts.
 #### [Craft](https://github.com/elanthia-online/dr-scripts/wiki/Craft-Settings) - Trains a crafting skill by making and discarding one rank-appropriate item.
 #### [Empathylink](https://github.com/elanthia-online/dr-scripts/wiki/Empathylink-Settings) - Empath: heals your hunting buddies during combat-trainer, by transfer or Hodierna link.
 #### [Enchant](https://github.com/elanthia-online/dr-scripts/wiki/Enchant-Settings) - Enchants an artificing item from its recipe; used by workorders and craft.
@@ -77,7 +77,7 @@ def setup
 end
 ```
 3. Name the github wiki page, **Scriptname-Settings**. This should be automatic if you name the New Page appropriately. So, pick.lic's page would be named Pick Settings, and the system will automatically name it:    
-`https://github.com/rpherbig/dr-scripts/wiki/Pick-Settings`
+`https://github.com/elanthia-online/dr-scripts/wiki/Pick-Settings`
 4. Follow the same formatting as the others being sure to include a short description!
 
 ```markdown
