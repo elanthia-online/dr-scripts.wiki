@@ -140,6 +140,8 @@ Spell lists use the options described on [[buff_spells]] and [[offensive_spells]
 | symbiosis_learning_threshold   | `2`     | With symbiosis or sorcery spells on `use_auto_mana`, a cast that gains fewer mindstates than this adds mana next time. |
 | custom_spell_prep              |         | Default `custom_prep` for spells that don't set their own. |
 
+A spell with `night: true` is only cast at night, and one with `day: true` only by day, going by [moonwatch](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-moonwatch.lic). Moon spells (Moonblade, Focus Moonbeam, Cage of Light and so on) are skipped while moonwatch can't say which moons are up.
+
 ### Mana and cambrinth
 
 | Setting                        | Default   | Purpose |
@@ -188,7 +190,7 @@ Spell lists use the options described on [[buff_spells]] and [[offensive_spells]
 | tk_ammo              |            | Item to get and drop for TKT/TKS. |
 | sliver_recast_delay  | `180`      | Moon Mage: seconds between sliver casts. |
 | runestone_storage    | `backpack` | Where runestones are kept. |
-| ignored_npcs         | familiars and pets (cat, crow, dog, ...) | NPCs to ignore, such as Warrior Mage familiars, so they aren't targeted or appraised. |
+| ignored_npcs         | familiars and pets (cat, crow, dog, ...) | NPCs to ignore, such as Warrior Mage familiars, so they aren't targeted or appraised. An entry can be a noun or a creature's full name. Ignored NPCs don't count toward `dance_threshold` and `retreat_threshold` either. |
 
 ## Pet
 Necromancer only.
