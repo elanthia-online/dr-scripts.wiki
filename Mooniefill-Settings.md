@@ -36,7 +36,7 @@ There are no settings for these; this is what to expect.
 5. It gets your telescope the first time it's needed, then CENTERs on the first body and PEERs.
 6. After a successful observation, it recasts your buffs and checks PREDICT STATE. **It stops as soon as the pool is full.** Otherwise it waits for "You feel you have sufficiently pondered" (the game's 2-4 minute observation timer) and observes the same body again.
 7. When a body can't help, it moves on to the next body. That covers a body that isn't in the sky ("turns up fruitless", "foiled by the daylight", "need a periscope"), one that clouds hide, and one the game says has nothing to add ("You believe you've learned all that you can", "Too many futures cloud your mind").
-8. It puts the telescope away once, when the run ends.
+8. It puts the telescope away once, when the run ends, even if you stop it with `;kill mooniefill`.
 
 * **It can take a while.** Every successful observation is followed by the game's 2-4 minute timer. It reports the pool's level after each one, for example "MoonieFill: Survival: modest understanding (4/10)."
 * If nothing in the sky within your circle feeds a pool, it says "Nothing in the sky within your circle feeds Offense right now" (or whichever pool) and moves on. That's usual for offense by day below circle 46, because until then every offense body is a constellation.
