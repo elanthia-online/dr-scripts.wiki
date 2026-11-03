@@ -64,7 +64,9 @@ Your safe vitality levels are set from `health_threshold` (the level at which af
 
 #### How patients are handled
 There are no settings for these; this is what to expect.
-- **Wounds.** With Link Unity, wounds are taken through the link and redirected to parts of you that aren't hurt. Without it, it takes them by touch. Link Unity is optional.
+- **Wounds.** With Link Unity, it takes a patient's wounds through the link in one step. Otherwise it redirects incoming wounds to a part of you that isn't hurt, then transfers the patient's wounds by touch. Link Unity is optional.
+- **Unity's recovery.** After each use, Unity needs about a minute to recover, until the game says it has. Patients who arrive meanwhile are healed the other way, by redirect and transfer.
+- **A lapsed link.** If a transfer fails because your empathic link with the patient has lapsed, the patient isn't counted as healed.
 - **Parasites and leeches** are tended between other steps.
 - **One spell at a time.** Flush Poisons, Cure Disease and Vitality Healing take turns; the others wait in line.
 - **Dead patients.** A patient with massive wounds is healed through a basic link, not Link Unity, and nothing else is done until they're out of danger.
