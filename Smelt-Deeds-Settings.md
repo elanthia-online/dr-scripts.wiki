@@ -16,8 +16,9 @@ If you're already standing at an empty crucible with no one else around (group m
 These towns have crucibles it knows about: Crossing, Leth Deriel, Volcano, Muspar'i, Riverhaven, Langenfirth, Therenborough, Shard, Shadow's Reach, Ratha, Aesry, Hibarnhvidar, Fang Cove, Mer'Kresh and Boar Clan.
 
 * It only uses `hometown`; `force_crafting_town` isn't read.
-* **If your `hometown` isn't on that list and you aren't already at an empty crucible, it says it failed to find an empty room, then carries on where you are, with no crucible.** Start it at a crucible instead.
-* If every crucible is busy, it keeps searching until one is free.
+* **If your `hometown` isn't on that list and you aren't already at an empty crucible, it says "DRCT: No rooms to search, stopping the search.", then carries on where you are, with no crucible.** Start it at a crucible instead.
+* If every crucible is busy, it goes to a nearby waiting room, pauses for 20 to 40 seconds ("DRCT: Failed to find an empty room, pausing _N_ seconds.") and searches again, until one is free.
+* If it can't reach any of the crucible rooms 3 searches in a row, it gives up the search and carries on where you are, with no crucible.
 
 #### Tools
 ```yaml
