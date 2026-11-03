@@ -75,7 +75,7 @@ There are no settings for these; this is what to expect.
    * Armor that can't be taken off yet (it "constricts tighter around you") is left on, and it says so.
    * The removed item is tied to its `tie_to`, sheathed if it's a `wield` item, put in its `container`, or otherwise STOWed. If there's no room to stow it, it's worn again.
 4. Gets and wears each piece of the set you aren't wearing yet: unties it, wields it, takes it out of its `container`, or otherwise GETs it, then WEARs it.
-   * **A piece of the set that's already in your hands is put away, not worn.** Empty your hands first.
+   * A piece of the set that's already in your hands is worn straight from your hands (or put away, if it isn't something you wear). If that fails, it beeps and says "could not wear or put away, check your hands:" with the item and what you're holding.
 5. Runs SORT AUTO HEAD, if `sort_auto_head` is on.
 
 **If a piece can't be found, it beeps and says "MISSING EQUIPMENT - Please verify these items are in a closed container and not lost:" with the item names.**
