@@ -570,7 +570,7 @@ Leave `worn_trashcan` and `worn_trashcan_verb` at the top level; they are shared
 
 ## Troubleshooting
 
-- **"No scroll stacker settings found" or "No scroll stackers defined."** Your YAML is missing the `stack_scrolls:` block or its `stackers:` list. See [YAML Configuration](#yaml-configuration).
+- **"No scroll stacker settings found." or "No scroll stackers defined in settings."** Your YAML is missing the `stack_scrolls:` block or its `stackers:` list. See [YAML Configuration](#yaml-configuration).
 - **A deprecation notice prints on startup.** You are on the legacy top-level format. It still works; see [Migrating from the Legacy Format](#migrating-from-the-legacy-format) to unlock limits and stats.
 - **Listings look out of date.** Run `;stack-scrolls reset` to re-read your stackers after adding or removing scrolls by hand.
 - **`get` says no scroll found.** Matching is exact on name or abbreviation. Check the spelling, quote multi-word names, or run `;stack-scrolls` to see exactly what is stacked.
