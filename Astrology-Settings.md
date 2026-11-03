@@ -47,6 +47,8 @@ telescope_storage:
 
 If observing hurts ("The pain is too much" or "Your vision is too fuzzy"), it puts the telescope away, runs `;safe-room force`, walks back, recasts your buffs and carries on.
 
+If a telescope search "turns up fruitless", it moves on to the next body. If it "is foiled by the daylight", it observes the heavens again and starts over with what's up now, at most 3 times ("Astrology: Max observation retries reached. Aborting check_heavens.").
+
 #### Predictions
 ```yaml
 astrology_pool_target: 1
