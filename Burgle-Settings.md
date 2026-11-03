@@ -6,6 +6,7 @@ Breaks into a house with BURGLE, searches it for loot, and leaves by the window.
 ###### You must run it as `;burgle start`. Without `start` it won't run, which protects you from starting it by accident or with a typo.
 ###### While it runs, your other scripts are paused, and `;jail-buddy` is started if it isn't already running. `;buff-watcher` and `;wand-watcher` never act during a burgle.
 ###### It checks BURGLE RECALL first. If the heat hasn't died down from your last caper, it exits quietly without doing anything, so it's safe to call often.
+###### It only reacts to the game's own lines, such as the footsteps warning, the group messages and the room titles inside the house. Another player saying or thinking the same words can't set it off.
 
 ## Settings
 ### YAML Settings
