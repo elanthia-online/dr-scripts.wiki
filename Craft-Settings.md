@@ -108,6 +108,8 @@ The item is chosen from your ranks in the skill.
 
 The work itself is done by `;sew` (knitting and sewing), `;shape`, `;smith`, `;remedy` and `;enchant`, so their tool settings apply.
 
+If `;remedy` finishes without the remedy in your hands, craft stops with "Craft: remedy did not leave _name_ (_noun_) in hand. Stopping.", rather than throwing away a remedy you had stored.
+
 ### Argument Settings
 | Argument | Purpose |
 |----------|---------|
