@@ -24,7 +24,7 @@ forge_private_forge_cost:
 | use_private_forge        | false   | Smelt in the town's private forge instead of a public crucible. The older name `forge_use_private_forge` also works. |
 | forge_private_forge_cost | 50,000  | Copper to have on hand for the private forge. |
 
-Without a private forge it finds an empty crucible in town. If `use_private_forge` is on and your town has no private forge, it stops and lists the towns that do (Crossing, Leth Deriel, Shard, Shadow's Reach, Aesry and Fang Cove).
+Without a private forge it finds an empty crucible in town. If `use_private_forge` is on and your town has no private forge, it stops and lists the towns that do (Crossing, Leth Deriel, Volcano, Shard, Shadow's Reach, Aesry, Hibarnhvidar, Fang Cove and Boar Clan).
 
 #### Smelting tools
 `;smelt` does the smelting, using your forging tools:
