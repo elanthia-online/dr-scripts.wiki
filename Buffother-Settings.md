@@ -1,18 +1,42 @@
 ## Description
-This script will cast user-defined sets of spells, utilizing the buff script, onto a friendly target.
-###### Warning: This script doesn't check if you know the spell, if it is castable on another, or if the spell is currently active on the target.
+Casts the spells in one of your waggle sets on another player. Use it when playing by hand, for example to buff a friend before a hunt. It can walk to the room they're in first.
+
+###### It doesn't check whether you know each spell, whether it can be cast on someone else, or whether they already have it. It casts every spell in the set, every time.
+###### When it stops, it releases any mana you were holding.
+
 ## Settings
 ### YAML Settings
-#### Waggle Sets
-A Waggle Set containing the spells you want to buff the friendly target with is required. Please refer to the [Buff](https://github.com/rpherbig/dr-scripts/wiki/Buff-Settings) tutorial for help with that setup.
+#### Waggle sets
+```yaml
+waggle_sets:
+  friend:
+    Centering:
+      mana: 20
+    Manifest Force:
+      mana: 20
+      cambrinth:
+      - 20
+waggle_force_cambrinth: true
+```
+| Setting                | Default | Purpose |
+|------------------------|---------|---------|
+| waggle_sets            |         | The set named on the command line holds the spells to cast. Each spell is set up as in any [waggle set](https://github.com/elanthia-online/dr-scripts/wiki/Waggle-Sets); its `cast` and `recast` values are replaced, so every spell is cast at your target. |
+| waggle_force_cambrinth | true    | Always charge cambrinth for spells that list it. |
+
+* It waits for at least 40 mana before each spell. The waggle mana and concentration thresholds aren't used.
+* **A set name you don't have does nothing, without a message.**
+* Spells only: a Thief's khri list or a Barbarian's ability list can't be used.
+
 ### Argument Settings
-##### Supported Args
-| Argument         | Purpose                                                       |
-|------------------|---------------------------------------------------------------|
-| recipient          | Name of the person to buff! |
-| set                | Name of the set to buff them with! |
-| room number (optional) | Run to this room, where the recipient is, and buff them there |
+| Argument   | Purpose |
+|------------|---------|
+| recipient  | Required. The player to buff. |
+| set        | Required. The waggle set to cast on them. |
+| _room id_  | Optional. Walk to this room first ("Tracking down _name_ in room #_id_!"). |
+
+If the player isn't in the room, it says "_Name_ not found in room. Exiting..." and stops.
+
 ## Usage
-Use this script when manually playing.
-`;buffother john set` - buff in the same room.
-`;buffother john set rnum` - run to their room, then buff.
+`;buffother bobafett friend`: buff them in the room you're in.
+
+`;buffother bobafett friend 1234`: walk to room 1234, then buff them.
