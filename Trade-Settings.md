@@ -53,6 +53,7 @@ trade_tasks: true
 There are no settings for how contracts are chosen; this is what to expect:
 * At each outpost, it delivers any contracts for that town, dumps any expired contracts along with their crates, and takes a new contract if it doesn't already hold one from that town.
 * It heads for the nearest outpost it has business at. When enough contracts pile up for one town, it works its way toward that town instead.
+* In Therengia, the caravan can't get past Ker'Leor's fallen tree, so the east (Therenborough, Langenfirth and Riverhaven) and the west (Fornsted, Hvaral and Muspar'i) are traded as two halves. It only heads for towns on your side. If every contract you hold is for the other side, it says "Your caravan can't reach any town you hold a contract for from here. Waiting for a contract to expire." It waits at the outpost, checking every 5 minutes, then drops the expired contract and its crate and carries on.
 * Before taking each contract, it runs `;buff trade`. If you have no `trade` [waggle set](https://github.com/elanthia-online/dr-scripts/wiki/Waggle-Sets), `;buff` just says so.
 * It feeds the caravan at each outpost, and forages grass for the feedbag on the trail when the feedbag runs low.
 * After each delivery it runs `;safe-room`, which only does anything if you need healing.
@@ -143,8 +144,8 @@ With `exit`, it then logs you out.
 ### Argument Settings
 | Argument | Purpose |
 |----------|---------|
-| _room id_ | Take your caravan to this room, then stop. You need a caravan already. |
-| outpost _town_ | Take your caravan to this town's trade outpost, then stop. Use the town's first word, for example `outpost shard`. |
+| _room id_ | Take your caravan to this room, then stop. You need a caravan already. If the caravan has no way there, it says "Your caravan has no way to room _id_ from here, so the script is stopping here." |
+| outpost _town_ | Take your caravan to this town's trade outpost, then stop. Use the town's first word, for example `outpost shard`. It stops the same way as above if the caravan has no way there. |
 | closeup | Deliver everything, take no new contracts, then stable or return the caravan. |
 | duration _minutes_ | Trade for this many minutes, then close up. |
 | hunt | Hunt occasionally (see Hunting). Works on its own or after `duration`. |
