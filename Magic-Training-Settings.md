@@ -30,7 +30,7 @@ magic_training:
 * **With no spells set up, it says "Done training magics" and exits straight away.**
 * With `use_auto_mana: true`, it works out the mana and cambrinth charges from DISCERN. The result is remembered and checked again every `check_discern_timer_in_hours` (24 hours by default).
 * Moon Mage spells that need a moon are skipped while none is up. A moon only counts if it won't set for at least 4 more minutes, going by [moonwatch](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-moonwatch.lic), which is started if it isn't running. Cage of Light is cast at `ambient` instead of being skipped. A skipped spell is tried again next round, but only if another skill had a spell to cast this round. **If the moon spell's skill is the only one left to train, it says "Done training magics" and exits.**
-* **With Invocation of the Spheres, if it can't get your telescope or can't see a planet that matches one of the spell's stats, it says "DRCMM: Could not set planet data. Cannot cast IOTS." and the script stops with an error instead of skipping the spell.**
+* Invocation of the Spheres, or any spell with `stats`, is never skipped in advance. Right before each cast, it gets your telescope (`telescope_name` and `telescope_storage`, see [Astrology](https://github.com/elanthia-online/dr-scripts/wiki/Astrology-Settings)), looks at each planet, puts the telescope away, and casts at the first planet it saw that matches one of the spell's stats. If it can't get the telescope or no matching planet is up, it says "DRCMM: Could not set planet data. Cannot cast _abbrev_." and moves on. **If that's the only skill left to train, it keeps trying, round after round, until the time is up.**
 
 #### Where and how much
 ```yaml
