@@ -55,14 +55,25 @@ lich_triggers:
 * `=pause` needs a plain number of seconds. Anything else, such as `=pause {5 seconds}` or a UserVar that isn't set, is skipped with a message, and the next response runs straight away.
 * `=logf` and `=logw` stop trigger-watcher if the text contains `}}`. Only simple code, in a single pair of inner braces, is supported.
 * `=logf` writes the text inside brackets and quotes, for example `2026-10-04 01:23pm ["Saw a thing"]`. The file is created relative to the folder Lich runs from.
-* `=exec` and `=execw` split the arguments on spaces, so an argument can't contain a space.
+* `=exec` and `=execw` split the arguments you type on spaces, so a typed argument can't contain a space. A capture group (below) fills the argument it's written in, spaces and all.
 
 #### Substitutions
 Before the responses run, it fills these in:
-* `$1` to `$9`: the matching capture group from your `triggers` regex, for example `You are (.*) years old` with `say I am $1`. `$0` is the whole matched text. If the group doesn't exist, it warns you and leaves `$1` as it is.
 * `$name`: the value of the UserVar `name`. The name must start with a letter and be at least two characters long. If the UserVar isn't set, it warns you and leaves the text alone.
+* `$1` to `$9`: the matching capture group from your `triggers` regex, for example `You are (.*) years old` with `say I am $1`. `$0` is the whole matched text. If the group doesn't exist, it warns you and leaves `$1` as it is.
 
 ###### Every `$word` in a response is treated as a UserVar, including inside `=eval` code. If a UserVar happens to share the name of a Ruby `$global` you use, its value is put in instead.
+
+Capture groups are text from the game, so they're put in as written: they can't turn a response into a different trigger command, and they aren't read again for `$` references. Where they go depends on the response:
+
+| Response | Capture groups |
+|----------|----------------|
+| Plain commands, `=pause` | Filled in. |
+| `=exec`, `=execw` | Filled into the arguments, never the script name. |
+| `=logf`, `=logw` | Filled into the text, after any Ruby in inner braces has run. |
+| `=eval`, `=if`, `=uvar` | **Not filled in, because these run Ruby.** The `$1` stays as written, and it warns you once per trigger. |
+
+To use a capture group in Ruby, read it from the trigger's match instead, which is kept under the trigger's name. For a trigger named `age` that watches for `You are (.*) years old`: `=eval {UserVars.age = Flags['age'][1]}`.
 
 #### What happens when a trigger fires
 There are no settings for these; this is what to expect.
