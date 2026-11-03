@@ -51,11 +51,14 @@ Before starting it casts your `sew` waggle set, if you have one. It also casts y
 
 #### How crafting is handled
 There are no settings for these; this is what to expect.
-- **Material.** Knitting uses yarn. For sewing, the material name is a cloth (burlap, linen, silk, imperial weave and so on), and it takes `<material> cloth`. Anything else is taken as `<material> leather`.
+- **Empty hands.** A new item starts with empty hands: anything you're holding is put away first, and tools go back on your belt. Enhancements keep the item you're working on in hand.
+- **Material.** Knitting uses yarn. For sewing, the material name is a cloth (burlap, linen, silk, imperial and so on), and it takes `<material> cloth`. Anything else is taken as `<material> leather`.
+- **Offcuts.** The cloth or leather left over after cutting is picked up and put back in `crafting_container`.
 - **Parts.** When the item needs a part assembled (padding, a handle, a hilt, cord and so on), it takes the part from `crafting_container` and assembles it.
 - **Not enough material.** It stops and says so.
 - **Rented rooms.** If you're in a rented crafting room, it checks the rental notice and renews the rental when there are under 10 minutes left, or when the game warns it's almost up.
 - **Engaged.** If you're in combat, it retreats and waits before carrying on.
+- **Odd replies.** If the game answers the same step with something sew doesn't recognize 3 times in a row, it stops with "sew: No recognized response to '_command_' after 3 tries. Cannot continue crafting."
 
 ### Argument Settings
 **Make an item from a book:**
