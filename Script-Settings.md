@@ -51,6 +51,7 @@
 #### [Sorter](https://github.com/elanthia-online/dr-scripts/wiki/Sorter-Settings) - Shows container, inventory and look lists sorted into item categories, with counts.
 #### [Stack Scrolls](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-stack-scrolls.lic) - Files loose scrolls into your scroll stackers, pulls single copies, and prunes, cleans or consolidates them.
 #### [Task Forage](https://github.com/elanthia-online/dr-scripts/wiki/Task-Forage-Settings) - Runs Trading forage tasks for the task giver in the Crossing or Shard.
+#### [Taskmaster](https://github.com/elanthia-online/dr-scripts/wiki/Taskmaster-Settings) - Hollow Eve: does the crafting taskmasters' tasks for Poltu, Bradyn and Zasele, and sorts the prize sacks.
 #### [Tessera](https://github.com/elanthia-online/dr-scripts/wiki/Tessera-Settings) - Uses your tessera in the background to train Trading whenever it is low.
 #### [Tinker](https://github.com/elanthia-online/dr-scripts/wiki/Tinker-Settings) - Makes tinkering items such as crossbows, enhances them, or presses mechanisms.
 #### [Tome](https://github.com/elanthia-online/dr-scripts/wiki/Tome-Settings) - Studies a scholarship tome, in the background or until a Scholarship goal.
