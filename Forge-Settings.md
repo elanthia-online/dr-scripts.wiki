@@ -81,7 +81,7 @@ There are no settings for these; this is what to expect.
 ### Argument Settings
 **Make an item from a book:**
 
-`;forge [finish] <type> <chapter> "<recipe name>" <metal> <noun> [skip] [debug]`
+`;forge [finish] <type> <chapter> "<recipe name>" <metal> <noun> [skip] [here] [debug]`
 
 | Argument    | Purpose |
 |-------------|---------|
@@ -92,15 +92,16 @@ There are no settings for these; this is what to expect.
 | metal       | The ingot's metal, e.g. `bronze` or `steel`. It takes `<metal> ingot` from `crafting_container`. |
 | noun        | The finished item's noun. |
 | skip        | Don't check oil and wire brush at the start. |
+| here        | Forge in the room you're in, instead of walking to the private forge first when `use_private_forge` is on. In a rented forge it still checks the rental notice. |
 | debug       | Verbose debug output. |
 
 **Make an item from instructions:**
 
-`;forge [finish] instructions <metal> <noun> [skip] [debug]`
+`;forge [finish] instructions <metal> <noun> [skip] [here] [debug]`
 
 **Enhance a finished item:**
 
-`;forge <temper|hone|balance|lighten|reinforce> <noun> [skip] [debug]`
+`;forge <temper|hone|balance|lighten|reinforce> <noun> [skip] [here] [debug]`
 
 Hone and balance are for weapons; lighten and reinforce are for armor and shields.
 
