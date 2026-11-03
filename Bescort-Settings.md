@@ -5,6 +5,7 @@ You rarely need to run it yourself. When `;go2` (and any script that walks you s
 
 ###### If you don't have the coins for a fare, it says "Get money you slob!" and stops, unless you turn on `bescort_fare_handling`.
 ###### While it waits for a ferry or similar to arrive, it hides, unless you turn that off.
+###### It only reacts to the game's own lines, so another player saying or thinking the same words can't fool it.
 
 ## Settings
 ### YAML Settings
@@ -39,12 +40,19 @@ mountable_dismount:
 ```
 | Setting            | Default | Purpose |
 |--------------------|---------|---------|
-| flying_mount       |         | Your flying mount. It must contain `broom`, `dirigible`, `carpet`, `rug`, `phoenix feather` or `cloud`. |
+| flying_mount       |         | Your flying mount. It must contain `broom`, `dirigible`, `carpet`, `rug`, `phoenix feather`, `cloud` or `spire`. |
 | mountable_item     |         | For a phoenix feather or cloud: the item you activate, if it's different from `flying_mount`. |
 | mountable_verb     |         | For a cloud: the verb that activates it (for example `rub`). |
 | mountable_dismount |         | For a cloud: the verb that dismisses it. |
 
 With a flying mount, bescort flies over the ice road, the Faldesu and the Segoltha, and into the cave trolls area. `fly_under_gondola` needs one.
+
+A `spire` conjures the Maelstrom: bescort STAREs at the spire, PUSHes the maelstrom and commands its speed. Afterwards it PUNCHes the maelstrom to get the spire back, and puts the spire away.
+
+#### Swimming
+Without a flying mount, bescort swims the Faldesu, the Segoltha and the stream into the cave trolls area. If you have a `swimming` [gear set](https://github.com/elanthia-online/dr-scripts/wiki/Weararmor-Settings) in `gear_sets`, it empties your hands and changes into that set first, then puts your `standard` set back on afterwards. It puts the standard set back on even when the change into the swimming set only partly worked.
+
+For the Faldesu, it only swims with 140 Athletics or more, and takes the ferry otherwise. From 300 Athletics, it swims without changing gear.
 
 #### Ice road
 ```yaml
@@ -98,7 +106,7 @@ Run `;bescort <route> <where to>`. The routes:
 | cave_trolls | enter, exit | The cave trolls hunting area beyond the stream. |
 | asketis_mount | up, down | Asketi's Mount, for black marble gargoyles. |
 | abyss | | The Cleric entrance to the Abyss. Requires Rezz. |
-| coffin | | Into the Abyss through the coffin (lanky grey lachs and others). |
+| coffin | | Into the Abyss through the coffin (lanky grey lachs and others). It needs [moonwatch](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-moonwatch.lic) to tell day from night, and stops before walking anywhere if moonwatch can't say. |
 | eluned | | Into the Crystal Cavern of Eluned. |
 
 #### The ways (Moon Mages)
