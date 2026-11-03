@@ -24,7 +24,7 @@ waggle_sets:
 If the set doesn't exist, it says "No spells defined in buff set" and stops.
 
 A buff counts as active when:
-* **Spells:** each spell in the set is active, with more time left than its `recast` value, if it has one.
+* **Spells:** each spell in the set is active, with more time left than its `recast` value, if it has one. A spell with `night: true` doesn't count by day, and one with `day: true` doesn't count at night, so it doesn't keep pausing your scripts for a spell it can't cast yet. Day and night go by the sun data [moonwatch](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-moonwatch.lic) keeps; with none, neither kind counts.
 * **Thief khri:** each khri named in the set is active.
 * **Barbarian abilities:** each ability in the set is active.
 
