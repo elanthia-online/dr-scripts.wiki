@@ -118,7 +118,9 @@ If it can't see the sky, or observing hurts ("The pain is too much" or "Your vis
 #### Predicting
 * It only predicts while Astrology is at 25 mindstates or below, unless `predict_regardless_of_mindstate` is on.
 * Without `use_partial_pools`, it predicts when the game says a pool is full, aligning to that pool. If it isn't sure which, it checks with PREDICT STATE ALL first.
+* If all five pools are full, it skips the telescope and goes straight to predicting.
 * If a creature closes to melee or pole range during a prediction, it retreats.
+* It only reacts to the game's own messages, so other players' speech, whispers or ESP can't set off an observation, a prediction or a retreat.
 
 #### Divination
 ```yaml
