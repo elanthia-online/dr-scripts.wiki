@@ -1,5 +1,5 @@
 ## Description
-Forges one blacksmithing, weaponsmithing or armorsmithing item from its recipe. It buys the parts the recipe needs (and the ingot, if you ask it to), goes to an anvil, checks your oil, then has `;forge` do the smithing. It can also stamp the item and apply enhancements such as tempering or honing.
+Forges one blacksmithing, weaponsmithing or armorsmithing item from its recipe. It buys the parts the recipe needs that you don't already have (and the ingot, if you ask it to), goes to an anvil, checks your oil, then has `;forge` do the smithing. It can also stamp the item and apply enhancements such as tempering or honing.
 
 [craft](https://github.com/elanthia-online/dr-scripts/wiki/Craft-Settings) runs it for forging training.
 
@@ -20,24 +20,24 @@ forge_private_forge_cost:
 | use_private_forge        | false   | Forge in the town's private forge. The older name `forge_use_private_forge` also works. |
 | forge_private_forge_cost | 50,000  | Copper to have on hand for the private forge. |
 
-Without a private forge, it finds a free anvil in town. With one, it walks to the private forge and checks the rental notice, renewing the rental if it has under 15 minutes left. Private forges are in Crossing, Leth Deriel, Shard, Shadow's Reach, Aesry and Fang Cove; if your town has none, it stops and says so.
+Without a private forge, it finds a free anvil in town. With one, `;forge` walks to the private forge and checks the rental notice, renewing the rental when it has under 10 minutes left (see [Forge](https://github.com/elanthia-online/dr-scripts/wiki/Forge-Settings)). Private forges are in Crossing, Leth Deriel, Volcano, Shard, Shadow's Reach, Aesry, Hibarnhvidar, Fang Cove and Boar Clan; if your town has none, it stops and lists them.
 
 #### Materials
 ```yaml
-workorders_materials:
-  metal_type: bronze
 crafting_container: backpack
 crafting_items_in_container:
 forging_belt:
+forging_tools:
+worn_trashcan:
+worn_trashcan_verb:
 ```
 | Setting                     | Default  | Purpose |
 |-----------------------------|----------|---------|
-| workorders_materials: metal_type | bronze | The ingot bought with the `buy` argument. |
-| crafting_container          | backpack | Where the ingot, parts and oil are kept. |
+| crafting_container          | backpack | Where the ingot, parts and oil are kept. Parts already in here are used instead of buying more. |
 | crafting_items_in_container |          | Items to take only from `crafting_container`, such as oil. |
 | forging_belt                |          | Toolbelt your forging tools hang on, if any. |
-
-###### With `buy`, the ingot it buys is your `metal_type`, whatever metal you name in the command. Name the same metal, or the forging won't find it.
+| forging_tools               | bellow, diagonal-peen hammer, shovel, tong | Your forging tools. It also uses this list to tell the finished item from a tool with the same name. |
+| worn_trashcan / worn_trashcan_verb |   | A worn trash container, and the verb that empties it. The leftover piece of a small ingot is taken to the forge's trash room and thrown away there, into this if you have one. |
 
 #### Buffs
 Before forging, it casts your `smith` waggle set, if you have one.
@@ -48,11 +48,16 @@ waggle_sets:
 
 #### How it works
 There are no settings for these; this is what to expect.
-- **Coin.** It makes sure you have 3,000 copper on hand, withdrawing from your bank if needed (not with `here`).
-- **Parts.** It buys each part the recipe needs, plus a leather strip for `reinforce`, and throws away any left over afterwards.
-- **Ingot.** With `buy`, it buys an ingot, and throws away the leftover piece afterwards. If the shop's ingots are too small for the recipe, it stops: combine ingots by smelting them yourself first.
+- **Coin.** It makes sure you have 3,000 copper on hand, or what the parts and ingot cost with `buy` if that's more, withdrawing from your bank if needed. With `here` and no `buy`, it doesn't check.
+- **Parts.** It buys each part the recipe needs, plus a leather strip for `reinforce`, unless the part is already in your `crafting_container`. With `here`, it buys no parts. If it can't buy one: "smith: Could not buy a _part_ (not enough coin, or the shop is closed). Stopping."
+- **Ingot.** With `buy`, it buys an ingot of the metal you name, in the smallest size the shop sells that holds the recipe. Bulk ingots (50 volume or more) are only bought in towns that sell them.
+  - If no ingot is big enough: "smith: The largest _metal_ ingot sold holds _N_ volume; this recipe needs _M_." Combine ingots by smelting, then run it without `buy`.
+  - If the shop doesn't sell that metal: "smith: _metal_ ingots aren't sold here, so 'buy' can't be used for _metal_."
+  - **If you already carry an ingot of that metal, it stops instead of buying**, because `;forge` would use the one you have. Run it without `buy`, or move the ingot first.
+  - Afterwards, the leftover piece of a small ingot is thrown away. A bulk ingot's leftover stays in your `crafting_container`.
 - **Oil.** If you have no oil, or it's down to fewer than 3 uses, it throws it away and buys more.
 - **The recipe.** The recipe name is matched against `base-recipes.yaml`. If it matches more than one, you pick with `;send <number>`; use the full name (for example `a metal pike`) to avoid that.
+- **A failed forge.** If `;forge` doesn't leave the finished item in your hands, it stops before stamping and enhancing: "smith: forge did not finish the _noun_. Stopping before stamping, enhancements and cleanup."
 
 ### Argument Settings
 `;smith <material> "<recipe name>" [options]`
@@ -61,9 +66,9 @@ There are no settings for these; this is what to expect.
 |-------------|---------|
 | material    | Required. The ingot's metal, e.g. `bronze`. |
 | recipe name | Required. The recipe name, in double quotes if more than one word. |
-| buy         | Buy the ingot (see the note above). |
+| buy         | Buy an ingot of _material_ (see How it works). |
 | stamp       | Mark the finished item with your stamp. |
-| here        | Forge in the room you're in, e.g. a rented forge or with a forge wand. It doesn't buy parts, find an anvil, or check coin or the rental. Don't combine it with `buy`: buying the ingot walks you to the shop. |
+| here        | Forge in the room you're in, e.g. a rented forge or with a forge wand. It doesn't buy parts or find an anvil, and `;forge` stays put too, though it still checks the rental notice. With `buy`, it walks to the shop for the ingot and comes back. |
 | temper      | Temper the item afterwards, for durability. |
 | hone        | Weapons: hone, reducing weight and impact. |
 | balance     | Weapons: balance, improving balance at the cost of suitability. |
