@@ -33,7 +33,8 @@ There are no settings for these; this is what to expect.
 | Result | Tries again after |
 |--------|-------------------|
 | Transfer started, or they have no wounds | 5 minutes |
-| Hodierna link established | 30 minutes |
+| Hodierna link established, or you already have one with them | 30 minutes |
+| Not enough empathy for another Hodierna link ("Not enough empathy to sustain another link of Hodierna, skipping _name_ for now") | 5 minutes |
 | Hodierna or persistent link failed | 5 minutes |
 | Couldn't touch them, or the transfer failed | 30 minutes |
 
