@@ -35,7 +35,7 @@ lockpick_carve_settings:
 | Setting                  | Default | Purpose |
 |--------------------------|---------|---------|
 | ring_picks               | false   | Put every 25 picks of a kind on a lockpick ring. The `ring` argument does the same for one run. |
-| carve_past_ring_capacity | false   | What to do when a kind runs out of empty rings. With `false`, it stops. With `true`, it's meant to carry on carving, with that kind's picks staying loose in their container. |
+| carve_past_ring_capacity | false   | What to do when a kind runs out of empty rings. With `false`, it stops. With `true`, it carries on carving, and that kind's picks stay loose in their container from then on. |
 
 When 25 picks of one kind are in their container, it puts the knife away and gets an empty lockpick ring from that same container. It puts the 25 picks on the ring and moves the ring to `full_rings_container`. Picks already in the containers when you start count toward the first ring.
 * No empty ring left: "Out of empty rings for grand picks" (or master picks).
@@ -63,15 +63,16 @@ worn_trashcan_verb:
 
 See [Crafting Setup](https://github.com/elanthia-online/dr-scripts/wiki/Crafting-Setup) for toolbelts.
 
-#### Khri
+#### Buffs
 ```yaml
 waggle_sets:
   carve:
     - Hasten
 ```
-Before every keyblank, if any khri in your `carve` [waggle set](https://github.com/elanthia-online/dr-scripts/wiki/Waggle-Sets) isn't active, it runs `;buff carve`. With no `carve` set, it doesn't buff.
-
-**This only works with a Thief's list of khri. If your `carve` waggle set is an ordinary spell set (the kind other guilds use with `;carve`), this script errors as soon as it starts carving.**
+Before every keyblank, if anything in your `carve` [waggle set](https://github.com/elanthia-online/dr-scripts/wiki/Waggle-Sets) isn't active, it runs `;buff carve`. With no `carve` set, it doesn't buff.
+* A Thief's list of khri, like the example, is checked by khri name.
+* A Barbarian's list of abilities is checked by name.
+* A spell set, the kind other guilds use, counts a spell as missing if it isn't active, or if it has `recast` minutes or fewer left. A spell with `night: true` only counts at night, and one with `day: true` only by day.
 
 #### What a run does
 There are no settings for these; this is what to expect.
@@ -94,12 +95,15 @@ There are no settings for these; this is what to expect.
 | Argument | Purpose |
 |----------|---------|
 | ring     | Put picks on rings this run, like `ring_picks: true`. |
-| ratio_last | Show your grandmaster's percentage from your last run, and exit. |
-| ratio_all  | Show your average grandmaster's percentage over all recorded runs, and exit. **This errors if no runs have been recorded yet.** |
+| ratio_last | Show your grandmaster's percentage from your last run, and exit. With no recorded runs, it says "No carving runs recorded yet". |
+| ratio_all  | Show your average grandmaster's percentage over all recorded runs, and exit. With no recorded runs, it says "No carving runs recorded yet". |
 | ratio_reset | Delete your recorded runs, and exit. |
-| buy_rings _pockets_ _masters ordinal_ _grands ordinal_ | Buy lockpick rings in the shop you're in. **This doesn't work at the moment; see below.** |
+| buy_rings _pockets_ _masters ordinal_ _grands ordinal_ | Buy the lockpick rings you'll need, in the shop you're in, and exit. See below. |
 
-`buy_rings` works out how many rings you'll need for that many pockets. With no recorded runs, it's one more than the number of pockets for each kind. Otherwise it's two rings per pocket, split by your average grandmaster's percentage, plus a fifth extra of each (at least one). The two ordinals pick the ring on the shop's list for each kind, for example `first` and `second`. It shows the counts and total price and checks your coin. **Because of a bug, it then errors before buying anything.**
+`buy_rings` works out how many rings you'll need for that many pockets. With no recorded runs, it's one more than the number of pockets for each kind. Otherwise it's two rings per pocket, split by your average grandmaster's percentage, plus a fifth extra of each (at least one). The two ordinals pick the ring on the shop's list for each kind, for example `first` and `second`.
+
+It shows the counts and the total price. If you don't have enough coin, it says "Need coin in the amount of: ..." and stops. Otherwise it buys the grandmaster's rings into `grand_container` and the master's rings into `master_container`. If a ring won't go in: "Couldn't put a lockpick ring in your _container_, stopping. If the purchase went through, the ring is still in your hands."
+
 
 ## Usage
 `;carve-lockpicks`
@@ -107,3 +111,5 @@ There are no settings for these; this is what to expect.
 `;carve-lockpicks ring`
 
 `;carve-lockpicks ratio_all`
+
+`;carve-lockpicks buy_rings 4 first second`
