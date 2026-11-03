@@ -17,7 +17,9 @@ sorter:
   sort_look_items_command: true
   ignore_categories: lootables|trash
 ```
-**If you add a `sorter:` block to your yaml, include every key. Your block replaces the default one completely, and any key you leave out counts as off. For example, a block with only `width:` stops the original lines being hidden and stops inventory and look sorting.** An empty `sorter:` is the same as leaving every key out.
+**If you add a `sorter:` block to your yaml, include every key. Your block replaces the default one completely, and any key you leave out counts as off. For example, a block with only `width:` stops the original lines being hidden and stops inventory and look sorting.**
+
+**Don't leave `sorter:` empty. With an empty block, every item is put under "other".** A block that only leaves out `ignore_categories` is fine: then nothing is ignored.
 
 | Setting                 | Default          | Purpose |
 |-------------------------|------------------|---------|
@@ -30,11 +32,13 @@ sorter:
 
 Container lists ("In the ... you see", "On the ... you see") and RUMMAGE are always sorted. If you turn off one of the `sort_` settings, that list is shown as the game sends it.
 
+It works the same whether or not the game sends your front end clickable item links. The sorted lists themselves don't have links.
+
 #### Categories
 * The categories and the item names and nouns in them come from `data/base-sorting.yaml`. Gem and scroll nouns come from `data/base-items.yaml`.
 * Each item goes in the first category it matches, by its noun or its name without flavor text. Anything that matches nothing goes in "other". Creatures (shown bold by the game) go in "NPC".
 * Categories, and the items in each, are listed alphabetically by their last word. Duplicates are shown once with a count, for example `blunt stones (3)`.
-* To change categories, copy `data/base-sorting.yaml` to `data/custom/base-sorting.yaml` and edit the copy (this needs a recent Lich 5). The custom file replaces the shipped one completely, so you'll need to copy over future updates yourself.
+* To change categories, copy `data/base-sorting.yaml` to `data/custom/base-sorting.yaml` and edit the copy (this needs a recent Lich 5). The custom file replaces the shipped one completely, so you'll need to copy over future updates yourself. A category with nothing listed in it is skipped.
 
 #### Troubleshooting
 To see the name, noun and category it uses for every item it sorts, turn on debug output:
