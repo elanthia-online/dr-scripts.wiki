@@ -1,4 +1,4 @@
-# Moonwatch (v4.5.4)
+# Moonwatch (v4.5.5)
 
 **moonwatch** tracks the three DragonRealms moons (Katamba, Xibar, Yavash), the
 sun, and the full Elanthian calendar in real time. It tells you what is up right
@@ -283,6 +283,13 @@ already running.
 ---
 
 ## Changelog
+
+### v4.5.5
+
+- **All risen new-moon readings mapped.** v4.5.4 recognized one wording for a new
+  moon that has risen. There are nine, such as "You sense Yavash's very weak
+  presence in the sky." and "You feel the presence of a moderately near Katamba.",
+  and the other eight were being dropped without a word. All nine now map to new.
 
 ### v4.5.1 - v4.5.4
 
