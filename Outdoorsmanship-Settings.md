@@ -73,7 +73,7 @@ There are no settings for these; this is what to expect.
    * If your hands are full, it stows your right hand.
    * If foraging here is futile, it gives up on that attempt.
 
-   **At rank 20 and above:** `collect <item> practice`. If the room is too cluttered, it kicks the pile and collects again.
+   **At rank 20 and above:** `collect <item> practice`. If the room is too cluttered, it kicks the pile and collects again, up to 5 times ("DRC: Room still too cluttered to collect _item_ after 5 tries, giving up."). If there's no pile to kick, it gives up on that attempt.
 
 ### Argument Settings
 
