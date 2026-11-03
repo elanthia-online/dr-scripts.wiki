@@ -53,7 +53,7 @@ Each `save` replaces what was saved before for that source on the current charac
 #### Searching and listing
 | Command | Purpose |
 |---------|---------|
-| `search <item>` | Search every character's saved items. Only characters with a match are shown. Add `nest` (or `-n`) to show which container each item is in. |
+| `search <item>` | Search every character's saved items. Only characters with a match are shown. Add `nest` (or `-n`) to show which container each item is in. Wrap the term in slashes to search with a case-insensitive regular expression, for example `search /gem\|pouch/`; anything else is a plain text match. |
 | `list` | List the characters in the database and how many items each has. |
 | `list <name>` | List everything saved for that character (this can be long). Add `nest` to show containers. |
 | `count` | Count what you're carrying now, and how many of those are closed containers. Doesn't look inside closed containers. Nothing is saved. |
@@ -61,7 +61,7 @@ Each `save` replaces what was saved before for that source on the current charac
 | `remove <name>` | Delete everything saved for that character. |
 
 #### The browser window
-`gui` opens a window with your saved inventory as a tree (character, then source, then container, then item), with a live search box and a link to look items up on Elanthipedia. From there you can:
+`gui` opens a window with your saved inventory as a tree (character, then source, then container, then item), with a live search box (which takes `/regex/` terms too) and a link to look items up on Elanthipedia. From there you can:
 - **Scan** to save inventory, using the same saves as the `save` commands.
 - **Export to CSV**, for one character or all of them. The file is saved in your Lich data folder with a date and time in its name.
 
@@ -73,6 +73,8 @@ The window needs Lich's GTK support. Without it, the script says so; the text co
 `;inventory-manager save vault_book`
 
 `;inventory-manager search "gem pouch"`
+
+`;inventory-manager search "/^a (red|blue) \S+ pouch/"`
 
 `;inventory-manager list <name> nest`
 
