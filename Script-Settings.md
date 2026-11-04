@@ -20,10 +20,16 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | [Buff](https://github.com/elanthia-online/dr-scripts/wiki/Buff-Settings) | Casts one of your waggle sets of spells, khri or barbarian abilities; many scripts use it. |
 | [Buff Watcher](https://github.com/elanthia-online/dr-scripts/wiki/Buff-Watcher-Settings) | Keeps a waggle set of spells, khri or barbarian abilities up in the background. |
 | [Buffother](https://github.com/elanthia-online/dr-scripts/wiki/Buffother-Settings) | Casts the spells in one of your waggle sets on another player. |
+| [Cast](https://github.com/elanthia-online/dr-scripts/wiki/Cast-Settings) | Casts one spell from the command line, working out the preparation and cambrinth; can save settings per spell. |
+| [Discern](https://github.com/elanthia-online/dr-scripts/wiki/Discern-Settings) | Discerns your use_auto_mana spells, so scripts know how much mana and cambrinth to use. |
+| [Heroic Tattoo](https://github.com/elanthia-online/dr-scripts/wiki/Heroic-Tattoo-Settings) | Keeps your Heroic tattoo invoked in the background. |
+| [Invoke Rune](https://github.com/elanthia-online/dr-scripts/wiki/Invoke-Rune-Settings) | Casts a spell from the matching runestone, retrying until it's up. |
 | [Magic Training](https://github.com/elanthia-online/dr-scripts/wiki/Magic-Training-Settings) | Casts your training spells to train Augmentation, Warding, Utility and Sorcery. |
+| [Release Cyclic](https://github.com/elanthia-online/dr-scripts/wiki/Release-Cyclic-Settings) | Releases every cyclic spell you have up. |
 | [Researcher](https://github.com/elanthia-online/dr-scripts/wiki/Researcher-Settings) | Researches one magic topic or symbiosis to completion, keeping Gauge Flow up. |
 | [Symbiosis](https://github.com/elanthia-online/dr-scripts/wiki/Symbiosis-Settings) | Researches your chosen symbiosis if it isn't the one you have. |
 | [Wand Watcher](https://github.com/elanthia-online/dr-scripts/wiki/Wand-Watcher-Settings) | Uses your wands whenever their cooldowns are up, pausing your other scripts while it does. |
+| [Wild Monitor](https://github.com/elanthia-online/dr-scripts/wiki/Wild-Monitor-Settings) | Deals with wild mana and mana surges in the background. |
 
 ## Skill training
 | Script | What it does |
@@ -89,6 +95,7 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | Script | What it does |
 |--------|--------------|
 | [Bescort](https://github.com/elanthia-online/dr-scripts/wiki/Bescort-Settings) | Handles ferries, airships, mazes, rivers and other special travel; ;go2 uses it automatically. |
+| [ESP](https://github.com/elanthia-online/dr-scripts/wiki/ESP-Settings) | Turns on your gweth and sets which ESP channels you hear and send on. |
 | [Inventory Manager](https://github.com/elanthia-online/dr-scripts/wiki/Inventory-Manager-Settings) | Saves, searches and browses what all your characters own. |
 | [Journal](https://github.com/elanthia-online/dr-scripts/wiki/Journal-Settings) | Writes in your journal once a day. |
 | [Learned](https://github.com/elanthia-online/dr-scripts/wiki/Learned-Settings) | Shows the ranks and TDPs you've gained, with hourly and daily rates. |
@@ -103,20 +110,28 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 ## Guild scripts
 | Guild | Script | What it does |
 |-------|--------|--------------|
+| Cleric | [Learn FOU](https://github.com/elanthia-online/dr-scripts/wiki/Learn-FOU-Settings) | Learns Fire of Ushnish: the crevasse studies with mobar blood, then the prayer at the cone. |
 | Empath | [Empathylink](https://github.com/elanthia-online/dr-scripts/wiki/Empathylink-Settings) | Heals your hunting buddies during combat-trainer, by transfer or Hodierna link. |
 | Empath | [Healer](https://github.com/elanthia-online/dr-scripts/wiki/Healer-Settings) | Heals your friends on request while keeping yourself safe. |
 | Empath | [Plantheal](https://github.com/elanthia-online/dr-scripts/wiki/Plantheal) | Trains Empathy by hugging your Embrace of the Vela'Tohr plant and healing between hugs. |
 | Moon Mage | [Astrology](https://github.com/elanthia-online/dr-scripts/wiki/Astrology-Settings) | Observes, predicts and runs Read the Ripples until Astrology is trained. |
+| Moon Mage | [Autocontingency](https://github.com/elanthia-online/dr-scripts/wiki/Autocontingency-Settings) | Sets up Contingency in a room you choose, or invokes it. |
+| Moon Mage | [Gate](https://github.com/elanthia-online/dr-scripts/wiki/Gate-Settings) | Opens a moongate to a player, or teleports to them. |
+| Moon Mage | [MM](https://github.com/elanthia-online/dr-scripts/wiki/MM-Settings) | Locates a player and names their room, or rifts them to you. |
 | Moon Mage | [Mooniefill](https://github.com/elanthia-online/dr-scripts/wiki/Mooniefill-Settings) | Observes constellations with your telescope until your five prediction pools are full. |
 | Moon Mage | [Walkingastro](https://github.com/elanthia-online/dr-scripts/wiki/Walkingastro-Settings) | Observes with your telescope and predicts in the background while you do other things. |
 | Paladin | [Charge Holy Weapon](https://github.com/elanthia-online/dr-scripts/wiki/Charge-Holy-Weapon-Settings) | Recharges your holy weapon at a Chadatru altar or with a holy icon when it runs low. |
+| Paladin | [Glyph of Mana](https://github.com/elanthia-online/dr-scripts/wiki/Glyph-of-Mana-Settings) | Keeps a Glyph of Mana up, tracing it again whenever it fades. |
 | Trader | [Avtalia](https://github.com/elanthia-online/dr-scripts/wiki/Avtalia-Settings) | Tracks the mana in your avtalia cambrinth so combat-trainer can draw on it. |
 | Trader | [Trade](https://github.com/elanthia-online/dr-scripts/wiki/Trade-Settings) | Runs Trader caravan routes, delivering contracts and training other skills on the road. |
+| Warrior Mage | [Charge Elemental Charge](https://github.com/elanthia-online/dr-scripts/wiki/Charge-Elemental-Charge-Settings) | Summons admittance until your elemental charge reaches a set level. |
 | Warrior Mage | [Summoning](https://github.com/elanthia-online/dr-scripts/wiki/Summoning-Settings) | Trains Summoning by summoning weapons and breaking them. |
 
 ## Events and pastimes
 | Script | What it does |
 |--------|--------------|
+| [Faux Atmo](https://github.com/elanthia-online/dr-scripts/wiki/Faux-Atmo-Settings) | Uses your items with their verbs every so often, for atmosphere. |
+| [Pattern Hues](https://github.com/elanthia-online/dr-scripts/wiki/Pattern-Hues-Settings) | Keeps the Pattern Hues cantrip going in the background. |
 | [Smoke](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-smoke.lic) | Practices and masters smoke images with your pipe or cigar, relighting as needed; can teach or learn images with another player. |
 | [Taisidon](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-taisidon.lic) | Solves the Taisidon Mystery cruise aboard the Morada, gathering the three clues and making the accusation for your tour coupon. |
 | [Taskmaster](https://github.com/elanthia-online/dr-scripts/wiki/Taskmaster-Settings) | Does the Hollow Eve crafting taskmasters' tasks for Poltu, Bradyn and Zasele, and sorts the prize sacks. |
