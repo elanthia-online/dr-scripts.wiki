@@ -2,6 +2,7 @@
   * [Installation](https://github.com/elanthia-online/dr-scripts/wiki/First-Time-Setup)
   * [Script Settings](https://github.com/elanthia-online/dr-scripts/wiki/Script-Settings)
     * [Hunting and combat](https://github.com/elanthia-online/dr-scripts/wiki/Script-Settings#hunting-and-combat)
+    * [Healing and safety](https://github.com/elanthia-online/dr-scripts/wiki/Script-Settings#healing-and-safety)
     * [Buffs and magic](https://github.com/elanthia-online/dr-scripts/wiki/Script-Settings#buffs-and-magic)
     * [Skill training](https://github.com/elanthia-online/dr-scripts/wiki/Script-Settings#skill-training)
     * [Crafting](https://github.com/elanthia-online/dr-scripts/wiki/Script-Settings#crafting)
