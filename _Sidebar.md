@@ -10,7 +10,7 @@
     * [Guild scripts](https://github.com/elanthia-online/dr-scripts/wiki/Script-Settings#guild-scripts)
     * [Events and pastimes](https://github.com/elanthia-online/dr-scripts/wiki/Script-Settings#events-and-pastimes)
   * [Tutorials](https://github.com/elanthia-online/dr-scripts/wiki/DR-Scripts-Tutorials)
-  * [Crafting](https://github.com/elanthia-online/dr-scripts/wiki/Crafting-Setup)
+  * [Crafting Setup](https://github.com/elanthia-online/dr-scripts/wiki/Crafting-Setup)
   * [Recommendations](https://github.com/elanthia-online/dr-scripts/wiki/Recommendations)
   * Plugin development
     * [Script Plugin System](https://github.com/elanthia-online/dr-scripts/wiki/Script-Plugin-System)
