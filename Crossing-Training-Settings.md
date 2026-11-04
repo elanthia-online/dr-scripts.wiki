@@ -245,6 +245,7 @@ instrument:
 | fa_skinning_trainer               |         | Run `;faskinner` before `;first-aid`. See [Faskinner Settings](https://github.com/elanthia-online/dr-scripts/wiki/Faskinner-Settings). |
 | lockpick_room_id                  |         | Where to train Locksmithing. Without it, your training room. |
 | instrument                        |         | A held instrument to play. Without it, it plays your `worn_instrument`. |
+| worn_instrument                   | zills   | The worn instrument it plays when you don't set `instrument`. |
 | worn_trashcan, worn_trashcan_verb |         | A worn trash container, for the trash it throws away. |
 
 * It plays your instrument while it idles, while it trains Performance and Scholarship, and during Appraisal from 250 ranks, but not once Performance is at 28 or while researching. If the game says "Play on what instrument", it stops trying for the rest of the run.
