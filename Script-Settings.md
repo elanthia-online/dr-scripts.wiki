@@ -32,12 +32,15 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | [Athletics](https://github.com/elanthia-online/dr-scripts/wiki/Athletics-Settings) | Trains Athletics by climbing, swimming or practicing on a climbing rope, with a routine for your town and ranks. |
 | [Attunement](https://github.com/elanthia-online/dr-scripts/wiki/Attunement-Settings) | Trains Attunement by walking rooms and perceiving; can also train Empathy (health) or Scholarship (sigils). |
 | [Burgle](https://github.com/elanthia-online/dr-scripts/wiki/Burgle-Settings) | Breaks into houses to train Athletics or Locksmithing, then searches for loot for Thievery and Stealth. |
+| [Crossing Training](https://github.com/elanthia-online/dr-scripts/wiki/Crossing-Training-Settings) | Trains your non-combat skills in town, always working on the one with the lowest mindstate. |
 | [Locksmithing](https://github.com/elanthia-online/dr-scripts/wiki/Locksmithing-Settings) | Trains Locksmithing on real boxes, then on daily and consumable trainers. |
 | [Outdoorsmanship](https://github.com/elanthia-online/dr-scripts/wiki/Outdoorsmanship-Settings) | Trains Outdoorsmanship or Perception by foraging or collecting until a mindstate goal. |
 | [Sanowret Crystal](https://github.com/elanthia-online/dr-scripts/wiki/Sanowret-Crystal-Settings) | Uses your sanowret crystal, and optionally an ephemeron, to train Arcana in the background. |
+| [T2](https://github.com/elanthia-online/dr-scripts/wiki/T2-Settings) | Runs the scripts for whichever skill in your training list needs it most, in priority order. |
 | [Task Forage](https://github.com/elanthia-online/dr-scripts/wiki/Task-Forage-Settings) | Runs Trading forage tasks for the task giver in the Crossing or Shard. |
 | [Tessera](https://github.com/elanthia-online/dr-scripts/wiki/Tessera-Settings) | Uses your tessera in the background to train Trading whenever it is low. |
 | [Tome](https://github.com/elanthia-online/dr-scripts/wiki/Tome-Settings) | Studies a scholarship tome, in the background or until a Scholarship goal. |
+| [Training Manager](https://github.com/elanthia-online/dr-scripts/wiki/Training-Manager-Settings) | Alternates town training with Crossing Training and hunting with Hunting Buddy. |
 
 ## Crafting
 | Script | What it does |
