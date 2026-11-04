@@ -131,7 +131,7 @@ cyclic_training_spells:
     abbrev: ghs
     mana: 5
   Utility:
-    abbrev: rev
+    abbrev: revelation
     mana: 5
 cyclic_cycle_skills:
 - Warding
