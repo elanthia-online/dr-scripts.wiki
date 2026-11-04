@@ -22,6 +22,7 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | [Buffother](https://github.com/elanthia-online/dr-scripts/wiki/Buffother-Settings) | Casts the spells in one of your waggle sets on another player. |
 | [Magic Training](https://github.com/elanthia-online/dr-scripts/wiki/Magic-Training-Settings) | Casts your training spells to train Augmentation, Warding, Utility and Sorcery. |
 | [Researcher](https://github.com/elanthia-online/dr-scripts/wiki/Researcher-Settings) | Researches one magic topic or symbiosis to completion, keeping Gauge Flow up. |
+| [Symbiosis](https://github.com/elanthia-online/dr-scripts/wiki/Symbiosis-Settings) | Researches your chosen symbiosis if it isn't the one you have. |
 | [Wand Watcher](https://github.com/elanthia-online/dr-scripts/wiki/Wand-Watcher-Settings) | Uses your wands whenever their cooldowns are up, pausing your other scripts while it does. |
 
 ## Skill training
@@ -33,10 +34,22 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | [Attunement](https://github.com/elanthia-online/dr-scripts/wiki/Attunement-Settings) | Trains Attunement by walking rooms and perceiving; can also train Empathy (health) or Scholarship (sigils). |
 | [Burgle](https://github.com/elanthia-online/dr-scripts/wiki/Burgle-Settings) | Breaks into houses to train Athletics or Locksmithing, then searches for loot for Thievery and Stealth. |
 | [Crossing Training](https://github.com/elanthia-online/dr-scripts/wiki/Crossing-Training-Settings) | Trains your non-combat skills in town, always working on the one with the lowest mindstate. |
+| [Faskinner](https://github.com/elanthia-online/dr-scripts/wiki/Faskinner-Settings) | Trains First Aid and Skinning on a skinning trainer. |
+| [First Aid](https://github.com/elanthia-online/dr-scripts/wiki/First-Aid-Settings) | Trains First Aid by studying the anatomy charts in your compendium or textbook. |
+| [Lockbox](https://github.com/elanthia-online/dr-scripts/wiki/Lockbox-Settings) | Trains Locksmithing on a training lockbox, falling back to Pick when it's used up. |
 | [Locksmithing](https://github.com/elanthia-online/dr-scripts/wiki/Locksmithing-Settings) | Trains Locksmithing on real boxes, then on daily and consumable trainers. |
+| [Mech Lore](https://github.com/elanthia-online/dr-scripts/wiki/Mech-Lore-Settings) | Trains Engineering by braiding grass or vines it forages. |
 | [Outdoorsmanship](https://github.com/elanthia-online/dr-scripts/wiki/Outdoorsmanship-Settings) | Trains Outdoorsmanship or Perception by foraging or collecting until a mindstate goal. |
+| [Performance](https://github.com/elanthia-online/dr-scripts/wiki/Performance-Settings) | Trains Performance by playing your instrument, picking the song that teaches you best. |
+| [Play](https://github.com/elanthia-online/dr-scripts/wiki/Play-Settings) | Plays your instrument in the background whenever Performance isn't nearly capped. |
 | [Sanowret Crystal](https://github.com/elanthia-online/dr-scripts/wiki/Sanowret-Crystal-Settings) | Uses your sanowret crystal, and optionally an ephemeron, to train Arcana in the background. |
+| [Scouting](https://github.com/elanthia-online/dr-scripts/wiki/Scouting-Settings) | Trains Instinct by following scouting trails out and back. |
+| [Smartlisten](https://github.com/elanthia-online/dr-scripts/wiki/Smartlisten-Settings) | Joins classes in the skills you choose whenever someone starts teaching you. |
+| [Sorcery](https://github.com/elanthia-online/dr-scripts/wiki/Sorcery-Settings) | Trains Sorcery by casting your sorcery spell, or by focusing on a runestone. |
+| [Steal](https://github.com/elanthia-online/dr-scripts/wiki/Steal-Settings) | Trains Thievery by stealing shop items that suit your ranks, then binning or discarding them. |
+| [Study Art](https://github.com/elanthia-online/dr-scripts/wiki/Study-Art-Settings) | Trains Scholarship or Appraisal by studying the art listed in base-art.yaml. |
 | [T2](https://github.com/elanthia-online/dr-scripts/wiki/T2-Settings) | Runs the scripts for whichever skill in your training list needs it most, in priority order. |
+| [Tarantula](https://github.com/elanthia-online/dr-scripts/wiki/Tarantula-Settings) | Uses your tarantula every 10 minutes on a skill with a high mindstate. |
 | [Task Forage](https://github.com/elanthia-online/dr-scripts/wiki/Task-Forage-Settings) | Runs Trading forage tasks for the task giver in the Crossing or Shard. |
 | [Tessera](https://github.com/elanthia-online/dr-scripts/wiki/Tessera-Settings) | Uses your tessera in the background to train Trading whenever it is low. |
 | [Tome](https://github.com/elanthia-online/dr-scripts/wiki/Tome-Settings) | Studies a scholarship tome, in the background or until a Scholarship goal. |
@@ -77,10 +90,14 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 |--------|--------------|
 | [Bescort](https://github.com/elanthia-online/dr-scripts/wiki/Bescort-Settings) | Handles ferries, airships, mazes, rivers and other special travel; ;go2 uses it automatically. |
 | [Inventory Manager](https://github.com/elanthia-online/dr-scripts/wiki/Inventory-Manager-Settings) | Saves, searches and browses what all your characters own. |
+| [Journal](https://github.com/elanthia-online/dr-scripts/wiki/Journal-Settings) | Writes in your journal once a day. |
+| [Learned](https://github.com/elanthia-online/dr-scripts/wiki/Learned-Settings) | Shows the ranks and TDPs you've gained, with hourly and daily rates. |
+| [Levelup](https://github.com/elanthia-online/dr-scripts/wiki/Levelup-Settings) | Asks your guild leader about your circle until you've risen as far as you can. |
 | [Moonwatch](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-moonwatch.lic) | Tracks the moons, sun and calendar for you and other scripts. |
 | [Sort Scrolls](https://github.com/elanthia-online/dr-scripts/wiki/Sort-Scrolls-Settings) | Files spell scrolls into guild-labeled scroll cases, and finds or unleashes them. |
 | [Sorter](https://github.com/elanthia-online/dr-scripts/wiki/Sorter-Settings) | Shows container, inventory and look lists sorted into item categories, with counts. |
 | [Stack Scrolls](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-stack-scrolls.lic) | Files loose scrolls into your scroll stackers, pulls single copies, and prunes, cleans or consolidates them. |
+| [Train](https://github.com/elanthia-online/dr-scripts/wiki/Train-Settings) | Spends your TDPs on attributes at your hometown's trainers. |
 | [Trigger Watcher](https://github.com/elanthia-online/dr-scripts/wiki/Trigger-Watcher-Settings) | Runs your Lich triggers, responding to game lines with commands, scripts, logging or code. |
 
 ## Guild scripts
@@ -95,6 +112,7 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | Paladin | [Charge Holy Weapon](https://github.com/elanthia-online/dr-scripts/wiki/Charge-Holy-Weapon-Settings) | Recharges your holy weapon at a Chadatru altar or with a holy icon when it runs low. |
 | Trader | [Avtalia](https://github.com/elanthia-online/dr-scripts/wiki/Avtalia-Settings) | Tracks the mana in your avtalia cambrinth so combat-trainer can draw on it. |
 | Trader | [Trade](https://github.com/elanthia-online/dr-scripts/wiki/Trade-Settings) | Runs Trader caravan routes, delivering contracts and training other skills on the road. |
+| Warrior Mage | [Summoning](https://github.com/elanthia-online/dr-scripts/wiki/Summoning-Settings) | Trains Summoning by summoning weapons and breaking them. |
 
 ## Events and pastimes
 | Script | What it does |
