@@ -5,7 +5,7 @@
 # Script List
 Each script is listed once, under what it is mainly for. Within each section, scripts are in A-Z order.
 
-**Jump to:** [Hunting and combat](#hunting-and-combat) | [Buffs and magic](#buffs-and-magic) | [Skill training](#skill-training) | [Crafting](#crafting) | [Loot, money and supplies](#loot-money-and-supplies) | [Utilities](#utilities) | [Guild scripts](#guild-scripts) | [Events and pastimes](#events-and-pastimes)
+**Jump to:** [Hunting and combat](#hunting-and-combat) | [Healing and safety](#healing-and-safety) | [Buffs and magic](#buffs-and-magic) | [Skill training](#skill-training) | [Crafting](#crafting) | [Loot, money and supplies](#loot-money-and-supplies) | [Utilities](#utilities) | [Guild scripts](#guild-scripts) | [Events and pastimes](#events-and-pastimes)
 
 ## Hunting and combat
 | Script | What it does |
@@ -13,6 +13,19 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | [Combat Trainer](https://github.com/elanthia-online/dr-scripts/wiki/Combat-Trainer-Settings) | Fights and trains your weapon, magic and other combat skills; Hunting Buddy runs it for each hunt. |
 | [Hunting Buddy](https://github.com/elanthia-online/dr-scripts/wiki/Hunting-Buddy-Settings) | Runs your hunts: finds an empty room in each zone, runs combat-trainer until a stop condition, then moves on. |
 | [Weararmor](https://github.com/elanthia-online/dr-scripts/wiki/Weararmor-Settings) | Puts on one of your gear sets, taking off and putting away anything that isn't in it. |
+
+## Healing and safety
+| Script | What it does |
+|--------|--------------|
+| [AFK](https://github.com/elanthia-online/dr-scripts/wiki/AFK-Settings) | Logs you out when you die, run low on vitality or get into trouble while away, and keeps you from idling out. |
+| [Gosafe](https://github.com/elanthia-online/dr-scripts/wiki/Gosafe-Settings) | Empties your hands and walks to your safe room. |
+| [Heal Remedy](https://github.com/elanthia-online/dr-scripts/wiki/Heal-Remedy-Settings) | Treats your wounds, then scars, with the remedies or herbs for each body area. |
+| [Jail Buddy](https://github.com/elanthia-online/dr-scripts/wiki/Jail-Buddy-Settings) | Pleads, pays the fine or waits out the stocks when you are arrested, then takes you back. |
+| [Pay Debt](https://github.com/elanthia-online/dr-scripts/wiki/Pay-Debt-Settings) | Pays your debt in your hometown or another province, and can collect your confiscated sack. |
+| [Safe Room](https://github.com/elanthia-online/dr-scripts/wiki/Safe-Room-Settings) | Gets you healed after a hunt: by a divine charm, player empaths, healing plants or the town healer. |
+| [Status Monitor](https://github.com/elanthia-online/dr-scripts/wiki/Status-Monitor-Settings) | Watches for unusual game messages that look like a staff check, and alerts you or responds. |
+| [Tendme](https://github.com/elanthia-online/dr-scripts/wiki/Tendme-Settings) | Binds your bleeders, lodged ammunition and parasites, and can keep watching for new ones. |
+| [Tendother](https://github.com/elanthia-online/dr-scripts/wiki/Tendother-Settings) | Binds another player's bleeders and keeps them bound. |
 
 ## Buffs and magic
 | Script | What it does |
@@ -111,9 +124,13 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | Guild | Script | What it does |
 |-------|--------|--------------|
 | Cleric | [Learn FOU](https://github.com/elanthia-online/dr-scripts/wiki/Learn-FOU-Settings) | Learns Fire of Ushnish: the crevasse studies with mobar blood, then the prayer at the cone. |
+| Cleric | [Rezz](https://github.com/elanthia-online/dr-scripts/wiki/Rezz-Settings) | Resurrects dead players: Vigil, Rejuvenation, Resurrection and the search for their spirit. |
 | Empath | [Empathylink](https://github.com/elanthia-online/dr-scripts/wiki/Empathylink-Settings) | Heals your hunting buddies during combat-trainer, by transfer or Hodierna link. |
 | Empath | [Healer](https://github.com/elanthia-online/dr-scripts/wiki/Healer-Settings) | Heals your friends on request while keeping yourself safe. |
+| Empath | [Healme](https://github.com/elanthia-online/dr-scripts/wiki/Healme-Settings) | Heals yourself with your healing spells, worst wounds first. |
 | Empath | [Plantheal](https://github.com/elanthia-online/dr-scripts/wiki/Plantheal) | Trains Empathy by hugging your Embrace of the Vela'Tohr plant and healing between hugs. |
+| Empath | [Smarttransfer](https://github.com/elanthia-online/dr-scripts/wiki/Smarttransfer-Settings) | Takes another player's wounds, only as much as is safe for you. |
+| Empath | [Touch](https://github.com/elanthia-online/dr-scripts/wiki/Touch-Settings) | A healing window: see each patient's wounds on body figures and click to take them. |
 | Moon Mage | [Astrology](https://github.com/elanthia-online/dr-scripts/wiki/Astrology-Settings) | Observes, predicts and runs Read the Ripples until Astrology is trained. |
 | Moon Mage | [Autocontingency](https://github.com/elanthia-online/dr-scripts/wiki/Autocontingency-Settings) | Sets up Contingency in a room you choose, or invokes it. |
 | Moon Mage | [Gate](https://github.com/elanthia-online/dr-scripts/wiki/Gate-Settings) | Opens a moongate to a player, or teleports to them. |
