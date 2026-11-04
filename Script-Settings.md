@@ -12,7 +12,6 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 |--------|--------------|
 | [Combat Trainer](https://github.com/elanthia-online/dr-scripts/wiki/Combat-Trainer-Settings) | Fights and trains your weapon, magic and other combat skills; Hunting Buddy runs it for each hunt. |
 | [Hunting Buddy](https://github.com/elanthia-online/dr-scripts/wiki/Hunting-Buddy-Settings) | Runs your hunts: finds an empty room in each zone, runs combat-trainer until a stop condition, then moves on. |
-| [Wand Watcher](https://github.com/elanthia-online/dr-scripts/wiki/Wand-Watcher-Settings) | Uses your wands whenever their cooldowns are up, pausing your other scripts while it does. |
 | [Weararmor](https://github.com/elanthia-online/dr-scripts/wiki/Weararmor-Settings) | Puts on one of your gear sets, taking off and putting away anything that isn't in it. |
 
 ## Buffs and magic
@@ -23,6 +22,7 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | [Buffother](https://github.com/elanthia-online/dr-scripts/wiki/Buffother-Settings) | Casts the spells in one of your waggle sets on another player. |
 | [Magic Training](https://github.com/elanthia-online/dr-scripts/wiki/Magic-Training-Settings) | Casts your training spells to train Augmentation, Warding, Utility and Sorcery. |
 | [Researcher](https://github.com/elanthia-online/dr-scripts/wiki/Researcher-Settings) | Researches one magic topic or symbiosis to completion, keeping Gauge Flow up. |
+| [Wand Watcher](https://github.com/elanthia-online/dr-scripts/wiki/Wand-Watcher-Settings) | Uses your wands whenever their cooldowns are up, pausing your other scripts while it does. |
 
 ## Skill training
 | Script | What it does |
