@@ -1,25 +1,39 @@
 ## Description
-For Hollow Eve: smashes shells for prizes, over and over. It grabs a shell, breaks it, and sorts what's inside: junk on your `hollow_eve_junk` list goes in the bucket, and everything else into your `hollow_eve_loot_container` (it coils ropes first). When a shell explodes, it runs `;tendme`.
+Does the non-combat tasks in the sleeping dragon corn maze. Plain `;corn-maze` follows the long route through the maze, doing each task and turning it in, and searching the landmarks it passes for loot and passes. `short` does the short 10-task run with the harried Halfling instead.
 
-###### Out of money, it withdraws 3 platinum and carries on.
-###### It stops when you're bleeding or below half health, too injured ("\*\*\* You are too injured to play! Go get some healing! \*\*\*"), or when a prize won't fit (it beeps).
+###### **Lag can throw it off; keep an eye on it.** If it gets lost, it tells you to find your own way back using the Corn Maze map.
+###### For the short run, you need to REDEEM a corn maze pass first.
+###### Loot on your `maze_junk` list goes in the trash, and the rest into your `cornmaze_containers`, tried in turn, or is stowed. **When there's no room left, it throws the item away.** At the end it tells you how many kernels you have.
 
 ## Settings
 ### YAML Settings
 ```yaml
-hollow_eve_loot_container:
+cornmaze_containers:
 - backpack
-hollow_eve_junk:
-- apple
-- cake
+- duffel bag
+maze_junk:
+- muffin
+- socks
+worn_trashcan: bin
+worn_trashcan_verb: put
 ```
-| Setting                   | Default                       | Purpose |
-|---------------------------|-------------------------------|---------|
-| hollow_eve_loot_container | backpack                      | Where to keep your prizes: a container, or a list to try in turn. |
-| hollow_eve_junk           | a long list (see `base.yaml`) | What to put in the bucket. Your list replaces the default. |
+| Setting             | Default                       | Purpose |
+|---------------------|-------------------------------|---------|
+| cornmaze_containers |                               | Where to put loot, tried in turn. Without them, it STOWs it. |
+| maze_junk           | a long list (see `base.yaml`) | Loot to throw away. Your list replaces the default. |
+| worn_trashcan       |                               | A trash container you wear. |
+| worn_trashcan_verb  |                               | The verb for your worn trash container. |
 
 ### Argument Settings
-None.
+| Argument | Purpose |
+|----------|---------|
+| short    | Do the short 10-task run with the harried Halfling. |
+| noloot   | Do the tasks, only picking up passes. |
+| restart  | Do the tasks, with no searching at all. |
+| slow     | Move one room at a time, for a slow connection. It always does this outside Profanity and StormFront. |
+| manual   | Walk the maze yourself; it searches and loots what you pass. |
 
 ## Usage
-`;smash-shells`
+`;corn-maze`
+
+`;corn-maze short`
