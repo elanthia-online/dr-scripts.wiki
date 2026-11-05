@@ -38,6 +38,7 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | [Heroic Tattoo](https://github.com/elanthia-online/dr-scripts/wiki/Heroic-Tattoo-Settings) | Keeps your Heroic tattoo invoked in the background. |
 | [Invoke Rune](https://github.com/elanthia-online/dr-scripts/wiki/Invoke-Rune-Settings) | Casts a spell from the matching runestone, retrying until it's up. |
 | [Magic Training](https://github.com/elanthia-online/dr-scripts/wiki/Magic-Training-Settings) | Casts your training spells to train Augmentation, Warding, Utility and Sorcery. |
+| [Nexus](https://github.com/elanthia-online/dr-scripts/wiki/Nexus-Settings) | Sacrifices a resource at your town's nexus, once every 6 hours. |
 | [Release Cyclic](https://github.com/elanthia-online/dr-scripts/wiki/Release-Cyclic-Settings) | Releases every cyclic spell you have up. |
 | [Researcher](https://github.com/elanthia-online/dr-scripts/wiki/Researcher-Settings) | Researches one magic topic or symbiosis to completion, keeping Gauge Flow up. |
 | [Symbiosis](https://github.com/elanthia-online/dr-scripts/wiki/Symbiosis-Settings) | Researches your chosen symbiosis if it isn't the one you have. |
@@ -115,11 +116,19 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 ## Loot, money and supplies
 | Script | What it does |
 |--------|--------------|
+| [Accept Sell](https://github.com/elanthia-online/dr-scripts/wiki/Accept-Sell-Settings) | Sells other players' gem pouches for them and tips back the money. |
+| [Bankbot](https://github.com/elanthia-online/dr-scripts/wiki/Bankbot-Settings) | Runs your character as a bank that other players tip and whisper; unmaintained, use at your own risk. |
+| [Gbox](https://github.com/elanthia-online/dr-scripts/wiki/Gbox-Settings) | Gives every box in a container to another player. |
+| [Gmoney](https://github.com/elanthia-online/dr-scripts/wiki/Gmoney-Settings) | Gives another player all your banked money, 10 platinum at a time. |
+| [Gpouch](https://github.com/elanthia-online/dr-scripts/wiki/Gpouch-Settings) | Hands your gem pouches to a player who sells them for you, collecting the tips. |
+| [Gscroll](https://github.com/elanthia-online/dr-scripts/wiki/Gscroll-Settings) | Gives every scroll in a container to another player. |
 | [Herb Stock](https://github.com/elanthia-online/dr-scripts/wiki/Herb-Stock-Settings) | Buys healing herbs to keep your stock up. |
+| [Pawn Items](https://github.com/elanthia-online/dr-scripts/wiki/Pawn-Items-Settings) | Sells every item, or every item with a noun, from a container at a pawnshop. |
 | [Pick](https://github.com/elanthia-online/dr-scripts/wiki/Pick-Settings) | Disarms, picks and loots boxes, then refills your lockpick ring. |
 | [Restock](https://github.com/elanthia-online/dr-scripts/wiki/Restock-Settings) | Buys arrows, bolts, rocks, throwing weapons and runestones when you run low, then banks the change. |
 | [Sell Loot](https://github.com/elanthia-online/dr-scripts/wiki/Sell-Loot-Settings) | Sells your loot and banks your coins, including sales to Trader kiosks. |
 | [Sell Pouches](https://github.com/elanthia-online/dr-scripts/wiki/Sell-Pouches-Settings) | Sells gem pouches at your hometown gem shop, up to a Trading mindstate limit. |
+| [Tip](https://github.com/elanthia-online/dr-scripts/wiki/Tip-Settings) | Tips a player any amount and denomination, in the currency you choose or have most of. |
 
 ## Utilities
 | Script | What it does |
@@ -132,12 +141,16 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | [Learned](https://github.com/elanthia-online/dr-scripts/wiki/Learned-Settings) | Shows the ranks and TDPs you've gained, with hourly and daily rates. |
 | [Levelup](https://github.com/elanthia-online/dr-scripts/wiki/Levelup-Settings) | Asks your guild leader about your circle until you've risen as far as you can. |
 | [Moonwatch](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-moonwatch.lic) | Tracks the moons, sun and calendar for you and other scripts. |
+| [Offload Items](https://github.com/elanthia-online/dr-scripts/wiki/Offload-Items-Settings) | Moves items from your container to somewhere in the room, or to the trash. |
 | [Registergear](https://github.com/elanthia-online/dr-scripts/wiki/Registergear-Settings) | Registers every item in one of your gear sets with the registrar. |
 | [Repair](https://github.com/elanthia-online/dr-scripts/wiki/Repair-Settings) | Repairs your gear or crafting tools at a shop or yourself, with drop-off and pick-up. |
+| [Rummage](https://github.com/elanthia-online/dr-scripts/wiki/Rummage-Settings) | Shows a container's contents as a table, grouped by kind of item. |
+| [Scroll Search](https://github.com/elanthia-online/dr-scripts/wiki/Scroll-Search-Settings) | Records your spell scrolls and where they are, and fetches or moves them by number. |
 | [Sort Scrolls](https://github.com/elanthia-online/dr-scripts/wiki/Sort-Scrolls-Settings) | Files spell scrolls into guild-labeled scroll cases, and finds or unleashes them. |
 | [Sorter](https://github.com/elanthia-online/dr-scripts/wiki/Sorter-Settings) | Shows container, inventory and look lists sorted into item categories, with counts. |
 | [Stack Scrolls](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-stack-scrolls.lic) | Files loose scrolls into your scroll stackers, pulls single copies, and prunes, cleans or consolidates them. |
 | [Train](https://github.com/elanthia-online/dr-scripts/wiki/Train-Settings) | Spends your TDPs on attributes at your hometown's trainers. |
+| [Transfer Items](https://github.com/elanthia-online/dr-scripts/wiki/Transfer-Items-Settings) | Moves items between your own containers, or to the trash. |
 | [Trigger Watcher](https://github.com/elanthia-online/dr-scripts/wiki/Trigger-Watcher-Settings) | Runs your Lich triggers, responding to game lines with commands, scripts, logging or code. |
 
 ## Guild scripts
@@ -160,7 +173,9 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | Moon Mage | [Walkingastro](https://github.com/elanthia-online/dr-scripts/wiki/Walkingastro-Settings) | Observes with your telescope and predicts in the background while you do other things. |
 | Paladin | [Charge Holy Weapon](https://github.com/elanthia-online/dr-scripts/wiki/Charge-Holy-Weapon-Settings) | Recharges your holy weapon at a Chadatru altar or with a holy icon when it runs low. |
 | Paladin | [Glyph of Mana](https://github.com/elanthia-online/dr-scripts/wiki/Glyph-of-Mana-Settings) | Keeps a Glyph of Mana up, tracing it again whenever it fades. |
+| Ranger | [Horse Trainer](https://github.com/elanthia-online/dr-scripts/wiki/Horse-Trainer-Settings) | Instructs your horse in every skill, one after another. |
 | Trader | [Avtalia](https://github.com/elanthia-online/dr-scripts/wiki/Avtalia-Settings) | Tracks the mana in your avtalia cambrinth so combat-trainer can draw on it. |
+| Trader | [Kiosk](https://github.com/elanthia-online/dr-scripts/wiki/Kiosk-Settings) | Keeps your Prosperity in Absentia kiosk cast, stocked with money and its sales collected. |
 | Trader | [Trade](https://github.com/elanthia-online/dr-scripts/wiki/Trade-Settings) | Runs Trader caravan routes, delivering contracts and training other skills on the road. |
 | Warrior Mage | [Charge Elemental Charge](https://github.com/elanthia-online/dr-scripts/wiki/Charge-Elemental-Charge-Settings) | Summons admittance until your elemental charge reaches a set level. |
 | Warrior Mage | [Summoning](https://github.com/elanthia-online/dr-scripts/wiki/Summoning-Settings) | Trains Summoning by summoning weapons and breaking them. |
@@ -168,13 +183,16 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 ## Events and pastimes
 | Script | What it does |
 |--------|--------------|
+| [Card Collector](https://github.com/elanthia-online/dr-scripts/wiki/Card-Collector-Settings) | Files new collectible cards into your collector's case, setting duplicates aside. |
 | [Faux Atmo](https://github.com/elanthia-online/dr-scripts/wiki/Faux-Atmo-Settings) | Uses your items with their verbs every so often, for atmosphere. |
+| [Feed Cloak](https://github.com/elanthia-online/dr-scripts/wiki/Feed-Cloak-Settings) | Feeds your living vine cloak, moving rooms if there is nothing to eat. |
 | [Fir](https://github.com/elanthia-online/dr-scripts/wiki/Fir-Settings) | Does the fir talisman quest: bark, holy water, the old man, and carving. |
 | [Pattern Hues](https://github.com/elanthia-online/dr-scripts/wiki/Pattern-Hues-Settings) | Keeps the Pattern Hues cantrip going in the background. |
 | [Smoke](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-smoke.lic) | Practices and masters smoke images with your pipe or cigar, relighting as needed; can teach or learn images with another player. |
 | [Spinner](https://github.com/elanthia-online/dr-scripts/wiki/Spinner-Settings) | Plays the spinneret game over and over, keeping the uncommon fabrics. |
 | [Taisidon](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-taisidon.lic) | Solves the Taisidon Mystery cruise aboard the Morada, gathering the three clues and making the accusation for your tour coupon. |
 | [Taskmaster](https://github.com/elanthia-online/dr-scripts/wiki/Taskmaster-Settings) | Does the Hollow Eve crafting taskmasters' tasks for Poltu, Bradyn and Zasele, and sorts the prize sacks. |
+| [Vanity Pet](https://github.com/elanthia-online/dr-scripts/wiki/Vanity-Pet-Settings) | Stows your vanity pet in its home, or sets it down to follow you. |
 
 ***
 ### Adding Script Settings Pages
