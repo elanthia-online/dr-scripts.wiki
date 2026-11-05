@@ -18,6 +18,8 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | Script | What it does |
 |--------|--------------|
 | [AFK](https://github.com/elanthia-online/dr-scripts/wiki/AFK-Settings) | Logs you out when you die, run low on vitality or get into trouble while away, and keeps you from idling out. |
+| [Checkfavors](https://github.com/elanthia-online/dr-scripts/wiki/Checkfavors-Settings) | Keeps your favors topped up to your goal, getting and sacrificing orbs as needed. |
+| [Favor](https://github.com/elanthia-online/dr-scripts/wiki/Favor-Settings) | Gets a favor orb from your town's favor puzzle, or from an immortal's altar. |
 | [Gosafe](https://github.com/elanthia-online/dr-scripts/wiki/Gosafe-Settings) | Empties your hands and walks to your safe room. |
 | [Heal Remedy](https://github.com/elanthia-online/dr-scripts/wiki/Heal-Remedy-Settings) | Treats your wounds, then scars, with the remedies or herbs for each body area. |
 | [Jail Buddy](https://github.com/elanthia-online/dr-scripts/wiki/Jail-Buddy-Settings) | Pleads, pays the fine or waits out the stocks when you are arrested, then takes you back. |
@@ -156,13 +158,21 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 ## Guild scripts
 | Guild | Script | What it does |
 |-------|--------|--------------|
+| Bard | [Bard Whistle](https://github.com/elanthia-online/dr-scripts/wiki/Bard-Whistle-Settings) | Trains Bardic Lore in the background with WHISTLE PIERCING. |
 | Cleric | [Carve Bead](https://github.com/elanthia-online/dr-scripts/wiki/Carve-Bead-Settings) | Carves a prayer bead of your immortal's aspect, making the block first if needed. |
+| Cleric | [Cleric Quests](https://github.com/elanthia-online/dr-scripts/wiki/Cleric-Quests-Settings) | Does the commune quest for your circle, from Tamsine at 2nd to Glythtide at 35th. |
+| Cleric | [Commune](https://github.com/elanthia-online/dr-scripts/wiki/Commune-Settings) | Does one commune, preparing it with holy water, oil, incense or dirt. |
 | Cleric | [Learn FOU](https://github.com/elanthia-online/dr-scripts/wiki/Learn-FOU-Settings) | Learns Fire of Ushnish: the crevasse studies with mobar blood, then the prayer at the cone. |
+| Cleric | [OM](https://github.com/elanthia-online/dr-scripts/wiki/OM-Settings) | Makes your Osrel Meraud orb from a favor orb, then casts your buff_om spells. |
+| Cleric | [Pilgrimage](https://github.com/elanthia-online/dr-scripts/wiki/Pilgrimage-Settings) | Visits the shrines in town that your pilgrim's badge doesn't have yet. |
 | Cleric | [Rezz](https://github.com/elanthia-online/dr-scripts/wiki/Rezz-Settings) | Resurrects dead players: Vigil, Rejuvenation, Resurrection and the search for their spirit. |
+| Cleric | [Theurgy](https://github.com/elanthia-online/dr-scripts/wiki/Theurgy-Settings) | Trains Theurgy with communes and rituals, buying the supplies they need. |
+| Cleric | [Truffenyi Commune Quest](https://github.com/elanthia-online/dr-scripts/wiki/Truffenyi-Commune-Quest-Settings) | Does the Truffenyi commune quest a step at a time: altar, vial and shrine. |
 | Empath | [Empathylink](https://github.com/elanthia-online/dr-scripts/wiki/Empathylink-Settings) | Heals your hunting buddies during combat-trainer, by transfer or Hodierna link. |
 | Empath | [Healer](https://github.com/elanthia-online/dr-scripts/wiki/Healer-Settings) | Heals your friends on request while keeping yourself safe. |
 | Empath | [Healme](https://github.com/elanthia-online/dr-scripts/wiki/Healme-Settings) | Heals yourself with your healing spells, worst wounds first. |
 | Empath | [Plantheal](https://github.com/elanthia-online/dr-scripts/wiki/Plantheal) | Trains Empathy by hugging your Embrace of the Vela'Tohr plant and healing between hugs. |
+| Empath | [Shockquest](https://github.com/elanthia-online/dr-scripts/wiki/Shockquest-Settings) | Does the shock quest, charging Nadigo's vela'tohr seed around a route of spots. |
 | Empath | [Smarttransfer](https://github.com/elanthia-online/dr-scripts/wiki/Smarttransfer-Settings) | Takes another player's wounds, only as much as is safe for you. |
 | Empath | [Touch](https://github.com/elanthia-online/dr-scripts/wiki/Touch-Settings) | A healing window: see each patient's wounds on body figures and click to take them. |
 | Moon Mage | [Astrology](https://github.com/elanthia-online/dr-scripts/wiki/Astrology-Settings) | Observes, predicts and runs Read the Ripples until Astrology is trained. |
@@ -173,7 +183,14 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | Moon Mage | [Walkingastro](https://github.com/elanthia-online/dr-scripts/wiki/Walkingastro-Settings) | Observes with your telescope and predicts in the background while you do other things. |
 | Paladin | [Charge Holy Weapon](https://github.com/elanthia-online/dr-scripts/wiki/Charge-Holy-Weapon-Settings) | Recharges your holy weapon at a Chadatru altar or with a holy icon when it runs low. |
 | Paladin | [Glyph of Mana](https://github.com/elanthia-online/dr-scripts/wiki/Glyph-of-Mana-Settings) | Keeps a Glyph of Mana up, tracing it again whenever it fades. |
+| Paladin | [Paladin Quests](https://github.com/elanthia-online/dr-scripts/wiki/Paladin-Quests-Settings) | Walks you through the Glyph of Warding, Mana and Bonding quests. |
+| Paladin | [Pray Chadatru](https://github.com/elanthia-online/dr-scripts/wiki/Pray-Chadatru-Settings) | Prays to Chadatru at your hometown's altar, once an hour. |
+| Paladin | [Tithe](https://github.com/elanthia-online/dr-scripts/wiki/Tithe-Settings) | Tithes 5 silver at your town's almsbox on a timer, and can pray to Chadatru hourly. |
 | Ranger | [Horse Trainer](https://github.com/elanthia-online/dr-scripts/wiki/Horse-Trainer-Settings) | Instructs your horse in every skill, one after another. |
+| Ranger | [Ranger Companion](https://github.com/elanthia-online/dr-scripts/wiki/Ranger-Companion-Settings) | Pets and feeds your wolf or raccoon companion whenever it needs it. |
+| Thief | [Join Thieves](https://github.com/elanthia-online/dr-scripts/wiki/Join-Thieves-Settings) | Does the Crossing beggar's test for commoners who want to join the Thieves. |
+| Thief | [Riverhaven Thieves](https://github.com/elanthia-online/dr-scripts/wiki/Riverhaven-Thieves-Settings) | Finds the Riverhaven Thieves' guild, trying each of its hiding places. |
+| Thief | [Stabbity](https://github.com/elanthia-online/dr-scripts/wiki/Stabbity-Settings) | Fights by hiding and backstabbing, switching weapons by creature; has an arena mode. |
 | Trader | [Avtalia](https://github.com/elanthia-online/dr-scripts/wiki/Avtalia-Settings) | Tracks the mana in your avtalia cambrinth so combat-trainer can draw on it. |
 | Trader | [Kiosk](https://github.com/elanthia-online/dr-scripts/wiki/Kiosk-Settings) | Keeps your Prosperity in Absentia kiosk cast, stocked with money and its sales collected. |
 | Trader | [Trade](https://github.com/elanthia-online/dr-scripts/wiki/Trade-Settings) | Runs Trader caravan routes, delivering contracts and training other skills on the road. |
