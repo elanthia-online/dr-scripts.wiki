@@ -77,28 +77,45 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 ## Crafting
 | Script | What it does |
 |--------|--------------|
+| [Alchemy](https://github.com/elanthia-online/dr-scripts/wiki/Alchemy-Settings) | Forages alchemy herbs where they grow, and prepares them in a press or grinder. |
 | [Arrows](https://github.com/elanthia-online/dr-scripts/wiki/Arrows-Settings) | Buys the materials and makes one batch of arrows from your creature parts. |
+| [Better Book](https://github.com/elanthia-online/dr-scripts/wiki/Better-Book-Settings) | Shows your deed register's pages as clickable links. |
 | [Bolts](https://github.com/elanthia-online/dr-scripts/wiki/Bolts-Settings) | Buys the materials and makes one batch of crossbow bolts from your creature parts. |
 | [Carve](https://github.com/elanthia-online/dr-scripts/wiki/Carve-Settings) | Carves one item from stone or bone. |
 | [Carve Lockpicks](https://github.com/elanthia-online/dr-scripts/wiki/Carve-Lockpicks-Settings) | Carves lockpicks from keyblank pockets, sorting grandmaster's and master's picks and ringing them in 25s. |
+| [Chop Wood](https://github.com/elanthia-online/dr-scripts/wiki/Chop-Wood-Settings) | Chops the trees in your room and keeps the woods you want. |
+| [Clean Leather](https://github.com/elanthia-online/dr-scripts/wiki/Clean-Leather-Settings) | Scrapes and preserves rawhides or bones, buying preservative as needed. |
+| [Clean Lumber](https://github.com/elanthia-online/dr-scripts/wiki/Clean-Lumber-Settings) | Cuts and scrapes raw wood, and wood deeds, into lumber. |
 | [Clerk Tools](https://github.com/elanthia-online/dr-scripts/wiki/Clerk-Tools-Settings) | Gets your crafting tools from a society clerk, or stores them there. |
 | [Craft](https://github.com/elanthia-online/dr-scripts/wiki/Craft-Settings) | Trains a crafting skill by making and discarding one rank-appropriate item. |
+| [Create Remedies](https://github.com/elanthia-online/dr-scripts/wiki/Create-Remedies-Settings) | Makes one remedy from start to finish: forages and prepares the herbs, then runs Remedy. |
 | [Enchant](https://github.com/elanthia-online/dr-scripts/wiki/Enchant-Settings) | Enchants an artificing item from its recipe; used by workorders and craft. |
+| [Forestry Buddy](https://github.com/elanthia-online/dr-scripts/wiki/Forestry-Buddy-Settings) | Chops lumber across whole forests, room by room, repairing your axe as it goes. |
 | [Forge](https://github.com/elanthia-online/dr-scripts/wiki/Forge-Settings) | Does the smithing for one item, or tempers, hones, balances, lightens or reinforces one. |
 | [Makesteel](https://github.com/elanthia-online/dr-scripts/wiki/Makesteel-Settings) | Buys iron and coal and smelts them into low, medium or high carbon steel. |
+| [Mine](https://github.com/elanthia-online/dr-scripts/wiki/Mine-Settings) | Mines your room until it is worked out, keeping the ores you want. |
+| [Mining Buddy](https://github.com/elanthia-online/dr-scripts/wiki/Mining-Buddy-Settings) | Mines across whole mines, room by room, repairing your tool as it goes. |
+| [Mining Manager](https://github.com/elanthia-online/dr-scripts/wiki/Mining-Manager-Settings) | Runs Mining Buddy and Sell Loot, over and over. |
+| [Newbie Gear](https://github.com/elanthia-online/dr-scripts/wiki/Newbie-Gear-Settings) | Crafts a full set of starter armor, weapons and bags for new characters. |
+| [Register](https://github.com/elanthia-online/dr-scripts/wiki/Register-Settings) | Searches your deed register for a material, or labels its pages with volume, quality and mix. |
 | [Remedy](https://github.com/elanthia-online/dr-scripts/wiki/Remedy-Settings) | Makes one alchemy remedy from your herbs, water, alcohol and catalyst. |
+| [Restock Shop](https://github.com/elanthia-online/dr-scripts/wiki/Restock-Shop-Settings) | Crafts and sells whatever is missing from your player shop. |
 | [Sew](https://github.com/elanthia-online/dr-scripts/wiki/Sew-Settings) | Knits, sews or leatherworks one tailoring item, or enhances tailored armor. |
 | [Shape](https://github.com/elanthia-online/dr-scripts/wiki/Shape-Settings) | Makes one shaping item such as a bow, arrows, a burin or furniture, or enhances a bow. |
 | [SigilHarvest](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-sigilharvest.lic) | Harvests enchanting sigils: walks to sigil spots, plays the improvement minigame and scribes the sigils onto blank scrolls. |
 | [Smelt](https://github.com/elanthia-online/dr-scripts/wiki/Smelt-Settings) | Stirs the metal in a crucible until it's smelted, optionally refining it with flux first. |
 | [Smelt Deeds](https://github.com/elanthia-online/dr-scripts/wiki/Smelt-Deeds-Settings) | Redeems your metal deeds into a crucible and smelts each metal into one ingot. |
 | [Smith](https://github.com/elanthia-online/dr-scripts/wiki/Smith-Settings) | Forges one blacksmithing, weaponsmithing or armorsmithing item, with optional enhancements. |
+| [Spin](https://github.com/elanthia-online/dr-scripts/wiki/Spin-Settings) | Buys fiber and spins it into yarn at a spinning wheel. |
 | [Tinker](https://github.com/elanthia-online/dr-scripts/wiki/Tinker-Settings) | Makes tinkering items such as crossbows, enhances them, or presses mechanisms. |
+| [Weave Cloth](https://github.com/elanthia-online/dr-scripts/wiki/Weave-Cloth-Settings) | Weaves your thread into cloth at a loom. |
 | [Workorders](https://github.com/elanthia-online/dr-scripts/wiki/Workorders-Settings) | Trains crafting skills with work orders, from taking the order to turning it in and repairing tools. |
+| [Yiamura](https://github.com/elanthia-online/dr-scripts/wiki/Yiamura-Settings) | Raises, points, observes or invokes your yiamura, and remembers when. |
 
 ## Loot, money and supplies
 | Script | What it does |
 |--------|--------------|
+| [Herb Stock](https://github.com/elanthia-online/dr-scripts/wiki/Herb-Stock-Settings) | Buys healing herbs to keep your stock up. |
 | [Pick](https://github.com/elanthia-online/dr-scripts/wiki/Pick-Settings) | Disarms, picks and loots boxes, then refills your lockpick ring. |
 | [Restock](https://github.com/elanthia-online/dr-scripts/wiki/Restock-Settings) | Buys arrows, bolts, rocks, throwing weapons and runestones when you run low, then banks the change. |
 | [Sell Loot](https://github.com/elanthia-online/dr-scripts/wiki/Sell-Loot-Settings) | Sells your loot and banks your coins, including sales to Trader kiosks. |
@@ -108,12 +125,15 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | Script | What it does |
 |--------|--------------|
 | [Bescort](https://github.com/elanthia-online/dr-scripts/wiki/Bescort-Settings) | Handles ferries, airships, mazes, rivers and other special travel; ;go2 uses it automatically. |
+| [Crossing Repair](https://github.com/elanthia-online/dr-scripts/wiki/Crossing-Repair-Settings) | Gets all your gear repaired when enough time has passed or it looks worn. |
 | [ESP](https://github.com/elanthia-online/dr-scripts/wiki/ESP-Settings) | Turns on your gweth and sets which ESP channels you hear and send on. |
 | [Inventory Manager](https://github.com/elanthia-online/dr-scripts/wiki/Inventory-Manager-Settings) | Saves, searches and browses what all your characters own. |
 | [Journal](https://github.com/elanthia-online/dr-scripts/wiki/Journal-Settings) | Writes in your journal once a day. |
 | [Learned](https://github.com/elanthia-online/dr-scripts/wiki/Learned-Settings) | Shows the ranks and TDPs you've gained, with hourly and daily rates. |
 | [Levelup](https://github.com/elanthia-online/dr-scripts/wiki/Levelup-Settings) | Asks your guild leader about your circle until you've risen as far as you can. |
 | [Moonwatch](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-moonwatch.lic) | Tracks the moons, sun and calendar for you and other scripts. |
+| [Registergear](https://github.com/elanthia-online/dr-scripts/wiki/Registergear-Settings) | Registers every item in one of your gear sets with the registrar. |
+| [Repair](https://github.com/elanthia-online/dr-scripts/wiki/Repair-Settings) | Repairs your gear or crafting tools at a shop or yourself, with drop-off and pick-up. |
 | [Sort Scrolls](https://github.com/elanthia-online/dr-scripts/wiki/Sort-Scrolls-Settings) | Files spell scrolls into guild-labeled scroll cases, and finds or unleashes them. |
 | [Sorter](https://github.com/elanthia-online/dr-scripts/wiki/Sorter-Settings) | Shows container, inventory and look lists sorted into item categories, with counts. |
 | [Stack Scrolls](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-stack-scrolls.lic) | Files loose scrolls into your scroll stackers, pulls single copies, and prunes, cleans or consolidates them. |
@@ -123,6 +143,7 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 ## Guild scripts
 | Guild | Script | What it does |
 |-------|--------|--------------|
+| Cleric | [Carve Bead](https://github.com/elanthia-online/dr-scripts/wiki/Carve-Bead-Settings) | Carves a prayer bead of your immortal's aspect, making the block first if needed. |
 | Cleric | [Learn FOU](https://github.com/elanthia-online/dr-scripts/wiki/Learn-FOU-Settings) | Learns Fire of Ushnish: the crevasse studies with mobar blood, then the prayer at the cone. |
 | Cleric | [Rezz](https://github.com/elanthia-online/dr-scripts/wiki/Rezz-Settings) | Resurrects dead players: Vigil, Rejuvenation, Resurrection and the search for their spirit. |
 | Empath | [Empathylink](https://github.com/elanthia-online/dr-scripts/wiki/Empathylink-Settings) | Heals your hunting buddies during combat-trainer, by transfer or Hodierna link. |
@@ -148,8 +169,10 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | Script | What it does |
 |--------|--------------|
 | [Faux Atmo](https://github.com/elanthia-online/dr-scripts/wiki/Faux-Atmo-Settings) | Uses your items with their verbs every so often, for atmosphere. |
+| [Fir](https://github.com/elanthia-online/dr-scripts/wiki/Fir-Settings) | Does the fir talisman quest: bark, holy water, the old man, and carving. |
 | [Pattern Hues](https://github.com/elanthia-online/dr-scripts/wiki/Pattern-Hues-Settings) | Keeps the Pattern Hues cantrip going in the background. |
 | [Smoke](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-smoke.lic) | Practices and masters smoke images with your pipe or cigar, relighting as needed; can teach or learn images with another player. |
+| [Spinner](https://github.com/elanthia-online/dr-scripts/wiki/Spinner-Settings) | Plays the spinneret game over and over, keeping the uncommon fabrics. |
 | [Taisidon](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-taisidon.lic) | Solves the Taisidon Mystery cruise aboard the Morada, gathering the three clues and making the accusation for your tour coupon. |
 | [Taskmaster](https://github.com/elanthia-online/dr-scripts/wiki/Taskmaster-Settings) | Does the Hollow Eve crafting taskmasters' tasks for Poltu, Bradyn and Zasele, and sorts the prize sacks. |
 
