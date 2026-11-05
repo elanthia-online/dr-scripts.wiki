@@ -14,6 +14,7 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | [Coordinator](https://github.com/elanthia-online/dr-scripts/wiki/Coordinator-Settings) | Plans your training from lists of hunts and town tasks, each with start and stop conditions. |
 | [Hunting Buddy](https://github.com/elanthia-online/dr-scripts/wiki/Hunting-Buddy-Settings) | Runs your hunts: finds an empty room in each zone, runs combat-trainer until a stop condition, then moves on. |
 | [Kill Counter](https://github.com/elanthia-online/dr-scripts/wiki/Kill-Counter-Settings) | Counts your kills, by the bodies you search, in a window. |
+| [Oshu Manor](https://github.com/elanthia-online/dr-scripts/wiki/Oshu-Manor-Settings) | Gets you into Oshu Manor's hidden grave worm or seordhevor kartais hunting spots. |
 | [Performance Monitor](https://github.com/elanthia-online/dr-scripts/wiki/Performance-Monitor-Settings) | Shows each weapon's average roundtime and damage per second, in a window. |
 | [Weararmor](https://github.com/elanthia-online/dr-scripts/wiki/Weararmor-Settings) | Puts on one of your gear sets, taking off and putting away anything that isn't in it. |
 
@@ -109,6 +110,7 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | [Sew](https://github.com/elanthia-online/dr-scripts/wiki/Sew-Settings) | Knits, sews or leatherworks one tailoring item, or enhances tailored armor. |
 | [Shape](https://github.com/elanthia-online/dr-scripts/wiki/Shape-Settings) | Makes one shaping item such as a bow, arrows, a burin or furniture, or enhances a bow. |
 | [SigilHarvest](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-sigilharvest.lic) | Harvests enchanting sigils: walks to sigil spots, plays the improvement minigame and scribes the sigils onto blank scrolls. |
+| [Sigilrecorder](https://github.com/elanthia-online/dr-scripts/wiki/Sigilrecorder-Settings) | Walks your town and its country recording which sigils are in each room, for SigilHarvest. |
 | [Smelt](https://github.com/elanthia-online/dr-scripts/wiki/Smelt-Settings) | Stirs the metal in a crucible until it's smelted, optionally refining it with flux first. |
 | [Smelt Deeds](https://github.com/elanthia-online/dr-scripts/wiki/Smelt-Deeds-Settings) | Redeems your metal deeds into a crucible and smelts each metal into one ingot. |
 | [Smith](https://github.com/elanthia-online/dr-scripts/wiki/Smith-Settings) | Forges one blacksmithing, weaponsmithing or armorsmithing item, with optional enhancements. |
@@ -194,6 +196,7 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | Guild | Script | What it does |
 |-------|--------|--------------|
 | Bard | [Bard Whistle](https://github.com/elanthia-online/dr-scripts/wiki/Bard-Whistle-Settings) | Trains Bardic Lore in the background with WHISTLE PIERCING. |
+| Cleric | [Bonding Rose](https://github.com/elanthia-online/dr-scripts/wiki/Bonding-Rose-Settings) | Makes a Saemaus bonding rose, from buying the tools to the offering. |
 | Cleric | [Carve Bead](https://github.com/elanthia-online/dr-scripts/wiki/Carve-Bead-Settings) | Carves a prayer bead of your immortal's aspect, making the block first if needed. |
 | Cleric | [Cleric Quests](https://github.com/elanthia-online/dr-scripts/wiki/Cleric-Quests-Settings) | Does the commune quest for your circle, from Tamsine at 2nd to Glythtide at 35th. |
 | Cleric | [Commune](https://github.com/elanthia-online/dr-scripts/wiki/Commune-Settings) | Does one commune, preparing it with holy water, oil, incense or dirt. |
@@ -235,16 +238,36 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 ## Events and pastimes
 | Script | What it does |
 |--------|--------------|
+| [Aesthene](https://github.com/elanthia-online/dr-scripts/wiki/Aesthene-Settings) | Solves the Aesthene's Close time locks, a five-letter word puzzle like Wordle. |
+| [Arenawatch](https://github.com/elanthia-online/dr-scripts/wiki/Arenawatch-Settings) | In the arena, WATCHes each new foe and sets up the dodge for its attack. |
+| [Boggle Blast](https://github.com/elanthia-online/dr-scripts/wiki/Boggle-Blast-Settings) | Plays the Hollow Eve Boggle Blast slingshot game over and over, sorting the prizes. |
+| [Bug Grabber](https://github.com/elanthia-online/dr-scripts/wiki/Bug-Grabber-Settings) | Catches bugs around a round of rooms and takes them to the shrine. |
+| [Capture Critter](https://github.com/elanthia-online/dr-scripts/wiki/Capture-Critter-Settings) | Catches the critters in festival capture games and brings them in. |
 | [Card Collector](https://github.com/elanthia-online/dr-scripts/wiki/Card-Collector-Settings) | Files new collectible cards into your collector's case, setting duplicates aside. |
+| [Corn Maze](https://github.com/elanthia-online/dr-scripts/wiki/Corn-Maze-Settings) | Does the tasks in the sleeping dragon corn maze, on the long route or the short run. |
+| [Crowns](https://github.com/elanthia-online/dr-scripts/wiki/Crowns-Settings) | Plays Crown and Anchor at Hollow Eve, betting on all six symbols each round. |
+| [Droughtmans](https://github.com/elanthia-online/dr-scripts/wiki/Droughtmans-Settings) | Runs Droughtman's Maze: explores, dowses for the key, and finds the white door. |
+| [Dusk Labyrinth](https://github.com/elanthia-online/dr-scripts/wiki/Dusk-Labyrinth-Settings) | Wanders Duskruin's labyrinth to catch the pet and gather loot. |
 | [Faux Atmo](https://github.com/elanthia-online/dr-scripts/wiki/Faux-Atmo-Settings) | Uses your items with their verbs every so often, for atmosphere. |
 | [Feed Cloak](https://github.com/elanthia-online/dr-scripts/wiki/Feed-Cloak-Settings) | Feeds your living vine cloak, moving rooms if there is nothing to eat. |
+| [Fenvol Puzzle](https://github.com/elanthia-online/dr-scripts/wiki/Fenvol-Puzzle-Settings) | Solves Fenvol's Library from the notecard poem, once or until out of cards. |
+| [Fill Dirt](https://github.com/elanthia-online/dr-scripts/wiki/Fill-Dirt-Settings) | Fills your dirt stacker with dirt you forage. |
+| [Find Darkbox](https://github.com/elanthia-online/dr-scripts/wiki/Find-Darkbox-Settings) | Finds the Hollow Eve Darkbox and plays it until it vanishes. |
 | [Fir](https://github.com/elanthia-online/dr-scripts/wiki/Fir-Settings) | Does the fir talisman quest: bark, holy water, the old man, and carving. |
+| [Grave Pile](https://github.com/elanthia-online/dr-scripts/wiki/Grave-Pile-Settings) | Digs in the Hollow Eve grave pile over and over, binning the junk. |
+| [Knackstone](https://github.com/elanthia-online/dr-scripts/wiki/Knackstone-Settings) | Votes with your knackstone for the best boon on offer this cycle. |
+| [Lamprey](https://github.com/elanthia-online/dr-scripts/wiki/Lamprey-Settings) | Plays the Hollow Eve lamprey trough until you win, sorting what you get. |
 | [Mock](https://github.com/elanthia-online/dr-scripts/wiki/Mock-Settings) | Plays the insult game with another player until one of you lands the winning insult. |
 | [Pattern Hues](https://github.com/elanthia-online/dr-scripts/wiki/Pattern-Hues-Settings) | Keeps the Pattern Hues cantrip going in the background. |
+| [Sea Creature Grabber](https://github.com/elanthia-online/dr-scripts/wiki/Sea-Creature-Grabber-Settings) | Catches Hollow Eve sea creatures and takes them to the shrine. |
+| [Smash Pumpkins](https://github.com/elanthia-online/dr-scripts/wiki/Smash-Pumpkins-Settings) | Smashes Hollow Eve pumpkins for prizes over and over, tending the leeches. |
+| [Smash Shells](https://github.com/elanthia-online/dr-scripts/wiki/Smash-Shells-Settings) | Smashes Hollow Eve shells for prizes over and over, sorting what's inside. |
 | [Smoke](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-smoke.lic) | Practices and masters smoke images with your pipe or cigar, relighting as needed; can teach or learn images with another player. |
 | [Spinner](https://github.com/elanthia-online/dr-scripts/wiki/Spinner-Settings) | Plays the spinneret game over and over, keeping the uncommon fabrics. |
+| [Su Helmas](https://github.com/elanthia-online/dr-scripts/wiki/Su-Helmas-Settings) | Does the non-combat tasks in the Su Helmas catacombs. |
 | [Taisidon](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-taisidon.lic) | Solves the Taisidon Mystery cruise aboard the Morada, gathering the three clues and making the accusation for your tour coupon. |
 | [Taskmaster](https://github.com/elanthia-online/dr-scripts/wiki/Taskmaster-Settings) | Does the Hollow Eve crafting taskmasters' tasks for Poltu, Bradyn and Zasele, and sorts the prize sacks. |
+| [Ulfhara](https://github.com/elanthia-online/dr-scripts/wiki/Ulfhara-Settings) | Does Zukir's tasks in Ulf'hara Keep, one after another. |
 | [Vanity Pet](https://github.com/elanthia-online/dr-scripts/wiki/Vanity-Pet-Settings) | Stows your vanity pet in its home, or sets it down to follow you. |
 
 ***
