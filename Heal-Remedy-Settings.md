@@ -14,7 +14,7 @@ herbs: false
 | Setting          | Default | Purpose |
 |------------------|---------|---------|
 | remedy_container |         | Where your remedies are. Without it, it GETs them from wherever they are. |
-| herbs            |         | Use herbs (`base-herbs.yaml`) instead of alchemy remedies. |
+| herbs            |         | Use herbs (`base-herbs.yaml`) instead of alchemy remedies. Any value turns this on, including the list of herbs you give [Herb Stock](https://github.com/elanthia-online/dr-scripts/wiki/Herb-Stock-Settings). |
 
 ### Argument Settings
 | Argument | Purpose |
