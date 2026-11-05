@@ -11,7 +11,6 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | Script | What it does |
 |--------|--------------|
 | [Combat Trainer](https://github.com/elanthia-online/dr-scripts/wiki/Combat-Trainer-Settings) | Fights and trains your weapon, magic and other combat skills; Hunting Buddy runs it for each hunt. |
-| [Coordinator](https://github.com/elanthia-online/dr-scripts/wiki/Coordinator-Settings) | Plans your training from lists of hunts and town tasks, each with start and stop conditions. |
 | [Hunting Buddy](https://github.com/elanthia-online/dr-scripts/wiki/Hunting-Buddy-Settings) | Runs your hunts: finds an empty room in each zone, runs combat-trainer until a stop condition, then moves on. |
 | [Kill Counter](https://github.com/elanthia-online/dr-scripts/wiki/Kill-Counter-Settings) | Counts your kills, by the bodies you search, in a window. |
 | [Oshu Manor](https://github.com/elanthia-online/dr-scripts/wiki/Oshu-Manor-Settings) | Gets you into Oshu Manor's hidden grave worm or seordhevor kartais hunting spots. |
@@ -27,9 +26,7 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | [Gosafe](https://github.com/elanthia-online/dr-scripts/wiki/Gosafe-Settings) | Empties your hands and walks to your safe room. |
 | [Heal Remedy](https://github.com/elanthia-online/dr-scripts/wiki/Heal-Remedy-Settings) | Treats your wounds, then scars, with the remedies or herbs for each body area. |
 | [Jail Buddy](https://github.com/elanthia-online/dr-scripts/wiki/Jail-Buddy-Settings) | Pleads, pays the fine or waits out the stocks when you are arrested, then takes you back. |
-| [Pay Debt](https://github.com/elanthia-online/dr-scripts/wiki/Pay-Debt-Settings) | Pays your debt in your hometown or another province, and can collect your confiscated sack. |
 | [Safe Room](https://github.com/elanthia-online/dr-scripts/wiki/Safe-Room-Settings) | Gets you healed after a hunt: by a divine charm, player empaths, healing plants or the town healer. |
-| [Status Monitor](https://github.com/elanthia-online/dr-scripts/wiki/Status-Monitor-Settings) | Watches for unusual game messages that look like a staff check, and alerts you or responds. |
 | [Tendme](https://github.com/elanthia-online/dr-scripts/wiki/Tendme-Settings) | Binds your bleeders, lodged ammunition and parasites, and can keep watching for new ones. |
 | [Tendother](https://github.com/elanthia-online/dr-scripts/wiki/Tendother-Settings) | Binds another player's bleeders and keeps them bound. |
 
@@ -59,6 +56,7 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | [Athletics](https://github.com/elanthia-online/dr-scripts/wiki/Athletics-Settings) | Trains Athletics by climbing, swimming or practicing on a climbing rope, with a routine for your town and ranks. |
 | [Attunement](https://github.com/elanthia-online/dr-scripts/wiki/Attunement-Settings) | Trains Attunement by walking rooms and perceiving; can also train Empathy (health) or Scholarship (sigils). |
 | [Burgle](https://github.com/elanthia-online/dr-scripts/wiki/Burgle-Settings) | Breaks into houses to train Athletics or Locksmithing, then searches for loot for Thievery and Stealth. |
+| [Coordinator](https://github.com/elanthia-online/dr-scripts/wiki/Coordinator-Settings) | Plans your training from lists of hunts and town tasks, each with start and stop conditions. |
 | [Crossing Training](https://github.com/elanthia-online/dr-scripts/wiki/Crossing-Training-Settings) | Trains your non-combat skills in town, always working on the one with the lowest mindstate. |
 | [Faskinner](https://github.com/elanthia-online/dr-scripts/wiki/Faskinner-Settings) | Trains First Aid and Skinning on a skinning trainer. |
 | [First Aid](https://github.com/elanthia-online/dr-scripts/wiki/First-Aid-Settings) | Trains First Aid by studying the anatomy charts in your compendium or textbook. |
@@ -118,19 +116,20 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | [Tinker](https://github.com/elanthia-online/dr-scripts/wiki/Tinker-Settings) | Makes tinkering items such as crossbows, enhances them, or presses mechanisms. |
 | [Weave Cloth](https://github.com/elanthia-online/dr-scripts/wiki/Weave-Cloth-Settings) | Weaves your thread into cloth at a loom. |
 | [Workorders](https://github.com/elanthia-online/dr-scripts/wiki/Workorders-Settings) | Trains crafting skills with work orders, from taking the order to turning it in and repairing tools. |
-| [Yiamura](https://github.com/elanthia-online/dr-scripts/wiki/Yiamura-Settings) | Raises, points, observes or invokes your yiamura, and remembers when. |
 
 ## Loot, money and supplies
 | Script | What it does |
 |--------|--------------|
 | [Accept Sell](https://github.com/elanthia-online/dr-scripts/wiki/Accept-Sell-Settings) | Sells other players' gem pouches for them and tips back the money. |
 | [Bankbot](https://github.com/elanthia-online/dr-scripts/wiki/Bankbot-Settings) | Runs your character as a bank that other players tip and whisper; unmaintained, use at your own risk. |
+| [Fill Dirt](https://github.com/elanthia-online/dr-scripts/wiki/Fill-Dirt-Settings) | Fills your dirt stacker with dirt you forage. |
 | [Gbox](https://github.com/elanthia-online/dr-scripts/wiki/Gbox-Settings) | Gives every box in a container to another player. |
 | [Gmoney](https://github.com/elanthia-online/dr-scripts/wiki/Gmoney-Settings) | Gives another player all your banked money, 10 platinum at a time. |
 | [Gpouch](https://github.com/elanthia-online/dr-scripts/wiki/Gpouch-Settings) | Hands your gem pouches to a player who sells them for you, collecting the tips. |
 | [Gscroll](https://github.com/elanthia-online/dr-scripts/wiki/Gscroll-Settings) | Gives every scroll in a container to another player. |
 | [Herb Stock](https://github.com/elanthia-online/dr-scripts/wiki/Herb-Stock-Settings) | Buys healing herbs to keep your stock up. |
 | [Pawn Items](https://github.com/elanthia-online/dr-scripts/wiki/Pawn-Items-Settings) | Sells every item, or every item with a noun, from a container at a pawnshop. |
+| [Pay Debt](https://github.com/elanthia-online/dr-scripts/wiki/Pay-Debt-Settings) | Pays your debt in your hometown or another province, and can collect your confiscated sack. |
 | [Pick](https://github.com/elanthia-online/dr-scripts/wiki/Pick-Settings) | Disarms, picks and loots boxes, then refills your lockpick ring. |
 | [Restock](https://github.com/elanthia-online/dr-scripts/wiki/Restock-Settings) | Buys arrows, bolts, rocks, throwing weapons and runestones when you run low, then banks the change. |
 | [Sell Loot](https://github.com/elanthia-online/dr-scripts/wiki/Sell-Loot-Settings) | Sells your loot and banks your coins, including sales to Trader kiosks. |
@@ -149,10 +148,12 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | [ESP](https://github.com/elanthia-online/dr-scripts/wiki/ESP-Settings) | Turns on your gweth and sets which ESP channels you hear and send on. |
 | [Examine](https://github.com/elanthia-online/dr-scripts/wiki/Examine-Settings) | TAPs, LOOKs at, STUDYs, APPRAISEs and otherwise examines an item in one go. |
 | [Expreset](https://github.com/elanthia-online/dr-scripts/wiki/Expreset-Settings) | Clears and rebuilds your front end's Field Experience window. |
+| [Faux Atmo](https://github.com/elanthia-online/dr-scripts/wiki/Faux-Atmo-Settings) | Uses your items with their verbs every so often, for atmosphere. |
 | [Find](https://github.com/elanthia-online/dr-scripts/wiki/Find-Settings) | Finds a wandering NPC in town, and can follow them. |
 | [Get2](https://github.com/elanthia-online/dr-scripts/wiki/Get2-Settings) | Walks to a room number. |
 | [Inventory Manager](https://github.com/elanthia-online/dr-scripts/wiki/Inventory-Manager-Settings) | Saves, searches and browses what all your characters own. |
 | [Journal](https://github.com/elanthia-online/dr-scripts/wiki/Journal-Settings) | Writes in your journal once a day. |
+| [Knackstone](https://github.com/elanthia-online/dr-scripts/wiki/Knackstone-Settings) | Votes with your knackstone for the best boon on offer this cycle. |
 | [Learned](https://github.com/elanthia-online/dr-scripts/wiki/Learned-Settings) | Shows the ranks and TDPs you've gained, with hourly and daily rates. |
 | [Levelup](https://github.com/elanthia-online/dr-scripts/wiki/Levelup-Settings) | Asks your guild leader about your circle until you've risen as far as you can. |
 | [Lichbot](https://github.com/elanthia-online/dr-scripts/wiki/Lichbot-Settings) | Runs your character as a helper bot that gives items and casts buffs for Lich users. |
@@ -171,6 +172,7 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | [Sort Scrolls](https://github.com/elanthia-online/dr-scripts/wiki/Sort-Scrolls-Settings) | Files spell scrolls into guild-labeled scroll cases, and finds or unleashes them. |
 | [Sorter](https://github.com/elanthia-online/dr-scripts/wiki/Sorter-Settings) | Shows container, inventory and look lists sorted into item categories, with counts. |
 | [Stack Scrolls](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-stack-scrolls.lic) | Files loose scrolls into your scroll stackers, pulls single copies, and prunes, cleans or consolidates them. |
+| [Status Monitor](https://github.com/elanthia-online/dr-scripts/wiki/Status-Monitor-Settings) | Watches for unusual game messages that look like a staff check, and alerts you or responds. |
 | [TDPS](https://github.com/elanthia-online/dr-scripts/wiki/TDPS-Settings) | Works out the TDPs you've earned, spent and have left. |
 | [Textsubs](https://github.com/elanthia-online/dr-scripts/wiki/Textsubs-Settings) | Rewrites game text to add scales, guild details and coin commas, plus your own substitutions. |
 | [Titlecheck](https://github.com/elanthia-online/dr-scripts/wiki/Titlecheck-Settings) | Shows the titles you've earned in a set since you last checked. |
@@ -178,6 +180,7 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | [Transfer Items](https://github.com/elanthia-online/dr-scripts/wiki/Transfer-Items-Settings) | Moves items between your own containers, or to the trash. |
 | [Trigger Watcher](https://github.com/elanthia-online/dr-scripts/wiki/Trigger-Watcher-Settings) | Runs your Lich triggers, responding to game lines with commands, scripts, logging or code. |
 | [Wait](https://github.com/elanthia-online/dr-scripts/wiki/Wait-Settings) | Waits a number of seconds, then for roundtime; for aliases and multi lists. |
+| [Yiamura](https://github.com/elanthia-online/dr-scripts/wiki/Yiamura-Settings) | Raises, points, observes or invokes your yiamura, and remembers when. |
 
 ## Setup and troubleshooting
 | Script | What it does |
@@ -233,6 +236,8 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | Trader | [Kiosk](https://github.com/elanthia-online/dr-scripts/wiki/Kiosk-Settings) | Keeps your Prosperity in Absentia kiosk cast, stocked with money and its sales collected. |
 | Trader | [Trade](https://github.com/elanthia-online/dr-scripts/wiki/Trade-Settings) | Runs Trader caravan routes, delivering contracts and training other skills on the road. |
 | Warrior Mage | [Charge Elemental Charge](https://github.com/elanthia-online/dr-scripts/wiki/Charge-Elemental-Charge-Settings) | Summons admittance until your elemental charge reaches a set level. |
+| Warrior Mage | [Fir](https://github.com/elanthia-online/dr-scripts/wiki/Fir-Settings) | Does the fir talisman quest: bark, holy water, the old man, and carving. |
+| Warrior Mage | [Pattern Hues](https://github.com/elanthia-online/dr-scripts/wiki/Pattern-Hues-Settings) | Keeps the Pattern Hues cantrip going in the background. |
 | Warrior Mage | [Summoning](https://github.com/elanthia-online/dr-scripts/wiki/Summoning-Settings) | Trains Summoning by summoning weapons and breaking them. |
 
 ## Events and pastimes
@@ -248,17 +253,12 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | [Crowns](https://github.com/elanthia-online/dr-scripts/wiki/Crowns-Settings) | Plays Crown and Anchor at Hollow Eve, betting on all six symbols each round. |
 | [Droughtmans](https://github.com/elanthia-online/dr-scripts/wiki/Droughtmans-Settings) | Runs Droughtman's Maze: explores, dowses for the key, and finds the white door. |
 | [Dusk Labyrinth](https://github.com/elanthia-online/dr-scripts/wiki/Dusk-Labyrinth-Settings) | Wanders Duskruin's labyrinth to catch the pet and gather loot. |
-| [Faux Atmo](https://github.com/elanthia-online/dr-scripts/wiki/Faux-Atmo-Settings) | Uses your items with their verbs every so often, for atmosphere. |
 | [Feed Cloak](https://github.com/elanthia-online/dr-scripts/wiki/Feed-Cloak-Settings) | Feeds your living vine cloak, moving rooms if there is nothing to eat. |
 | [Fenvol Puzzle](https://github.com/elanthia-online/dr-scripts/wiki/Fenvol-Puzzle-Settings) | Solves Fenvol's Library from the notecard poem, once or until out of cards. |
-| [Fill Dirt](https://github.com/elanthia-online/dr-scripts/wiki/Fill-Dirt-Settings) | Fills your dirt stacker with dirt you forage. |
 | [Find Darkbox](https://github.com/elanthia-online/dr-scripts/wiki/Find-Darkbox-Settings) | Finds the Hollow Eve Darkbox and plays it until it vanishes. |
-| [Fir](https://github.com/elanthia-online/dr-scripts/wiki/Fir-Settings) | Does the fir talisman quest: bark, holy water, the old man, and carving. |
 | [Grave Pile](https://github.com/elanthia-online/dr-scripts/wiki/Grave-Pile-Settings) | Digs in the Hollow Eve grave pile over and over, binning the junk. |
-| [Knackstone](https://github.com/elanthia-online/dr-scripts/wiki/Knackstone-Settings) | Votes with your knackstone for the best boon on offer this cycle. |
 | [Lamprey](https://github.com/elanthia-online/dr-scripts/wiki/Lamprey-Settings) | Plays the Hollow Eve lamprey trough until you win, sorting what you get. |
 | [Mock](https://github.com/elanthia-online/dr-scripts/wiki/Mock-Settings) | Plays the insult game with another player until one of you lands the winning insult. |
-| [Pattern Hues](https://github.com/elanthia-online/dr-scripts/wiki/Pattern-Hues-Settings) | Keeps the Pattern Hues cantrip going in the background. |
 | [Sea Creature Grabber](https://github.com/elanthia-online/dr-scripts/wiki/Sea-Creature-Grabber-Settings) | Catches Hollow Eve sea creatures and takes them to the shrine. |
 | [Smash Pumpkins](https://github.com/elanthia-online/dr-scripts/wiki/Smash-Pumpkins-Settings) | Smashes Hollow Eve pumpkins for prizes over and over, tending the leeches. |
 | [Smash Shells](https://github.com/elanthia-online/dr-scripts/wiki/Smash-Shells-Settings) | Smashes Hollow Eve shells for prizes over and over, sorting what's inside. |
