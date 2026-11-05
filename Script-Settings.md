@@ -5,13 +5,16 @@
 # Script List
 Each script is listed once, under what it is mainly for. Within each section, scripts are in A-Z order.
 
-**Jump to:** [Hunting and combat](#hunting-and-combat) | [Healing and safety](#healing-and-safety) | [Buffs and magic](#buffs-and-magic) | [Skill training](#skill-training) | [Crafting](#crafting) | [Loot, money and supplies](#loot-money-and-supplies) | [Utilities](#utilities) | [Guild scripts](#guild-scripts) | [Events and pastimes](#events-and-pastimes)
+**Jump to:** [Hunting and combat](#hunting-and-combat) | [Healing and safety](#healing-and-safety) | [Buffs and magic](#buffs-and-magic) | [Skill training](#skill-training) | [Crafting](#crafting) | [Loot, money and supplies](#loot-money-and-supplies) | [Utilities](#utilities) | [Setup and troubleshooting](#setup-and-troubleshooting) | [Guild scripts](#guild-scripts) | [Events and pastimes](#events-and-pastimes)
 
 ## Hunting and combat
 | Script | What it does |
 |--------|--------------|
 | [Combat Trainer](https://github.com/elanthia-online/dr-scripts/wiki/Combat-Trainer-Settings) | Fights and trains your weapon, magic and other combat skills; Hunting Buddy runs it for each hunt. |
+| [Coordinator](https://github.com/elanthia-online/dr-scripts/wiki/Coordinator-Settings) | Plans your training from lists of hunts and town tasks, each with start and stop conditions. |
 | [Hunting Buddy](https://github.com/elanthia-online/dr-scripts/wiki/Hunting-Buddy-Settings) | Runs your hunts: finds an empty room in each zone, runs combat-trainer until a stop condition, then moves on. |
+| [Kill Counter](https://github.com/elanthia-online/dr-scripts/wiki/Kill-Counter-Settings) | Counts your kills, by the bodies you search, in a window. |
+| [Performance Monitor](https://github.com/elanthia-online/dr-scripts/wiki/Performance-Monitor-Settings) | Shows each weapon's average roundtime and damage per second, in a window. |
 | [Weararmor](https://github.com/elanthia-online/dr-scripts/wiki/Weararmor-Settings) | Puts on one of your gear sets, taking off and putting away anything that isn't in it. |
 
 ## Healing and safety
@@ -135,25 +138,57 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 ## Utilities
 | Script | What it does |
 |--------|--------------|
+| [Addroom](https://github.com/elanthia-online/dr-scripts/wiki/Addroom-Settings) | Adds rooms to your Lich map from a list of moves. |
+| [Automap](https://github.com/elanthia-online/dr-scripts/wiki/Automap-Settings) | Maps rooms as you walk, asking before adding a room that could be a duplicate. |
 | [Bescort](https://github.com/elanthia-online/dr-scripts/wiki/Bescort-Settings) | Handles ferries, airships, mazes, rivers and other special travel; ;go2 uses it automatically. |
+| [Circlecheck](https://github.com/elanthia-online/dr-scripts/wiki/Circlecheck-Settings) | Shows your guild's circle requirements against your skills, and what you still need. |
 | [Crossing Repair](https://github.com/elanthia-online/dr-scripts/wiki/Crossing-Repair-Settings) | Gets all your gear repaired when enough time has passed or it looks worn. |
+| [Echo](https://github.com/elanthia-online/dr-scripts/wiki/Echo-Settings) | Logs everything the game sends to a file, for capturing exact messages. |
 | [ESP](https://github.com/elanthia-online/dr-scripts/wiki/ESP-Settings) | Turns on your gweth and sets which ESP channels you hear and send on. |
+| [Examine](https://github.com/elanthia-online/dr-scripts/wiki/Examine-Settings) | TAPs, LOOKs at, STUDYs, APPRAISEs and otherwise examines an item in one go. |
+| [Expreset](https://github.com/elanthia-online/dr-scripts/wiki/Expreset-Settings) | Clears and rebuilds your front end's Field Experience window. |
+| [Find](https://github.com/elanthia-online/dr-scripts/wiki/Find-Settings) | Finds a wandering NPC in town, and can follow them. |
+| [Get2](https://github.com/elanthia-online/dr-scripts/wiki/Get2-Settings) | Walks to a room number. |
 | [Inventory Manager](https://github.com/elanthia-online/dr-scripts/wiki/Inventory-Manager-Settings) | Saves, searches and browses what all your characters own. |
 | [Journal](https://github.com/elanthia-online/dr-scripts/wiki/Journal-Settings) | Writes in your journal once a day. |
 | [Learned](https://github.com/elanthia-online/dr-scripts/wiki/Learned-Settings) | Shows the ranks and TDPs you've gained, with hourly and daily rates. |
 | [Levelup](https://github.com/elanthia-online/dr-scripts/wiki/Levelup-Settings) | Asks your guild leader about your circle until you've risen as far as you can. |
+| [Lichbot](https://github.com/elanthia-online/dr-scripts/wiki/Lichbot-Settings) | Runs your character as a helper bot that gives items and casts buffs for Lich users. |
 | [Moonwatch](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-moonwatch.lic) | Tracks the moons, sun and calendar for you and other scripts. |
+| [Multi](https://github.com/elanthia-online/dr-scripts/wiki/Multi-Settings) | Runs a list of commands and scripts a number of times. |
 | [Offload Items](https://github.com/elanthia-online/dr-scripts/wiki/Offload-Items-Settings) | Moves items from your container to somewhere in the room, or to the trash. |
+| [Playermonitor](https://github.com/elanthia-online/dr-scripts/wiki/Playermonitor-Settings) | Keeps a list of who's online for other scripts, from WHO every minute. |
 | [Registergear](https://github.com/elanthia-online/dr-scripts/wiki/Registergear-Settings) | Registers every item in one of your gear sets with the registrar. |
 | [Repair](https://github.com/elanthia-online/dr-scripts/wiki/Repair-Settings) | Repairs your gear or crafting tools at a shop or yourself, with drop-off and pick-up. |
+| [Repeat](https://github.com/elanthia-online/dr-scripts/wiki/Repeat-Settings) | Sends up to nine commands over and over until you stop it. |
 | [Rummage](https://github.com/elanthia-online/dr-scripts/wiki/Rummage-Settings) | Shows a container's contents as a table, grouped by kind of item. |
+| [Schedule](https://github.com/elanthia-online/dr-scripts/wiki/Schedule-Settings) | Runs commands at most once every so many minutes, per timer label. |
+| [Script Watch](https://github.com/elanthia-online/dr-scripts/wiki/Script-Watch-Settings) | Lists your running scripts in a window; click one to pause or unpause it. |
 | [Scroll Search](https://github.com/elanthia-online/dr-scripts/wiki/Scroll-Search-Settings) | Records your spell scrolls and where they are, and fetches or moves them by number. |
+| [Shit List](https://github.com/elanthia-online/dr-scripts/wiki/Shit-List-Settings) | Keeps your own list of players to avoid, with a note on each. |
 | [Sort Scrolls](https://github.com/elanthia-online/dr-scripts/wiki/Sort-Scrolls-Settings) | Files spell scrolls into guild-labeled scroll cases, and finds or unleashes them. |
 | [Sorter](https://github.com/elanthia-online/dr-scripts/wiki/Sorter-Settings) | Shows container, inventory and look lists sorted into item categories, with counts. |
 | [Stack Scrolls](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-stack-scrolls.lic) | Files loose scrolls into your scroll stackers, pulls single copies, and prunes, cleans or consolidates them. |
+| [TDPS](https://github.com/elanthia-online/dr-scripts/wiki/TDPS-Settings) | Works out the TDPs you've earned, spent and have left. |
+| [Textsubs](https://github.com/elanthia-online/dr-scripts/wiki/Textsubs-Settings) | Rewrites game text to add scales, guild details and coin commas, plus your own substitutions. |
+| [Titlecheck](https://github.com/elanthia-online/dr-scripts/wiki/Titlecheck-Settings) | Shows the titles you've earned in a set since you last checked. |
 | [Train](https://github.com/elanthia-online/dr-scripts/wiki/Train-Settings) | Spends your TDPs on attributes at your hometown's trainers. |
 | [Transfer Items](https://github.com/elanthia-online/dr-scripts/wiki/Transfer-Items-Settings) | Moves items between your own containers, or to the trash. |
 | [Trigger Watcher](https://github.com/elanthia-online/dr-scripts/wiki/Trigger-Watcher-Settings) | Runs your Lich triggers, responding to game lines with commands, scripts, logging or code. |
+| [Wait](https://github.com/elanthia-online/dr-scripts/wiki/Wait-Settings) | Waits a number of seconds, then for roundtime; for aliases and multi lists. |
+
+## Setup and troubleshooting
+| Script | What it does |
+|--------|--------------|
+| [Download Prime Map](https://github.com/elanthia-online/dr-scripts/wiki/Download-Prime-Map-Settings) | For Platinum and The Fallen: replaces your map with the latest Prime map. |
+| [DR Scripts Install](https://github.com/elanthia-online/dr-scripts/wiki/DR-Scripts-Install-Settings) | Retired; points you to the First Time Setup page. |
+| [Edityaml](https://github.com/elanthia-online/dr-scripts/wiki/Edityaml-Settings) | A menu for editing your training and gear settings in-game; broken at the moment. |
+| [Generate Profile](https://github.com/elanthia-online/dr-scripts/wiki/Generate-Profile-Settings) | Builds your profile files from shared pieces in profile-gen, filling in the %INCLUDE lines. |
+| [Help Me](https://github.com/elanthia-online/dr-scripts/wiki/Help-Me-Settings) | Uploads your versions and profile files to a private paste, for someone helping you. |
+| [Links](https://github.com/elanthia-online/dr-scripts/wiki/Links-Settings) | Lists useful links: getting help, this wiki, known issues, the Lich Discord and more. |
+| [New Character](https://github.com/elanthia-online/dr-scripts/wiki/New-Character-Settings) | Sets up a new character from their profile, buying the tools and gear they're missing. |
+| [Setupaliases](https://github.com/elanthia-online/dr-scripts/wiki/Setupaliases-Settings) | Adds a set of handy global Lich aliases, such as ct, tm, hb and t2. |
+| [Validate](https://github.com/elanthia-online/dr-scripts/wiki/Validate-Settings) | Checks your profile files for common mistakes, running about a hundred checks on your settings. |
 
 ## Guild scripts
 | Guild | Script | What it does |
@@ -204,6 +239,7 @@ Each script is listed once, under what it is mainly for. Within each section, sc
 | [Faux Atmo](https://github.com/elanthia-online/dr-scripts/wiki/Faux-Atmo-Settings) | Uses your items with their verbs every so often, for atmosphere. |
 | [Feed Cloak](https://github.com/elanthia-online/dr-scripts/wiki/Feed-Cloak-Settings) | Feeds your living vine cloak, moving rooms if there is nothing to eat. |
 | [Fir](https://github.com/elanthia-online/dr-scripts/wiki/Fir-Settings) | Does the fir talisman quest: bark, holy water, the old man, and carving. |
+| [Mock](https://github.com/elanthia-online/dr-scripts/wiki/Mock-Settings) | Plays the insult game with another player until one of you lands the winning insult. |
 | [Pattern Hues](https://github.com/elanthia-online/dr-scripts/wiki/Pattern-Hues-Settings) | Keeps the Pattern Hues cantrip going in the background. |
 | [Smoke](https://github.com/elanthia-online/dr-scripts/wiki/Documentation-for-smoke.lic) | Practices and masters smoke images with your pipe or cigar, relighting as needed; can teach or learn images with another player. |
 | [Spinner](https://github.com/elanthia-online/dr-scripts/wiki/Spinner-Settings) | Plays the spinneret game over and over, keeping the uncommon fabrics. |
