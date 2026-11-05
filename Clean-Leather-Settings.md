@@ -1,49 +1,43 @@
 ## Description
-Gathers and prepares herbs for alchemy. `forage` walks to where an ingredient grows and forages it until you have enough. `prepare` takes the raw herbs to a press or grinder and turns them into the prepared form. Ingredients, where they grow, and what they turn into come from `base-ingredients.yaml`. [Create Remedies](https://github.com/elanthia-online/dr-scripts/wiki/Create-Remedies-Settings) runs it for the herbs a recipe needs.
+Turns rawhides (or bones) into cleaned material. For every matching hide in your source container, it SCRAPEs it with your scraper until it's clean, POURs preservative on it, and puts it in your storage container. Hides use tanning lotion in your `outfitting_room`; bones use bleaching solution in your `engineering_room`.
 
-###### Foraging needs enough Outdoorsmanship for the ingredient, or it says "insufficient ranks to forage _ingredient_".
-###### If the room is too cluttered to forage, it kicks the pile; if foraging there is futile, it stops.
+###### It counts the preservative you have first, and buys more bottles (30 uses each) from your town's tailoring or shaping supply shop if you'll run short.
+###### Before scraping, it casts the `scraping` set in your `waggle_sets`, if you have one. When it's done: "Done with all _animal_ _hide_s."
 
 ## Settings
 ### YAML Settings
 ```yaml
-alchemy_herb_storage: herb pouch
-herb_container: backpack
-alchemy_herb_quantity: 25
-alchemy_prep_quantity: 25
-alchemy_forage_type: careful
-forage_override_room:
-forage_override_town:
+crafting_container: backpack
+crafting_items_in_container:
+- scraper
+outfitting_belt:
+outfitting_room: 1234
+engineering_room: 5678
 force_crafting_town:
 ```
-| Setting               | Default | Purpose |
-|-----------------------|---------|---------|
-| alchemy_herb_storage  |         | **Required.** Where raw herbs go, and where prepared herbs end up. |
-| herb_container        |         | Where it looks for prepared herbs when combining them. |
-| alchemy_herb_quantity | 25      | How many raw herbs to have, when you don't give a number. |
-| alchemy_prep_quantity | 25      | `prepare` does nothing if you already have this many prepared. |
-| alchemy_forage_type   |         | Added to FORAGE: `careful` or `precise`. |
-| forage_override_room  |         | A room to forage every ingredient in, if your Outdoorsmanship is high enough to find it anywhere. Without it, the ingredient's own room in your town. |
-| forage_override_town  |         | The town whose press and grinder to use. |
-| force_crafting_town   |         | The town to work in, instead of your `hometown`. |
-
-* Each FORAGE gets 6 herbs, so it forages until it has at least the number you want.
-* To prepare, it uses the press for an ingredient that turns into a "dried" herb, and the grinder for the rest, then combines the result into stacks.
+| Setting                     | Default  | Purpose |
+|-----------------------------|----------|---------|
+| crafting_container          | backpack | Where your scraper and preservatives are. |
+| crafting_items_in_container |          | Which crafting tools are kept in the container. |
+| outfitting_belt             |          | A toolbelt for the scraper. |
+| outfitting_room             |          | Where to clean hides. |
+| engineering_room            |          | Where to clean bones. |
+| force_crafting_town         |          | The town to shop in, instead of your `hometown`. |
 
 ### Argument Settings
-| Argument     | Purpose |
-|--------------|---------|
-| _ingredient_ | **Required.** The ingredient, or part of its name. |
-| forage       | Forage it. |
-| prepare      | Prepare it. |
-| _number_     | With `forage`: how many raw herbs to have. |
-| debug        | Show debug messages. |
+`;clean-leather <source> <animal> <hide> <storage> [speed] [applications]`
 
-The `craft` argument is listed but does nothing.
+| Argument                 | Purpose |
+|--------------------------|---------|
+| _source_                 | **Required.** The container the rawhides are in. |
+| _animal_                 | **Required.** The animal they came from, e.g. `troll`. |
+| _hide_                   | **Required.** Their noun, e.g. `skin`, `pelt` or `bones`. |
+| _storage_                | **Required.** Where to put the cleaned results. It can't be the same as the source. |
+| normal, quick or careful | How to scrape. Without it, normal. |
+| _number_ or max          | How many times to apply preservative to each, or `max` for 6. Without it, once. It stops early once more would damage it. |
+| debug                    | Show debug messages. |
 
 ## Usage
-`;alchemy nemoih forage`
+`;clean-leather backpack troll skin rucksack quick`
 
-`;alchemy nemoih forage 50`
-
-`;alchemy nemoih prepare`
+`;clean-leather bundle kobold bones haversack max`
