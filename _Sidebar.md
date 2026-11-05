@@ -8,6 +8,7 @@
     * [Crafting](https://github.com/elanthia-online/dr-scripts/wiki/Script-Settings#crafting)
     * [Loot, money and supplies](https://github.com/elanthia-online/dr-scripts/wiki/Script-Settings#loot-money-and-supplies)
     * [Utilities](https://github.com/elanthia-online/dr-scripts/wiki/Script-Settings#utilities)
+    * [Setup and troubleshooting](https://github.com/elanthia-online/dr-scripts/wiki/Script-Settings#setup-and-troubleshooting)
     * [Guild scripts](https://github.com/elanthia-online/dr-scripts/wiki/Script-Settings#guild-scripts)
     * [Events and pastimes](https://github.com/elanthia-online/dr-scripts/wiki/Script-Settings#events-and-pastimes)
   * [Tutorials](https://github.com/elanthia-online/dr-scripts/wiki/DR-Scripts-Tutorials)
