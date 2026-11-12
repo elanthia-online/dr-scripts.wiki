@@ -1,25 +1,27 @@
 [Genie install instructions here](https://github.com/GenieClient/Genie4/wiki/01.-Installation)
 
-The easiest way to get Genie going the to get your `Lich Path` and `Ruby Path` from Wrayth when you install Lich for the first time by running `;version` as below:
+To run Lich from Genie, you need to give Genie two paths: the `Ruby Location` (Genie's `rubypath`) and the `Lich Location` (Genie's `lichpath`).
 
-![image](https://github.com/elanthia-online/lich-5/assets/93822896/80ee7b82-d3f1-4201-befd-99ce3fc5a510)
+## Ruby Location
 
-Based on the screenshot above as an example, your Ruby Path would be our `Ruby Location` which is `C:/Ruby4Lich5/3.3.1/bin/rubyw.exe`
+The Ruby4Lich5 installer creates a `current` folder inside your Ruby4Lich5 folder that always points at the installed Ruby version, so this path stays the same when Lich updates bring a newer Ruby:
 
-The `3.3.1` is the Ruby version included with Lich 5.9.2. Yours might vary. 
+`#config rubypath C:/Ruby4Lich5/current/bin/rubyw.exe`
 
-Another way to find out the correct path is to navigate to `C:\Ruby4Lich5` and look for the highest version you have listed. See screenshot:
+If you installed Ruby4Lich5 somewhere other than `C:\Ruby4Lich5`, use `current\bin\rubyw.exe` inside that folder. If you don't have a `current` folder, your Ruby4Lich5 install is older than this feature; re-run the latest Ruby4Lich5 installer to get it.
 
-![r4l](https://github.com/rpherbig/dr-scripts/assets/93822896/90f23e80-a630-4956-a1a9-6256572d7382)
+## Lich Location
 
-In my example it is 3.3.1 so we set our Ruby Path to `#config rubypath C:/Ruby4Lich5/3.3.1/bin/rubyw.exe`
+If you chose the "Place in Ruby4Lich5" option during install (the DragonRealms default), your Lich Location is:
 
-Based on the above `;version` screenshot again, your Lich Path would be our `Lich Location` which is `C:/Ruby4Lich5/Lich5/lich.rbw`
+`#config lichpath C:/Ruby4Lich5/Lich5/lich.rbw`
 
-In our example, the lich path is `C:/Ruby4Lich5/Lich5/lich.rbw` so we set our Lich Path to `#config lichpath C:/Ruby4Lich5/Lich5/lich.rbw`
+If you put Lich somewhere else, point `lichpath` at the `lich.rbw` file in that folder. Running `;version` in Wrayth shows where your Lich is installed.
+
+## Save and connect
 
 Then we run `#config save`
 
-At this point, if you have been very lucky... you should be able to `#lc` and everything should work as expect. 
+At this point, if you have been very lucky... you should be able to `#lc` and everything should work as expected.
 
 [Additional details about using Lich with Genie in the Genie wiki](https://github.com/GenieClient/Genie4/wiki/02.-Connecting-and-Profiles#lich-connect)
