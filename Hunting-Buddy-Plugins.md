@@ -11,19 +11,19 @@
 
 ## Hook catalog
 
-In the signatures below, `buddy` is the live `HuntingBuddy` instance. **Kind** is either *decision* (first non-`nil` return wins) or *notify* (all plugins called, return ignored).
+In the signatures below, `buddy` is the live `HuntingBuddy` instance. **Kind** is *decision* (first non-`nil` return wins), *break* (all plugins called; any one returning `:break` ends the hunt, whatever the others return) or *notify* (all plugins called, return ignored).
 
 | Hook | Kind | Fires |
 |---|---|---|
 | `after_initialize(buddy)` | notify | Once, when hunting-buddy has finished constructing |
 | `find_room(buddy, zones_to_search, waiting_room)` | decision | When hunting-buddy needs to choose a room to hunt in |
 | `before_hunt(buddy, hunting_room:)` | notify | Once per hunt, before combat-trainer starts |
-| `hunt_tick(buddy, counter:)` | decision | Once per hunt-loop iteration |
+| `hunt_tick(buddy, counter:)` | break | Once per hunt-loop iteration |
 | `hunt_status(buddy, counter:, duration:)` | notify | On the periodic status update: ticks 0, 60, 120... (roughly once a minute) |
 | `after_hunt(buddy, hunting_room:, counter:)` | notify | Once per hunt, after the hunt loop ends. Always paired with `before_hunt`: if the hunt is called off right after `before_hunt` (e.g. a plugin calls `buddy.stop_hunting`), it fires with `counter: 0` |
 | `cleanup(buddy)` | notify | Once, when hunting-buddy exits (normally or killed) |
 
-Decision hooks:
+Decision and break hooks:
 
 - `find_room` - return a non-`nil` result to take over room selection (this becomes hunting-buddy's `find_hunting_room?` result); return `nil` to let hunting-buddy find the room itself. `zones_to_search` and `waiting_room` are the context hunting-buddy computed.
 - `hunt_tick` - return `:break` to stop the hunt loop. Every plugin's `hunt_tick` runs each tick, and the hunt stops when any of them returns `:break`, whatever the others return. Only the symbol `:break` counts; a plugin that raises does not. `counter` is the number of completed ticks: 0 on the first call, then 1, 2, ... (about one per second).

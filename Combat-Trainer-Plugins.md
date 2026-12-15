@@ -11,7 +11,7 @@
 
 ## Hook catalog
 
-In the signatures below, `trainer` is the live `CombatTrainer` instance and `game_state` is the current combat `GameState`. **Kind** is either *decision* (first non-`nil` return wins) or *notify* (all plugins called, return ignored).
+In the signatures below, `trainer` is the live `CombatTrainer` instance and `game_state` is the current combat `GameState`. **Kind** is *decision* (first non-`nil` return wins), *break* (all plugins called; any one returning `:break` stops the loop, whatever the others return) or *notify* (all plugins called, return ignored).
 
 ### Lifecycle hooks
 
@@ -19,7 +19,7 @@ In the signatures below, `trainer` is the live `CombatTrainer` instance and `gam
 |---|---|---|
 | `after_initialize(trainer)` | notify | Once, when the trainer has finished constructing, before combat begins |
 | `before_combat(trainer, game_state)` | notify | Once, at the top of the combat loop, before the first iteration |
-| `combat_tick(trainer, game_state, counter:)` | decision | Once per loop iteration, after the combat processes run |
+| `combat_tick(trainer, game_state, counter:)` | break | Once per loop iteration, after the combat processes run |
 | `after_combat(trainer, game_state)` | notify | Once, after the combat loop exits |
 | `cleanup(trainer)` | notify | Once, during teardown (including abnormal exits) |
 
@@ -52,7 +52,7 @@ class TickLimitPlugin
     echo "[ticklimit] loaded; will stop after #{@max_ticks} ticks"
   end
 
-  # Decision hook: returning :break ends the combat loop.
+  # Break hook: returning :break ends the combat loop (whatever other plugins return).
   def combat_tick(_trainer, _game_state, counter:)
     :break if counter >= @max_ticks
   end

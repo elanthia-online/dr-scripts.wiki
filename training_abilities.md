@@ -30,7 +30,7 @@ combat_training_abilities_target: 32
 | `App Pouch` | Retreat and APPRAISE your gem pouch (`gem_pouch_adjective` `gem_pouch_noun`) QUICK. | Appraisal |
 | `App Bundle` | Retreat and APPRAISE your bundle QUICK. | Appraisal |
 | `Tactics` | Bob, weave or circle at random. | Tactics |
-| `Analyze` | ANALYZE, retrying up to `combat_analyze_retry_count` (default 3) times when it finds no holes. | Tactics |
+| `Analyze` | ANALYZE, retrying up to `combat_analyze_retry_count` (default 3) times when it finds no holes or has no target to face (FACE NEXT). The first FACE NEXT that turns to a new target does not use up a try. When it gives up with nothing to face (usually hidden creatures) it says so once per run. | Tactics |
 | `Charged Maneuver` | Uses the maneuver in `charged_maneuvers` for your weapon as soon as it can. `always_use_maneuvers: true` keeps using it whatever your Expertise mindstate. | Expertise |
 | `Stealth` | Hide, then stalk and stop. `dont_stalk: true` skips the stalk, and `force_unhide: true` unhides afterwards. `hide_type: stalk` uses slip stalk. | Stealth |
 | `Ret Stealth` | Retreat, then the same as `Stealth`. `Retreat Stealth` also works. | Stealth (not checked) |

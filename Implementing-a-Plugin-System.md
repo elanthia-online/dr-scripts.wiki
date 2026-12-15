@@ -22,9 +22,10 @@ Add a plugin system when users legitimately need to customize a script's decisio
 Every host that implements this pattern has all of the following. These parts do **not** vary between `combat-trainer` and `hunting-buddy`:
 
 - A **class-level registry**: `@registered_plugins = []` on the host class, exposed via `attr_reader`, populated by a class-level `register_plugin(plugin)`.
-- **Two dispatch primitives**:
+- **Three dispatch primitives**:
   - `fire_hook(name, *args, **kwargs)` - a **decision** dispatch. Polls plugins in registration order, returns the **first non-`nil`** result, `nil` if none answered.
   - `notify_hook(name, *args, **kwargs)` - a **notification** dispatch. Calls **every** plugin that implements the hook, ignores return values.
+  - `break_requested?(name, *args, **kwargs)` - a **break** dispatch, for per-iteration loop hooks (`*_tick`). Calls **every** plugin that implements the hook, as `notify_hook` does, and is `true` when **any** of them returned `:break`.
 - **`respond_to?` gating**: a plugin that does not implement a given hook is skipped, never errored.
 - **Per-plugin error isolation**: each plugin call is wrapped in `begin/rescue`; an exception is swallowed (echoed only when the host's debug flag is on) so one bad plugin cannot abort dispatch.
 - **`method_missing` + `respond_to_missing?` forwarding**: unknown calls on the host instance are forwarded to the first plugin that responds, so external scripts can drive plugins through the global handle (`$HOST.custom_method(...)`).
@@ -58,7 +59,11 @@ Implement these semantics exactly; plugin authors and the author-facing docs rel
 - Return the **first non-`nil`** value and stop polling.
 - `nil` means "this plugin defers" - continue to the next plugin; if all defer, `fire_hook` returns `nil` and the caller uses its built-in default.
 - **`false` is a real answer**, not a defer. It stops the poll and is returned. (Callers must therefore distinguish `nil` from `false`: use `result.nil?`, never `unless result`.)
-- Convention for loop hooks: a return of `:break` signals the host to stop its main loop.
+- Do **not** use a decision hook for a loop's stop signal: with first-non-`nil` dispatch, one plugin returning `false` or `:continue` hides a later plugin's `:break`, and the later plugin never runs at all. Use a break hook.
+
+**Break hooks (`break_requested?`)**
+- Call **every** implementing plugin, in registration order, so each plugin sees every iteration.
+- Return `true` when at least one plugin returned exactly `:break` (not the string, not `true`), whatever the others returned; a plugin that raises counts as not asking to stop.
 
 **Notification hooks (`notify_hook`)**
 - Call **every** implementing plugin, in registration order.
@@ -107,16 +112,28 @@ class MyScript
 
     # Notification dispatch: every implementing plugin runs; returns are ignored.
     def notify_hook(hook_name, *args, **kwargs)
-      registered_plugins.each do |plugin|
+      invoke_every_plugin(hook_name, *args, **kwargs)
+      nil
+    end
+
+    # Break dispatch for loop hooks: every implementing plugin runs, and the
+    # answer is true when any of them returned :break.
+    def break_requested?(hook_name, *args, **kwargs)
+      invoke_every_plugin(hook_name, *args, **kwargs).any? { |result| result.equal?(:break) }
+    end
+
+    private
+
+    # One result per plugin: its return value, or nil when it lacks the hook or raised.
+    def invoke_every_plugin(hook_name, *args, **kwargs)
+      registered_plugins.map do |plugin|
         next unless plugin.respond_to?(hook_name)
 
-        begin
-          plugin.send(hook_name, *args, **kwargs)
-        rescue StandardError => e
-          echo "Plugin #{plugin.class.name} error in #{hook_name}: #{e.message}" if $debug_mode_myscript
-        end
+        plugin.send(hook_name, *args, **kwargs)
+      rescue StandardError => e
+        echo "Plugin #{plugin.class.name} error in #{hook_name}: #{e.message}" if $debug_mode_myscript
+        nil
       end
-      nil
     end
   end
 
@@ -143,7 +160,7 @@ class MyScript
     loop do
       # ... do one unit of work ...
       counter += 1
-      break if self.class.fire_hook(:main_tick, self, @state, counter: counter) == :break
+      break if self.class.break_requested?(:main_tick, self, @state, counter: counter)
       # ... loop-exit conditions ...
     end
     self.class.notify_hook(:after_main, self, @state)
@@ -170,7 +187,7 @@ $MY_SCRIPT.main
 
 ### Instance-level variant (if only the orchestrator fires hooks)
 
-Keep `register_plugin` class-level (plugin files call it before the instance exists), but move `fire_hook`/`notify_hook` to **private instance** methods and have them read `self.class.registered_plugins`. Call them bare (`fire_hook(:find_room, self, ...)`) from inside orchestrator methods. This is the hunting-buddy shape. Do this only when you are sure no non-orchestrator collaborator will ever need to dispatch.
+Keep `register_plugin` class-level (plugin files call it before the instance exists), but move `fire_hook`/`notify_hook`/`break_requested?` to **private instance** methods and have them read `self.class.registered_plugins`. Call them bare (`fire_hook(:find_room, self, ...)`) from inside orchestrator methods. This is the hunting-buddy shape. Do this only when you are sure no non-orchestrator collaborator will ever need to dispatch.
 
 ## 7. Naming and file conventions (do not deviate)
 
@@ -186,9 +203,9 @@ These make every host uniform for plugin authors; matching them is the whole poi
 ## 8. Designing hooks
 
 - **Pass context, not globals.** Every hook's first argument is the orchestrator (`self`); pass the relevant live state object(s) next. Prefer **keyword arguments** for anything a plugin might want by name (`counter:`, `room_id:`, `type:`) - it keeps call sites self-documenting and lets you add kwargs later without breaking plugins.
-- **Choose the kind deliberately.** If a plugin should be able to *replace* a decision, it is a `fire_hook` decision hook (and the built-in code path must honor a non-`nil` return and fall back on `nil`). If plugins only *react*, it is a `notify_hook`.
+- **Choose the kind deliberately.** If a plugin should be able to *replace* a decision, it is a `fire_hook` decision hook (and the built-in code path must honor a non-`nil` return and fall back on `nil`). If plugins only *react*, it is a `notify_hook`. If any plugin must be able to *stop* a loop, it is a `break_requested?` break hook.
 - **Always provide `after_initialize` and `cleanup`.** They are the universal lifecycle anchors; plugin authors expect them on every host.
-- **Add a per-iteration decision hook** (`*_tick`) to any long-running loop, honoring `:break`.
+- **Add a per-iteration break hook** (`*_tick`, dispatched with `break_requested?`) to any long-running loop, so every plugin sees every iteration and any one returning `:break` stops it.
 - **Name feature seams after the feature**, not after a plugin (e.g. `warhorn_cooldown_active?`), and document each one where it is fired.
 - **Keep the built-in behavior intact behind the seam.** A decision hook returning `nil` (or no plugin present) must reproduce today's behavior byte-for-byte.
 
@@ -208,6 +225,8 @@ RSpec.describe MyScript do
   it 'fire_hook isolates a raising plugin and uses the next'
   it 'notify_hook calls every implementing plugin'
   it 'notify_hook continues after one plugin raises'
+  it 'break_requested? sees a later :break after an earlier false/:continue'
+  it 'break_requested? still calls the plugins after a :break'
   it 'method_missing forwards to the first responding plugin'
   it 'respond_to? is true when a plugin implements the method'
 end
@@ -229,10 +248,11 @@ Use small stub plugins: a `RecordingPlugin` (captures calls, returns a preset va
 - [ ] `@registered_plugins = []` + `attr_reader` + class-level `register_plugin`.
 - [ ] `fire_hook` (first non-nil, `respond_to?` gate, per-plugin rescue, debug echo).
 - [ ] `notify_hook` (all plugins, ignore returns, same gating/rescue).
+- [ ] `break_requested?` (all plugins, true when any returned `:break`, same gating/rescue).
 - [ ] Decide dispatch receiver (class-level default; instance-level only if sole-orchestrator). See section 4.
 - [ ] `method_missing` + `respond_to_missing?` forwarding.
 - [ ] `after_initialize` at end of `initialize`; `cleanup` in `before_dying`.
-- [ ] Main-loop hooks as needed (`before_main`, `*_tick` honoring `:break`, `after_main`).
+- [ ] Main-loop hooks as needed (`before_main`, `*_tick` as a break hook, `after_main`).
 - [ ] Feature seams for real decision points (decision hook + intact built-in fallback).
 - [ ] Loader over `scripts/custom/<script>-plugin-*.rb`, sorted, `rescue ScriptError, StandardError`, before construction.
 - [ ] Global handle `$SCREAMING_SNAKE`; debug flag `$debug_mode_<x>`.

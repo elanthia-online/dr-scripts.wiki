@@ -44,7 +44,7 @@ Settings are sorted by **process** for organizational purposes. Defaults come fr
 | Setting                        | Default | Purpose |
 |--------------------------------|---------|---------|
 | health_threshold               | `0`     | Below this vitality, combat-trainer logs you out (EXIT). 0 turns it off. |
-| stop_hunting_if_bleeding       | `true`  | Stop when you start bleeding. While a heal-over-time is active (Empath Heal/Regenerate, Necromancer Devour), it only stops once vitality is also below `safety_escape_health_threshold`. Set to false to keep hunting; bleeds are still tended via `;tendme`. |
+| stop_hunting_if_bleeding       | `true`  | Stop when you start bleeding. While a heal-over-time is active (Empath Heal/Regenerate, Necromancer Devour), it only stops once vitality is also below `safety_escape_health_threshold`. Under hunting-buddy, hunting-buddy ends the hunt itself on any bleed (heal-over-time or not), so this grace then covers only combat-trainer's last kill. Set to false to keep hunting; bleeds are still tended via `;tendme`. |
 | safety_escape_health_threshold |         | Vitality floor shared by three exits: thieves who know Vanish will Vanish and stop below it (blank disables the Vanish escape); `safety_exit_when_stunned` uses it as its low-health line; and it's the bleed floor while a heal-over-time is active. Those last two fall back to 80 when blank. Raising it makes Vanish eager and mostly cancels the heal-over-time grace. |
 | safety_exit_when_stunned       | `false` | Stop when stunned and vitality is below `safety_escape_health_threshold`. |
 | safety_concentration_minimum   | `0`     | Stop when concentration drops below this percentage. Checked first. 0 disables it. |
@@ -175,7 +175,7 @@ A spell with `night: true` is only cast at night, and one with `day: true` only 
 | empath_vitality_threshold  | `95`    | Empath: vitality below which Vitality Healing is cast. |
 | necromancer_healing        | `wound_level_threshold: 1` | Necromancer: healing spells and the wound level (1-8) to heal at. Consume Flesh needs `thanatology: heal: true`. See the Melborne sample setup. |
 | necro_siphon_vit_threshold | `85`    | Necromancer: vitality below which Siphon Vitality is cast. |
-| barb_famine_healing        |         | Barbarian: Famine healing, a hash with `health_threshold` (use it below this health) and `inner_fire_threshold` (only with at least this much inner fire). |
+| barb_famine_healing        |         | Barbarian: Famine healing, a hash with `health_threshold` (use it at or below this health) and `inner_fire_threshold` (only at or above this much inner fire). Both must be numbers; otherwise combat-trainer warns once at start-up and turns Famine healing off. |
 
 ### Guild-specific
 
@@ -315,7 +315,7 @@ training_abilities:
 | App Pouch | Appraise your gem pouch | Appraisal |
 | App Bundle | Appraise your bundle | Appraisal |
 | Tactics | Weave, bob or circle | Tactics |
-| Analyze | ANALYZE, retried `combat_analyze_retry_count` (default 3) times | Tactics |
+| Analyze | ANALYZE, retried `combat_analyze_retry_count` (default 3) times when it finds no holes or no target to face | Tactics |
 | Charged Maneuver | Use the maneuver from `charged_maneuvers` for your weapon (see Attack) | Expertise |
 | Stealth | Hide, then stalk (unless `dont_stalk`; `force_unhide` unhides after) | Stealth |
 | Ret Stealth | Retreat, then hide | Stealth (not checked) |
