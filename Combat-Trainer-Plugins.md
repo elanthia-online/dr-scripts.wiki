@@ -23,7 +23,7 @@ In the signatures below, `trainer` is the live `CombatTrainer` instance and `gam
 | `after_combat(trainer, game_state)` | notify | Once, after the combat loop exits |
 | `cleanup(trainer)` | notify | Once, during teardown (including abnormal exits) |
 
-`combat_tick` is the only lifecycle hook whose return value is honored: return `:break` to stop the combat loop. `counter` is the 1-based iteration count. Any other return value is ignored.
+`combat_tick` is the only lifecycle hook whose return value is honored: return `:break` to stop the combat loop. Every plugin's `combat_tick` runs each iteration, and combat stops when any of them returns `:break`, whatever the others return. Only the symbol `:break` counts; any other return value is ignored, and a plugin that raises is reported and does not count. `counter` is the 1-based iteration count.
 
 ### Feature seams
 

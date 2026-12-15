@@ -61,7 +61,7 @@ Settings are sorted by **process** for organizational purposes. Defaults come fr
 | Evasion       | Thief, Ranger, Necromancer, Moon Mage, Empath |
 | Shield Usage  | Paladin, Trader                               |  
 
-`stances` - Defense order per weapon skill, using the same keys as `weapon_training`. The defaults put Evasion first for Bow, Crossbow, Slings and Offhand Weapon.  
+`stances` - Defense order per weapon skill, using the same keys as `weapon_training`. The defaults put Evasion first for Bow, Crossbow, Slings and Offhand Weapon. Write the names as `Evasion`, `Shield Usage` and `Parry Ability`; other casing and the old `evasion`, `shield` and `parry` still work but print a message asking you to rename them. An entry that is not a stance name, or repeats one, is dropped with a warning naming the weapon skill and the entry; any stance you leave out is added in Evasion, Shield Usage, Parry Ability order. A bad list no longer stops combat-trainer.  
 `strict_weapon_stance: false` - When false, the first two defenses listed in `stances` can swap, so the one with the lower learning rate and rank comes first. That learns faster, but can be dangerous when uphunting or with uneven defense ranks. Set true to keep the order exactly as listed.  
 
 `priority_weapons` - An array of weapon skills to prioritize. This effectively lowers the current mind state of the skill by 1, prioritizing it over the others.

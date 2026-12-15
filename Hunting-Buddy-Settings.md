@@ -201,7 +201,7 @@ While it's running:
 
 | Command | Purpose |
 |---------|---------|
-| `;e $HUNTING_BUDDY.next_hunt` | End the current hunt and move on to the next. |
+| `;e $HUNTING_BUDDY.next_hunt` | End the current hunt and move on to the next. Sent while a hunt is being set up (before scripts, buffs, room search), it skips that hunt and runs its after scripts. Sent between hunts (during the wind-down or after scripts) it is ignored, so it never skips the hunt after. |
 | `;e $HUNTING_BUDDY.stop_hunting` | End the current hunt and skip the rest. |
 | `;e $debug_mode_hunting = true` | Show debug messages. Set it before starting to see how your settings and each hunt were read. |
 
