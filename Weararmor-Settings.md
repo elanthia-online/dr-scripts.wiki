@@ -33,6 +33,8 @@ Every piece of gear the set mentions must be listed under `gear:`. Each entry de
 | :wield:            | `true` for an item you wield and sheathe rather than get and stow. |
 | :container:        | The container the item is kept in when you aren't wearing it. |
 | :transforms_to:, :transform_verb:, :transform_text: | For an item that turns into something else when you take it off, such as armor that becomes an orb. |
+| :remove_text:      | The game's reply when you REMOVE this item, for a reply Lich doesn't know (scripts otherwise wait 15 seconds and report "No match was found"). One reply or a list. Copy the start of the reply exactly; case and spacing don't matter. Needs Lich 5.26.0 or later. |
+| :wear_text:        | The same for WEAR. Both keys are checked on every WEAR or REMOVE, not just this item's, so use the full sentence: Lich warns about a reply that doesn't name the item. Lich reads them from `gear:` in your setup file (or a file it includes) and picks up edits the next time you log in. |
 
 The other gear keys (`:is_leather:`, `:hinders_lockpicking:`, `:swappable:`, `:lodges:`, `:ranged:`, `:needs_unloading:`, `:skip_repair:`, `:bound:`) are read by other scripts, such as combat-trainer, the lockpicking scripts and crossing-repair.
 
