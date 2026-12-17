@@ -33,7 +33,7 @@ hunting_info:
 | Key                       | Purpose |
 |---------------------------|---------|
 | :zone:                    | The zone to hunt in, or a list of zones, in order of preference (see Finding a room). Names come from `hunting_zones` or `escort_zones` in `data/base-hunting.yaml`, or your `custom_hunting_zones`. |
-| :duration:                | Minutes to hunt. Without it, the hunt only ends on one of the other stop conditions. |
+| :duration:                | Minutes to hunt, on the clock from the start of the hunt (time hunting-buddy spends paused counts). Without it, the hunt only ends on one of the other stop conditions. |
 | args                      | Arguments for combat-trainer, such as `d0` (its dance threshold) or the name of an extra settings file. |
 | stop_on                   | Skills. The hunt stops once **every one** of them is at or above the high threshold (see When to stop), and is skipped if they all already are. |
 | stop_on_low               | Skills. The hunt stops once **any** of them drops to `stop_on_low_threshold` or below, and is skipped if one already has; the message names the skills that dropped. Useful for non-combat skills you want to go and train. |
@@ -104,7 +104,7 @@ How the `:zone:` list is used:
 
 So `[rats, goblins]` searches both; `[rats, ship, goblins]` searches rats and goblins, then falls back to the ship escort; `[ship, rats]` always takes the ship escort. A `custom_hunting_zones` entry with an escort zone's name is your custom zone, not the escort. `;validate` warns when a list has escort zones it can never use.
 
-If no room is found and there is no escort zone to fall back on, that hunt is skipped without its `after` scripts, and it moves on to the next. If none of the hunt's zones exist, it tells you and stops; an empty `:zone:` list just skips the hunt.
+If no room is found and there is no escort zone to fall back on, it says `***STATUS*** Skipping hunt because no hunting room was found`, stops the hunt's `during` scripts, runs its `after` scripts wherever the search left you, and moves on to the next hunt. A hunt with no `:zone:` list (missing or empty) is skipped the same way, with `***STATUS*** Skipping hunt because it has no :zone: list`. If none of the hunt's zones exist, it tells you, runs the hunt's `after` scripts and stops.
 
 #### When to stop
 ```yaml
@@ -137,7 +137,7 @@ A hunt stops when any of these happens:
 
 If you raised a Yiamura in the hunting room in the last 10 minutes, it keeps hunting past the duration, skill and burgle stops until those 10 minutes are up.
 
-Once a minute it tells you how long is left, or which `stop_on` skills are still below the threshold.
+About once a minute (every 60 passes of its loop, so less often when a pass runs slow) it tells you how long is left, or which `stop_on` skills are still below the threshold.
 
 #### Safety
 ```yaml
