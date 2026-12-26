@@ -1,5 +1,5 @@
 ## Description
-Enchants one artificing item from its recipe: it studies the recipe, puts the base item on a brazier, waves a fount at it, imbues it, then scribes sigils until it's done, handling each step the game asks for along the way.
+Enchants one artificing item from its recipe, or from instructions: it studies the recipe, puts the base item on a brazier, waves a fount at it, imbues it, then scribes sigils until it's done, handling each step the game asks for along the way.
 
 You don't usually run it yourself: `;workorders artificing` and `;craft` run it for each item. Run it directly to make a specific item, or to `resume` one left on your brazier.
 
@@ -40,9 +40,9 @@ Each tool is found in `enchanting_tools` by name. If one isn't listed, these nam
 
 #### What you need on hand
 * **The base item** in `crafting_container`.
-* **A fount**, unless the item you're making is a fount. Without one, the script stops.
-* **Sigil-scrolls** for the sigils the recipe asks for. When the game asks for a sigil, it takes your `<type> sigil` scroll, studies it and traces it.
-* **The recipe**: your `master_crafting_book`, or an artificing book from `crafting_container`.
+* **A fount**, unless the item you're making is a fount. It checks before anything goes on the brazier, and stops without one.
+* **Sigil-scrolls** for the sigils the recipe asks for. When the game asks for a sigil, it takes your `<type> sigil` scroll, studies it and traces it. If you don't have that scroll, it stops.
+* **The recipe**: your `master_crafting_book`, or an artificing book from your `enchanting_belt` or `crafting_container`. With the `instructions` form (see Argument Settings), it studies the instructions instead, and puts them back afterwards unless the game throws them away.
 ```yaml
 master_crafting_book:
 ```
@@ -56,7 +56,7 @@ waggle_sets:
       cambrinth:
       - 25
 ```
-If you have an `imbue` waggle set with an `Imbue` entry, it casts Imbue on the item and retries until the cast succeeds. Otherwise it waves your imbuement rod (or wand) at the item, retrying if the imbue fails.
+If you have an `imbue` waggle set with an `Imbue` entry, it casts Imbue on the item, and casts again if the cast fails. Otherwise it waves your imbuement rod (or wand) at the item, and waves again if the streams collide. Either way, it stops after 5 failures.
 
 #### Buffs
 Before starting, it casts your `enchant` waggle set (`;buff enchant`), if you have one.
@@ -66,6 +66,7 @@ waggle_sets:
 ```
 
 #### Other settings
+
 | Setting            | Default | Purpose |
 |--------------------|---------|---------|
 | mark_crafted_goods | false   | Mark the finished item with your stamp. |
@@ -78,16 +79,28 @@ There are no settings for these; this is what to expect.
 - **A busy brazier.** If the brazier needs cleaning or still has something on it, it cleans it and stows what was there before placing your item.
 - **An already-enchanted totem** is thrown away, and it starts again with the next one.
 - **A backlash.** If an imbue backlashes, it stows everything and runs `;safe-room force`.
-- **When it's done,** your tools are stowed and you're left holding the finished item, marked if `mark_crafted_goods` is on.
+- **When it's done,** your tools are put away. The game sets the finished item at your feet, and it picks it up and leaves it in your hand, marked if `mark_crafted_goods` is on. It puts the fount away too, unless its last use went into the item. Then it says `The <fount> was used up and is gone.`
+- **When it stops.** It stops with a bold `Enchant:` message saying why. Anything already on the brazier stays there, so `;enchant resume <noun>` can carry on once you've fixed the problem. It stops when:
+  - you have no fount (checked before it starts);
+  - it can't get the base item, or the base item won't go on the brazier, including `You have no idea how to craft ... from this.` when that item can't make the recipe;
+  - waving the fount at the item doesn't work;
+  - the instructions can't be studied;
+  - the game asks for a sigil you have no scroll for;
+  - a step can't work, because a tool isn't in your hand or the brazier isn't out (`You jot down some notes...`);
+  - a step gets no reply 3 times in a row;
+  - imbuing fails 5 times;
+  - the item still isn't finished after 150 scribing steps.
 
 ### Argument Settings
+
 | Argument    | Purpose |
 |-------------|---------|
 | chapter     | Required. The recipe's chapter number. |
 | recipe      | Required. The recipe name, in double quotes if it's more than one word. |
 | noun        | Required. The finished item's noun, in double quotes if more than one word, e.g. `"small brazier"`. |
 | base_noun   | Optional. The base item's noun, if it differs from the finished item. For example, a short pole becomes a loop once it's on the brazier. |
-| resume _noun_ | Continue the item already on your brazier: it checks what the item needs next, then imbues or scribes. |
+| resume _noun_ | Continue the item already on your brazier. It checks what the item needs next. If that's scribing, it scribes on. If it's an imbue, it waves a fount at the item first (unless one is already on the brazier), imbues, then scribes to the end. |
+| instructions _name_ _noun_ [_base_noun_] | Craft from instructions instead of the book; no chapter is needed. _name_ is the name on the instructions, in double quotes if it's more than one word: `"virga wand"` for virga wand instructions. _noun_ is the finished item's noun, which may be the base item's, such as `rock` for a spongestone. _base_noun_ works as above. |
 
 ## Usage
 `;enchant 2 "a radiant trinket" totem`
@@ -95,3 +108,7 @@ There are no settings for these; this is what to expect.
 `;enchant 5 "oval augmenting loop" loop pole`
 
 `;enchant resume totem`
+
+`;enchant instructions spongestone rock`
+
+`;enchant instructions "virga wand" wand`
