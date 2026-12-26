@@ -35,7 +35,7 @@ sell_loot_skip_pouch_close: false
 | gem_pouch_noun             | pouch   | Your gem pouch's noun.                                        |
 | sell_loot_skip_pouch_close | false   | Leave the pouch open after selling.                           |
 
-A tied pouch can't be opened, so the gemshop can't sell its gems. With [Trader kiosks](#trader-kiosks) turned on, a tied worn pouch is offered to the kiosks instead.
+A tied pouch can't be opened, so the gemshop can't sell its gems. With [Trader kiosks](#trader-kiosks) turned on, a tied worn pouch is offered to the kiosks instead (unless `sell_loot_trader_pouches: false`).
 
 #### Spare gem pouches
 Keeps a stock of empty gem pouches in `spare_gem_pouch_container`, buying more at the gemshop whenever you drop below `spare_gem_pouch_target`. This runs every time, even when there's nothing to sell.
@@ -49,10 +49,15 @@ Restocking needs `gem_pouch_adjective` as well. With only the container set, sel
 Opt-in. Sells tied gem pouches and skin bundles whole to Trader kiosks (from Prosperity in Absentia), at the markup each kiosk's owner has set. You don't need to be a Trader. Anything the kiosks won't take still goes to the gemshop or tannery as usual.
 ```yaml
 sell_loot_trader: false
+sell_loot_trader_pouches: true
 sell_loot_trader_room:
 sell_loot_trader_nouns:
   - kiosk
   - plinth
+  - booth
+  - lectern
+  - pedestal
+  - stand
 sell_loot_minimum_markup: 0
 full_pouch_container:
 tie_gem_pouches: true
@@ -60,8 +65,9 @@ tie_gem_pouches: true
 | Setting                  | Default         | Purpose                                                                                        |
 |--------------------------|-----------------|------------------------------------------------------------------------------------------------|
 | sell_loot_trader         | false           | Turns kiosk selling on.                                                                        |
+| sell_loot_trader_pouches | true            | Set `false` to sell only bundles at the kiosks. No gem pouch is offered then: not your worn pouch, and not the ones in `full_pouch_container` (pouches you keep for appraisal training, for example). |
 | sell_loot_trader_room    | none            | Room id where the kiosks are, or a list of room ids to try in order. Required when this is on. |
-| sell_loot_trader_nouns   | kiosk, plinth   | What to look for in the room. Add a noun if a Trader has altered theirs.                       |
+| sell_loot_trader_nouns   | kiosk, plinth, booth, lectern, pedestal, stand | What to look for in the room. Add a noun if a Trader has altered theirs. If your profile still lists only kiosk and plinth, the other kinds are never looked for. |
 | sell_loot_minimum_markup | 0               | Lowest markup % to accept. Owners set -10 to 80. Use `-10` to sell to any kiosk.               |
 | full_pouch_container     | none            | Where your tied, full gem pouches are stored.                                                  |
 | tie_gem_pouches          | true            | Stored pouches are only offered when this is on.                                               |
@@ -75,9 +81,11 @@ sell_loot_trader_room:   # room ids holding the kiosks
 A single id (`sell_loot_trader_room: 4652`) or a comma-separated line (`sell_loot_trader_room: 4652, 8266`) works too. If any entry isn't a room id, sell-loot stops before selling anything and says so.
 
 It sells:
-- **tied gem pouches** stored in `full_pouch_container` (needs `gem_pouch_adjective` and `gem_pouch_noun`)
+- **tied gem pouches** stored in `full_pouch_container`: every gem pouch there, whatever its adjective
 - **your worn gem pouch**, if it's already tied
 - **your skin bundle**, if `sell_loot_bundle` is on. sell-loot ties it first.
+
+With `sell_loot_trader_pouches: false`, only the bundle goes to the kiosks. `sell_loot_pouch` has no say here: it's the gemshop setting.
 
 How a run goes:
 1. sell-loot walks to the first room in `sell_loot_trader_room` and studies every kiosk there to read its markup.
@@ -104,7 +112,7 @@ What happens to each pouch:
 When in doubt, sell-loot keeps the pouch. A pouch is only treated as empty when the game says there's nothing in it.
 
 Before you turn it on:
-- `spare_gem_pouch_container` must be a different container from `full_pouch_container`. sell-loot stops with an error if they're the same, because emptied pouches would get mixed back in with full ones.
+- `spare_gem_pouch_container` must be a different container from `full_pouch_container`. sell-loot stops with an error if they're the same, because emptied pouches would get mixed back in with full ones. With `sell_loot_trader_pouches: false` this doesn't matter, since no pouch is emptied at the kiosks.
 - With `tie_gem_pouches: false`, stored pouches are skipped entirely, since none of them will be tied.
 - A kiosk that runs dry needs its owner to add funds before it buys again. The summary tells you when that happened.
 
